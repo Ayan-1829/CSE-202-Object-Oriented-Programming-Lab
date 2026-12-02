@@ -104,7 +104,7 @@ public class GameException extends Exception {
 <p class="kicker">Topic 2 of 5 · in the game</p><h2>The exception hierarchy</h2><div data-demo="g-extree"></div>
 </div></section>
 <section class="slide " data-title="Catching the parent type and finally" aria-label="Catching the parent type and finally" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 5 · our game program · 1 of 1 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Catching the parent type and finally</h2><pre class="code walk-code wide">System.out.println(&quot;\n=== Catching by the parent type ===&quot;);
+<p class="kicker">Topic 2 of 5 · our game program · 1 of 1 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Catching the parent type and finally</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A rocket launcher with 0 ammo, so &lt;code&gt;fire()&lt;/code&gt; will throw at once.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Put the risky call inside &lt;code&gt;try&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;This &lt;code&gt;catch&lt;/code&gt; names the parent class, GameException. An OutOfAmmoException is a GameException, so this handler catches it too.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;&lt;code&gt;getClass().getSimpleName()&lt;/code&gt; still gives the real class: &lt;code&gt;GameException handler caught OutOfAmmoException: Rocket is out of ammo&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Call &lt;code&gt;saveScore()&lt;/code&gt; and print what it returns. Its &lt;code&gt;finally&lt;/code&gt; line comes out first (next slides).&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Catching by the parent type ===&quot;);
 Gun rocket = new Gun(&quot;Rocket&quot;, 0);
 try {
     rocket.fire();
@@ -113,23 +113,23 @@ try {
 }
 
 System.out.println(&quot;\n=== finally always runs ===&quot;);
-System.out.println(saveScore());</pre><ul class="walk-notes"><li>A GameException handler also catches every subclass.</li></ul>
+System.out.println(saveScore());</pre><ul class="walk-notes"><li>A GameException handler also catches every subclass.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Checked and unchecked exceptions" aria-label="Checked and unchecked exceptions" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5</p><h2>Checked and unchecked exceptions</h2><div class="g-ingame"><div>In the game:</div><div>Checked and unchecked</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Checked</th><th>Unchecked</th></tr></thead><tbody><tr><td>Extends</td><td>Exception (not RuntimeException)</td><td>RuntimeException</td></tr><tr><td>The compiler</td><td>forces you to catch or declare it</td><td>does not check</td></tr><tr><td>Usually means</td><td>something outside your control</td><td>a bug in the code</td></tr><tr><td>In the game</td><td><code>OutOfAmmoException</code>, <code>InvalidLevelException</code></td><td><code>ArrayIndexOutOfBoundsException</code>, <code>IllegalArgumentException</code></td></tr></tbody></table></div><ul class="pts"><li><b>Checked</b> (e.g. <code>IOException</code>, <code>InterruptedException</code>): the compiler forces you to catch or declare them.</li><li><b>Unchecked</b> (<code>RuntimeException</code> and its children): usually bugs; catching is optional.</li><li>In the game: <code>OutOfAmmoException</code> is checked; a bad reload amount is unchecked.</li><li>Running out of ammo is a normal game situation: make it checked.</li></ul>
 </div></section>
 <section class="slide " data-title="Gun: an unchecked exception" aria-label="Gun: an unchecked exception" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · our game program · 1 of 2 · <span class="walk-file">Gun.java</span></p><h2>Gun: an unchecked exception</h2><pre class="code walk-code wide">// An unchecked exception for a programming mistake
+<p class="kicker">Topic 3 of 5 · our game program · 1 of 2 · <span class="walk-file">Gun.java</span></p><h2>Gun: an unchecked exception</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;No &lt;code&gt;throws&lt;/code&gt; in the header: IllegalArgumentException is &lt;b&gt;unchecked&lt;/b&gt;, so callers are not forced to catch it.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;A reload of 0 or less is a mistake in the calling code. &lt;code&gt;throw&lt;/code&gt; stops the method at once with an exception that explains the problem.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;Only a good amount reaches these lines. &lt;code&gt;reload(6)&lt;/code&gt; on an empty pistol prints &lt;code&gt;reloaded 6 -&gt; Pistol has 6&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// An unchecked exception for a programming mistake
 public void reload(int amount) {
     if (amount &lt;= 0) {
         throw new IllegalArgumentException(&quot;reload amount must be positive, got &quot; + amount);
     }
     ammo += amount;
     System.out.println(&quot;  reloaded &quot; + amount + &quot; -&gt; &quot; + name + &quot; has &quot; + ammo);
-}</pre><ul class="walk-notes"><li><code>reload()</code> throws an unchecked one and needs no throws clause.</li></ul>
+}</pre><ul class="walk-notes"><li><code>reload()</code> throws an unchecked one and needs no throws clause.</li></ul></div>
 </div></section>
 <section class="slide " data-title="throw and custom exceptions" aria-label="throw and custom exceptions" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · our game program · 2 of 2 · <span class="walk-file">ExceptionDemo.java</span></p><h2>throw and custom exceptions</h2><div class="walk-side g-walk"><pre class="code walk-code wide">System.out.println(&quot;\n=== throw for a bad argument ===&quot;);
+<p class="kicker">Topic 3 of 5 · our game program · 2 of 2 · <span class="walk-file">ExceptionDemo.java</span></p><h2>throw and custom exceptions</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;&lt;code&gt;reload(-5)&lt;/code&gt; throws, so the rest of the try block would be skipped.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;The catch prints the exception’s message: &lt;code&gt;Caught: reload amount must be positive, got -5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;Three pieces of typed text, tried one at a time.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;3\&quot;&lt;/code&gt; loads fine: &lt;code&gt;Loaded level 3&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; is not a number and &lt;code&gt;\&quot;42\&quot;&lt;/code&gt; is too high: each throws an InvalidLevelException, and its message is printed.&quot;},{&quot;l&quot;:[[16,18]],&quot;t&quot;:&quot;Only the &lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; exception carries a &lt;b&gt;cause&lt;/b&gt;, the NumberFormatException it replaced. &lt;code&gt;getCause()&lt;/code&gt; reaches it.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== throw for a bad argument ===&quot;);
 try {
     pistol.reload(-5);
 } catch (IllegalArgumentException e) {
@@ -167,7 +167,7 @@ try {
 }</pre><ul class="pts"><li><code>try</code> holds risky code; <code>catch</code> handles one kind of exception.</li><li><code>finally</code> always runs, error or not.</li><li><code>throw</code> raises an exception; <code>throws</code> in a method heading warns callers.</li><li><code>throws</code> in the header, <code>throw</code> in the body.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Gun: throw and throws" aria-label="Gun: throw and throws" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · our game program · 1 of 3 · <span class="walk-file">Gun.java</span></p><h2>Gun: throw and throws</h2><div class="walk-side g-walk"><pre class="code walk-code">public class Gun {
+<p class="kicker">Topic 4 of 5 · our game program · 1 of 3 · <span class="walk-file">Gun.java</span></p><h2>Gun: throw and throws</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;A gun has a name and some ammo: &lt;code&gt;new Gun(\&quot;Pistol\&quot;, 2)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;&lt;code&gt;throws OutOfAmmoException&lt;/code&gt; warns every caller that this method can fail. The exception is &lt;b&gt;checked&lt;/b&gt;, so a caller must catch it or pass it on, or the code will not compile.&quot;},{&quot;l&quot;:[[12,14]],&quot;t&quot;:&quot;With an empty clip, make a new exception and &lt;code&gt;throw&lt;/code&gt; it. The method ends right here.&quot;},{&quot;l&quot;:[[15,16]],&quot;t&quot;:&quot;Otherwise use a bullet and print: &lt;code&gt;BANG! Pistol has 1 left&lt;/code&gt;. The ammo is checked before it is changed, so a failed shot changes nothing.&quot;}]"><pre class="run-file" hidden>public class Gun {
     private String name;
     private int ammo;
 
@@ -186,7 +186,7 @@ try {
     }</pre><ul class="walk-notes"><li><code>fire()</code> declares the checked exception it can throw.</li><li>It throws before touching the ammo, so nothing is half done.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Firing until empty" aria-label="Firing until empty" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · our game program · 2 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Firing until empty</h2><div class="walk-side g-walk"><pre class="code walk-code wide">System.out.println(&quot;\n=== try / catch / finally: firing until the clip is empty ===&quot;);
+<p class="kicker">Topic 4 of 5 · our game program · 2 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Firing until empty</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A pistol with 2 bullets, so the third shot will fail.&quot;},{&quot;l&quot;:[[3,6]],&quot;t&quot;:&quot;Shot 1: &lt;code&gt;fire()&lt;/code&gt; works and the score goes up by 10. Shot 2 the same: 0 left, score 20.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Shot 3: &lt;code&gt;fire()&lt;/code&gt; throws. Java jumps straight to the matching &lt;code&gt;catch&lt;/code&gt;, so &lt;code&gt;score += 10&lt;/code&gt; is skipped.&quot;},{&quot;l&quot;:[[8,9]],&quot;t&quot;:&quot;Print the message and reload 6 bullets.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;&lt;code&gt;finally&lt;/code&gt; runs after every shot, whether it worked or not: &lt;code&gt;(shot 3 logged, score 20)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== try / catch / finally: firing until the clip is empty ===&quot;);
 Gun pistol = new Gun(&quot;Pistol&quot;, 2);
 for (int shot = 1; shot &lt;= 3; shot++) {
     try {
@@ -201,14 +201,14 @@ for (int shot = 1; shot &lt;= 3; shot++) {
 }</pre><ul class="walk-notes"><li>Shots 1 and 2 work; shot 3 throws.</li><li><code>score += 10</code> is skipped when fire() throws.</li><li>finally runs after every shot.</li></ul></div>
 </div></section>
 <section class="slide " data-title="saveScore(): finally after return" aria-label="saveScore(): finally after return" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · our game program · 3 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>saveScore(): finally after return</h2><pre class="code walk-code wide">// finally runs even when the try block returns early
+<p class="kicker">Topic 4 of 5 · our game program · 3 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>saveScore(): finally after return</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;The try block works out the text to return: &lt;code&gt;score 20 sent to the server&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;Before the method actually returns, &lt;code&gt;finally&lt;/code&gt; runs and prints its line.&quot;},{&quot;l&quot;:[[2,8]],&quot;t&quot;:&quot;So the output shows &lt;code&gt;finally: score 20 written to save.dat&lt;/code&gt; first, and only then main prints the returned text.&quot;}]"><pre class="run-file" hidden>// finally runs even when the try block returns early
 static String saveScore() {
     try {
         return &quot;score &quot; + score + &quot; sent to the server&quot;;
     } finally {
         System.out.println(&quot;  finally: score &quot; + score + &quot; written to save.dat&quot;);
     }
-}</pre><ul class="walk-notes"><li>finally runs before the method really returns.</li></ul>
+}</pre><ul class="walk-notes"><li>finally runs before the method really returns.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Custom exceptions" aria-label="Custom exceptions" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5</p><h2>Custom exceptions</h2><div class="g-ingame"><div>In the game:</div><div>Custom exceptions and wrapping</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">InvalidLevelException.java</div><div>·</div><div>InvalidLevelException</div></div><pre class="code small-code">public class InvalidLevelException extends GameException {
@@ -226,7 +226,7 @@ static String saveScore() {
 <p class="kicker">Topic 5 of 5 · in the game</p><h2>Custom exceptions and wrapping</h2><div data-demo="g-level"></div>
 </div></section>
 <section class="slide " data-title="OutOfAmmoException" aria-label="OutOfAmmoException" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · our game program · 1 of 2 · <span class="walk-file">OutOfAmmoException.java</span></p><h2>OutOfAmmoException</h2><div class="walk-side g-walk"><pre class="code walk-code">public class OutOfAmmoException extends GameException {
+<p class="kicker">Topic 5 of 5 · our game program · 1 of 2 · <span class="walk-file">OutOfAmmoException.java</span></p><h2>OutOfAmmoException</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A custom exception extends GameException, which extends Exception. That makes it a checked exception.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;An exception is an object, so it can carry data: here, the name of the weapon that ran dry.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;&lt;code&gt;super(…)&lt;/code&gt; passes the message up the chain, so &lt;code&gt;getMessage()&lt;/code&gt; later returns &lt;code&gt;Pistol is out of ammo&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;A getter for the weapon name, for a handler that needs it.&quot;}]"><pre class="run-file" hidden>public class OutOfAmmoException extends GameException {
     private final String weapon;
 
     public OutOfAmmoException(String weapon) {
@@ -240,7 +240,7 @@ static String saveScore() {
 }</pre><ul class="walk-notes"><li>An exception can carry data: which weapon ran dry.</li></ul></div>
 </div></section>
 <section class="slide " data-title="LevelLoader: wrapping a cause" aria-label="LevelLoader: wrapping a cause" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · our game program · 2 of 2 · <span class="walk-file">LevelLoader.java</span></p><h2>LevelLoader: wrapping a cause</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class LevelLoader {
+<p class="kicker">Topic 5 of 5 · our game program · 2 of 2 · <span class="walk-file">LevelLoader.java</span></p><h2>LevelLoader: wrapping a cause</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;&lt;code&gt;load&lt;/code&gt; is static, so it is called as &lt;code&gt;LevelLoader.load(\&quot;3\&quot;)&lt;/code&gt;. It declares the one exception a caller has to handle.&quot;},{&quot;l&quot;:[[7,8]],&quot;t&quot;:&quot;&lt;code&gt;trim()&lt;/code&gt; removes spaces; &lt;code&gt;Integer.parseInt&lt;/code&gt; turns the text into an int. For &lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; it throws a NumberFormatException.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;Catch that and throw a game exception instead, with a clearer message. Passing &lt;code&gt;e&lt;/code&gt; along keeps the original as the cause.&quot;},{&quot;l&quot;:[[12,14]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;42\&quot;&lt;/code&gt; is a number, but levels only go from 1 to 10, so this throws a different message.&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;A good level number is returned: 3.&quot;}]"><pre class="run-file" hidden>public class LevelLoader {
     public static final int MAX_LEVEL = 10;
 
     // Turns text such as &quot;3&quot; into a level number, or explains why it cannot

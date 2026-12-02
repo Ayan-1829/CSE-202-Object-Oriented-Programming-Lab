@@ -495,10 +495,13 @@ function gKeys(target, keys) {
 (function () {
   if (typeof codeView !== 'function') return;
   const base = codeView;
-  function keepInView(pre, line) {
+  /* keeps the lines first..last in view: the whole range when it fits in the box, else its first line at the top */
+  function keepInView(pre, line, last) {
     if (!line || pre.scrollHeight <= pre.clientHeight + 2) return;
-    const pr = pre.getBoundingClientRect(), z = pr.height / pre.offsetHeight || 1;
-    const top = (line.getBoundingClientRect().top - pr.top) / z + pre.scrollTop, bottom = top + line.offsetHeight, pad = 24;
+    const pr = pre.getBoundingClientRect(), z = pr.height / pre.offsetHeight || 1, pad = 24;
+    const at = (el) => (el.getBoundingClientRect().top - pr.top) / z + pre.scrollTop;
+    const top = at(line), end = at(last || line) + (last || line).offsetHeight;
+    const bottom = end - top + 2 * pad <= pre.clientHeight ? end : top + line.offsetHeight;
     if (top - pad < pre.scrollTop) pre.scrollTop = Math.max(0, top - pad);
     else if (bottom + pad > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom + pad - pre.clientHeight;
   }
@@ -507,8 +510,8 @@ function gKeys(target, keys) {
     const mark0 = v.mark;
     v.mark = (nums, cls = 'cur') => {
       mark0(nums, cls);
-      const first = [].concat(nums || []).filter((n) => n > 0).sort((a, b) => a - b)[0];
-      if (first) requestAnimationFrame(() => keepInView(pre, lines()[first - 1]));
+      const ns = [].concat(nums || []).filter((n) => n > 0).sort((a, b) => a - b), first = ns[0], last = ns[ns.length - 1];
+      if (first) requestAnimationFrame(() => { const ls = lines(); keepInView(pre, ls[first - 1], ls[last - 1]); });
     };
     v.set = (src2) => {
       const fresh = Java.render(src2, null, opts), now = lines(), next = Array.from(fresh.querySelectorAll('.cl'));

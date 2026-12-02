@@ -87,8 +87,8 @@
 <section class="slide " data-title="The family tree of the game" aria-label="The family tree of the game" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>The family tree of the game</h2><div data-demo="g-family"></div>
 </div></section>
-<section class="slide " data-title="GameCharacter: the root of the tree" aria-label="GameCharacter: the root of the tree" tabindex="-1"><div style="zoom:0.91;" class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 1 of 1 · <span class="walk-file">GameCharacter.java</span></p><h2>GameCharacter: the root of the tree</h2><div class="walk-side g-walk"><pre class="code walk-code">public class GameCharacter {
+<section class="slide " data-title="GameCharacter: the root of the tree" aria-label="GameCharacter: the root of the tree" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 1 of 6 · our game program · 1 of 1 · <span class="walk-file">GameCharacter.java</span></p><h2>GameCharacter: the root of the tree</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;The most general class: everything in the game that has a name and health. Player and Enemy will both &lt;b&gt;extend&lt;/b&gt; it.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;&lt;code&gt;protected&lt;/code&gt; sits between private and public: code in this class and in its subclasses can use these fields directly.&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;The constructor stores the name and the health. A subclass calls it with &lt;code&gt;super(name, health)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,20]],&quot;t&quot;:&quot;&lt;code&gt;isAlive&lt;/code&gt; and &lt;code&gt;takeDamage&lt;/code&gt; are written once here, and every subclass gets them for free. &lt;code&gt;Math.max(0, …)&lt;/code&gt; stops health going below 0.&quot;},{&quot;l&quot;:[[22,24]],&quot;t&quot;:&quot;A plain &lt;code&gt;describe()&lt;/code&gt;. Subclasses will override it to print more.&quot;}]"><pre class="run-file" hidden>public class GameCharacter {
     // protected: visible to subclasses such as Player and Enemy
     protected String name;
     protected int health;
@@ -131,7 +131,7 @@ public class Drone extends Enemy {
 }</pre><ul class="pts"><li><code>super(…)</code> calls the parent’s constructor; it must be the first line.</li><li><code>protected</code> members are visible in subclasses (and the package).</li><li><code>super.method()</code> calls the parent’s version of a method.</li><li>A subclass constructor starts with <code>super(…)</code>.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Enemy: what all enemies share" aria-label="Enemy: what all enemies share" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · our game program · 1 of 1 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: what all enemies share</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class Enemy extends GameCharacter {
+<p class="kicker">Topic 2 of 6 · our game program · 1 of 1 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: what all enemies share</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;extends GameCharacter&lt;/code&gt;: an Enemy is a GameCharacter, so it already has a name, health, &lt;code&gt;isAlive()&lt;/code&gt; and &lt;code&gt;takeDamage()&lt;/code&gt;.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;One extra field that only enemies have: how hard they hit.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;&lt;code&gt;super(name, health)&lt;/code&gt; must come first: it runs the parent’s constructor to set the inherited fields. Then the enemy sets its own &lt;code&gt;damage&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;A default attack: hurt the target and print it. The parameter type is GameCharacter, so an enemy can attack anything in the tree.&quot;},{&quot;l&quot;:[[15,18]],&quot;t&quot;:&quot;Replace the parent’s &lt;code&gt;describe()&lt;/code&gt; with one that also shows the damage: &lt;code&gt;Enemy Drone-1 (30 HP, 5 damage)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Enemy extends GameCharacter {
     protected int damage;
 
     public Enemy(String name, int health, int damage) {
@@ -167,7 +167,7 @@ public void takeDamage(int amount) {
 }</pre><ul class="pts"><li>A subclass writes its own version of a parent method: same name, same parameters.</li><li>Mark it with <code>@Override</code> so the compiler checks it.</li><li>The object’s real class decides which version runs.</li><li>Same signature as the parent’s method, a new body.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Drone: overriding attack()" aria-label="Drone: overriding attack()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 1 of 4 · <span class="walk-file">Drone.java</span></p><h2>Drone: overriding attack()</h2><pre class="code walk-code wide">public class Drone extends Enemy {
+<p class="kicker">Topic 3 of 6 · our game program · 1 of 4 · <span class="walk-file">Drone.java</span></p><h2>Drone: overriding attack()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A Drone is an Enemy, and so also a GameCharacter.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;The caller gives only the name. Every drone gets 30 health and 5 damage, passed up to Enemy’s constructor.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Its own &lt;code&gt;attack&lt;/code&gt;, which replaces Enemy’s: same damage, different message. In the wave it prints &lt;code&gt;Drone-1 dives at Ranger! -5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[1,12]],&quot;t&quot;:&quot;There is no &lt;code&gt;describe()&lt;/code&gt; here, so a drone uses the one it inherits from Enemy.&quot;}]"><pre class="run-file" hidden>public class Drone extends Enemy {
 
     public Drone(String name) {
         super(name, 30, 5);                 // light and weak
@@ -178,10 +178,10 @@ public void takeDamage(int amount) {
         target.takeDamage(damage);
         System.out.println(name + &quot; dives at &quot; + target.getName() + &quot;! -&quot; + damage);
     }
-}</pre><ul class="walk-notes"><li>No new fields at all: only a different attack.</li><li>Drone inherits Enemy’s describe().</li></ul>
+}</pre><ul class="walk-notes"><li>No new fields at all: only a different attack.</li><li>Drone inherits Enemy’s describe().</li></ul></div>
 </div></section>
 <section class="slide " data-title="Tank: armor and its own takeDamage()" aria-label="Tank: armor and its own takeDamage()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 2 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: armor and its own takeDamage()</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class Tank extends Enemy {
+<p class="kicker">Topic 3 of 6 · our game program · 2 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: armor and its own takeDamage()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A field only tanks have.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;Every tank has 120 health and 20 damage; the armor comes from the caller. &lt;code&gt;new Tank(\&quot;Tank-1\&quot;, 8)&lt;/code&gt; gives armor 8.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;Its own attack: &lt;code&gt;Tank-1 fires a shell at Ranger! -20&lt;/code&gt;.&quot;},{&quot;l&quot;:[[17,18]],&quot;t&quot;:&quot;Tanks also override &lt;code&gt;takeDamage&lt;/code&gt;. &lt;code&gt;Math.min(armor, amount)&lt;/code&gt;: the armor blocks up to 8 of each hit. A 25-point shot is blocked by 8.&quot;},{&quot;l&quot;:[[19,19]],&quot;t&quot;:&quot;It prints &lt;code&gt;Tank-1&#x27;s armor blocks 8&lt;/code&gt;.&quot;},{&quot;l&quot;:[[20,20]],&quot;t&quot;:&quot;&lt;code&gt;super.takeDamage(…)&lt;/code&gt; runs the version in GameCharacter with what is left: 25 − 8 = 17, so health goes from 120 to 103.&quot;}]"><pre class="run-file" hidden>public class Tank extends Enemy {
     private int armor;
 
     public Tank(String name, int armor) {
@@ -204,7 +204,7 @@ public void takeDamage(int amount) {
     }</pre><ul class="walk-notes"><li>A field only tanks have: armor.</li><li><code>super.takeDamage(…)</code> reuses the inherited logic.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Tank: raiseShield() and describe()" aria-label="Tank: raiseShield() and describe()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 3 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: raiseShield() and describe()</h2><pre class="code walk-code">// Only tanks have this method
+<p class="kicker">Topic 3 of 6 · our game program · 3 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: raiseShield() and describe()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;A method that exists only in Tank: armor goes up by 10, from 8 to 18.&quot;},{&quot;l&quot;:[[8,9]],&quot;t&quot;:&quot;&lt;code&gt;super.describe()&lt;/code&gt; first runs Enemy’s version, which prints the name, health and damage.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Then it adds one more line of its own: &lt;code&gt;armor 18&lt;/code&gt;. The parent’s output is extended, not thrown away.&quot;}]"><pre class="run-file" hidden>// Only tanks have this method
 public void raiseShield() {
     armor += 10;
     System.out.println(name + &quot; raises its shield: armor &quot; + armor);
@@ -214,10 +214,10 @@ public void raiseShield() {
 public void describe() {
     super.describe();                   // reuse Enemy&#x27;s version, then add more
     System.out.println(&quot;  armor &quot; + armor);
-}</pre><ul class="walk-notes"><li>raiseShield() exists only in Tank.</li><li>describe() extends the parent’s output instead of replacing it.</li></ul>
+}</pre><ul class="walk-notes"><li>raiseShield() exists only in Tank.</li><li>describe() extends the parent’s output instead of replacing it.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Sniper" aria-label="Sniper" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 4 of 4 · <span class="walk-file">Sniper.java</span></p><h2>Sniper</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class Sniper extends Enemy {
+<p class="kicker">Topic 3 of 6 · our game program · 4 of 4 · <span class="walk-file">Sniper.java</span></p><h2>Sniper</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;Every sniper has only 50 health but 35 damage.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Its own attack: &lt;code&gt;Sniper-1 takes aim... headshot on Ranger! -35&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;&lt;code&gt;aim()&lt;/code&gt; exists only in Sniper. To call it through an Enemy variable, the code must first cast to Sniper (a later slide).&quot;}]"><pre class="run-file" hidden>public class Sniper extends Enemy {
 
     public Sniper(String name) {
         super(name, 50, 35);                // fragile, but every shot hurts
@@ -239,7 +239,7 @@ public void describe() {
 <p class="kicker">Topic 4 of 6</p><h2>Overloading vs overriding</h2><div class="g-ingame"><div>In the game:</div><div>Overloading or overriding?</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>in one class</td><td>in a subclass</td></tr><tr><td>Parameters</td><td>different</td><td>exactly the same</td></tr><tr><td>Chosen</td><td>at compile time, from the arguments</td><td>at run time, from the object</td></tr><tr><td>In the game</td><td><code>shoot(target)</code> / <code>shoot(target, power)</code></td><td><code>Drone.attack()</code> / <code>Tank.attack()</code></td></tr></tbody></table></div><ul class="pts"><li><b>Overloading</b>: same name, different parameters, usually in one class. Chosen at compile time.</li><li><b>Overriding</b>: same name and parameters, in a subclass. Chosen at run time.</li><li>A class can do both.</li><li>Overloading gives one class several versions of a method.</li></ul>
 </div></section>
 <section class="slide " data-title="Player: overloaded shoot() and describe()" aria-label="Player: overloaded shoot() and describe()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">Player.java</span></p><h2>Player: overloaded shoot() and describe()</h2><div class="walk-side g-walk"><pre class="code walk-code wide">// Overloaded: same name, different parameters (chosen at compile time)
+<p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">Player.java</span></p><h2>Player: overloaded shoot() and describe()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;The short version: no power given, so it calls the long version with 25.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;The long version takes the power too. Java chooses between the two by the arguments in the call.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;&lt;code&gt;target&lt;/code&gt; is declared as Enemy, but the object decides which &lt;code&gt;takeDamage&lt;/code&gt; runs: a Tank’s armor kicks in, a Drone uses the plain one.&quot;},{&quot;l&quot;:[[9,12]],&quot;t&quot;:&quot;If the shot destroyed the target, add 100 to the score and say so.&quot;},{&quot;l&quot;:[[15,18]],&quot;t&quot;:&quot;The player’s own &lt;code&gt;describe()&lt;/code&gt; shows the score: &lt;code&gt;Player Ranger (100 HP, score 0)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// Overloaded: same name, different parameters (chosen at compile time)
 public void shoot(Enemy target) {
     shoot(target, 25);
 }
@@ -259,13 +259,13 @@ public void describe() {
 }</pre><ul class="walk-notes"><li>Two overloaded shoot() methods.</li><li><code>target.takeDamage(power)</code> runs the target’s own version.</li><li>describe() is overridden.</li></ul></div>
 </div></section>
 <section class="slide " data-title="WaveDemo: overriding and overloading" aria-label="WaveDemo: overriding and overloading" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: overriding and overloading</h2><pre class="code walk-code">System.out.println(&quot;\n=== Overriding takeDamage() ===&quot;);
+<p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: overriding and overloading</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;&lt;code&gt;shoot(drone)&lt;/code&gt; uses the short version, power 25. The drone drops from 30 to 5: still alive.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;The same call on the tank. This time Tank’s own &lt;code&gt;takeDamage&lt;/code&gt; runs and prints &lt;code&gt;armor blocks 8&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;So the tank lost only 17: &lt;code&gt;Tank health: 103&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Two arguments pick the long version, power 60. The sniper had 50, so it is destroyed and the score becomes 100.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Overriding takeDamage() ===&quot;);
 ranger.shoot(drone);
 ranger.shoot(tank);
 System.out.println(&quot;Tank health: &quot; + tank.getHealth());
 
 System.out.println(&quot;\n=== Overloading shoot() ===&quot;);
-ranger.shoot(sniper, 60);</pre><ul class="walk-notes"><li>The tank’s armor kicks in automatically: its own takeDamage() runs.</li><li>shoot(sniper, 60) picks the 2-argument overload.</li></ul>
+ranger.shoot(sniper, 60);</pre><ul class="walk-notes"><li>The tank’s armor kicks in automatically: its own takeDamage() runs.</li><li>shoot(sniper, 60) picks the 2-argument overload.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Polymorphism" aria-label="Polymorphism" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>Polymorphism</h2><div class="g-ingame"><div>In the game:</div><div>Polymorphism: one loop, three attacks</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">WaveDemo.java</div><div>·</div><div>WaveDemo: polymorphism</div></div><pre class="code small-code">System.out.println(&quot;\n=== Polymorphism: one loop, three attacks ===&quot;);
@@ -279,7 +279,7 @@ System.out.println(&quot;Ranger&#x27;s health after the wave: &quot; + ranger.ge
 <p class="kicker">Topic 5 of 6 · in the game</p><h2>Polymorphism: one loop, three attacks</h2><div data-demo="g-wave"></div>
 </div></section>
 <section class="slide " data-title="WaveDemo: the characters" aria-label="WaveDemo: the characters" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: the characters</h2><pre class="code walk-code">System.out.println(&quot;=== The characters ===&quot;);
+<p class="kicker">Topic 5 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: the characters</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;Make one object of each class. The tank gets armor 8.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;Player’s &lt;code&gt;describe()&lt;/code&gt;: &lt;code&gt;Player Ranger (100 HP, score 0)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Drone has no &lt;code&gt;describe()&lt;/code&gt; of its own, so Enemy’s runs: &lt;code&gt;Enemy Drone-1 (30 HP, 5 damage)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;Tank’s version prints Enemy’s line and then &lt;code&gt;armor 8&lt;/code&gt;: two lines.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;Sniper also has no &lt;code&gt;describe()&lt;/code&gt;, so it prints Enemy’s line too.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;=== The characters ===&quot;);
 Player ranger = new Player(&quot;Ranger&quot;);
 Drone drone = new Drone(&quot;Drone-1&quot;);
 Tank tank = new Tank(&quot;Tank-1&quot;, 8);
@@ -287,7 +287,7 @@ Sniper sniper = new Sniper(&quot;Sniper-1&quot;);
 ranger.describe();
 drone.describe();                   // Drone has no describe(): Enemy&#x27;s runs
 tank.describe();
-sniper.describe();</pre><ul class="walk-notes"><li>Each describe() call runs the version of that object’s class.</li></ul>
+sniper.describe();</pre><ul class="walk-notes"><li>Each describe() call runs the version of that object’s class.</li></ul></div>
 </div></section>
 <section class="slide " data-title="instanceof and casting" aria-label="instanceof and casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>instanceof and casting</h2><div class="g-ingame"><div>In the game:</div><div>instanceof and safe casting</div></div><ul class="pts big-list"><li>Through a parent reference you can only call the parent’s methods.</li><li><code>e instanceof Tank</code> checks the real class first.</li><li>Then cast down, <code>(Tank) e</code>, to reach the subclass’s own method.</li></ul>
@@ -296,7 +296,7 @@ sniper.describe();</pre><ul class="walk-notes"><li>Each describe() call runs the
 <p class="kicker">Topic 6 of 6 · in the game</p><h2>instanceof and safe casting</h2><div data-demo="g-cast4"></div>
 </div></section>
 <section class="slide " data-title="WaveDemo: instanceof and casting" aria-label="WaveDemo: instanceof and casting" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: instanceof and casting</h2><div class="walk-side g-walk"><pre class="code walk-code wide">System.out.println(&quot;\n=== instanceof and casting ===&quot;);
+<p class="kicker">Topic 6 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: instanceof and casting</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Go through the wave: drone, tank, sniper. Each is held in an Enemy variable &lt;code&gt;e&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;&lt;code&gt;instanceof Tank&lt;/code&gt; asks: is this object really a Tank? Only then is the cast &lt;code&gt;(Tank) e&lt;/code&gt; safe, and &lt;code&gt;raiseShield()&lt;/code&gt; can be called: armor 8 → 18.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;The same check for a sniper, with the cast and the call on one line: &lt;code&gt;((Sniper) e).aim()&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,10]],&quot;t&quot;:&quot;The drone is neither, so it falls to &lt;code&gt;else&lt;/code&gt;. &lt;code&gt;getClass().getSimpleName()&lt;/code&gt; gives the real class name: &lt;code&gt;Drone&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;A GameCharacter variable can hold the tank: every Tank is a GameCharacter (an &lt;b&gt;upcast&lt;/b&gt;).&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;The variable’s type does not decide which method runs; the object does. Tank’s &lt;code&gt;describe()&lt;/code&gt; prints both lines, with 103 HP and armor 18.&quot;},{&quot;l&quot;:[[16,17]],&quot;t&quot;:&quot;The object is an Enemy (true) but not a Drone (false).&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== instanceof and casting ===&quot;);
 for (Enemy e : wave) {
     if (e instanceof Tank) {
         Tank t = (Tank) e;          // safe: we just checked

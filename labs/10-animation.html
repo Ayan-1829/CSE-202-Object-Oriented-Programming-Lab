@@ -80,7 +80,7 @@
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>The finished game</h2><div data-demo="g-play"></div><ul class="pts pts-row"><li>Click the game, then move with the arrow keys and fire with Space.</li><li>Drones are worth 100 points, tanks 300 (they take three hits).</li><li>R restarts after GAME OVER.</li></ul>
 </div></section>
 <section class="slide " data-title="GameObject: the abstract base" aria-label="GameObject: the abstract base" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 1 of 10 · <span class="walk-file">GameObject.java</span></p><h2>GameObject: the abstract base</h2><div class="walk-side g-walk"><pre class="code walk-code">// Everything on screen: it has a box, moves every frame and draws itself
+<p class="kicker">Topic 1 of 6 · our game program · 1 of 10 · <span class="walk-file">GameObject.java</span></p><h2>GameObject: the abstract base</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The base of everything on screen: player, enemies, bullets, explosions. It is abstract, so it is never made by itself.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Each object is a box: its top-left corner (x, y) and its size. x and y are &lt;code&gt;double&lt;/code&gt;, so an object can move by 2.6 pixels a frame; the size never changes, so it is &lt;code&gt;final&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;&lt;code&gt;active&lt;/code&gt; starts true. &lt;code&gt;destroy()&lt;/code&gt; sets it to false, and the game removes the object at the end of that frame.&quot;},{&quot;l&quot;:[[7,12]],&quot;t&quot;:&quot;The constructor stores the box. Subclasses call it with &lt;code&gt;super(x, y, w, h)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;Every kind of object must say how it moves each frame and how it draws itself. Below these, GameObject also gives every object &lt;code&gt;collidesWith&lt;/code&gt;, which tests whether two boxes overlap.&quot;}]"><pre class="run-file" hidden>// Everything on screen: it has a box, moves every frame and draws itself
 public abstract class GameObject {
     protected double x, y;                  // top-left corner of the box
     protected final int w, h;               // size of the box
@@ -96,8 +96,8 @@ public abstract class GameObject {
     public abstract void update();
     public abstract void draw(Graphics2D g);</pre><ul class="walk-notes"><li>A box (x, y, w, h), an active flag, and two abstract methods.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Bullet" aria-label="Bullet" tabindex="-1"><div style="zoom:0.91;" class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 2 of 10 · <span class="walk-file">Bullet.java</span></p><h2>Bullet</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class Bullet extends GameObject {
+<section class="slide " data-title="Bullet" aria-label="Bullet" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 1 of 6 · our game program · 2 of 10 · <span class="walk-file">Bullet.java</span></p><h2>Bullet</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;A bullet’s speed in pixels per frame (negative flies left) and whose bullet it is.&quot;},{&quot;l&quot;:[[5,9]],&quot;t&quot;:&quot;The caller gives the bullet’s centre. The box is 10 × 4, so its top-left corner is 5 to the left and 2 up from that point.&quot;},{&quot;l&quot;:[[12,13]],&quot;t&quot;:&quot;Each frame, move by the speed: the player’s bullets 9 pixels right, tank shells 5 pixels left.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;Once it is more than 20 pixels past either edge, it is off the screen: destroy it.&quot;},{&quot;l&quot;:[[20,22]],&quot;t&quot;:&quot;Draw at the centre again (x + 5, y + 2), with the colour for an enemy or a player bullet.&quot;}]"><pre class="run-file" hidden>public class Bullet extends GameObject {
     private final double speed;             // pixels per frame; negative flies left
     private final boolean fromEnemy;
 
@@ -124,7 +124,7 @@ public abstract class GameObject {
 }</pre><ul class="walk-notes"><li>Moves by speed every frame; leaves the screen and is destroyed.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Player: moving" aria-label="Player: moving" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 3 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: moving</h2><div class="walk-side g-walk"><pre class="code walk-code">public class Player extends GameObject {
+<p class="kicker">Topic 1 of 6 · our game program · 3 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: moving</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;The player’s own state: 100 health, and two frame counters for the rifle.&quot;},{&quot;l&quot;:[[6,8]],&quot;t&quot;:&quot;The box is 40 × 66, standing on the ground: its top is 66 pixels above &lt;code&gt;groundY&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;&lt;code&gt;dx&lt;/code&gt; and &lt;code&gt;dy&lt;/code&gt; are −1, 0 or +1, worked out from the arrow keys held down.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Move 4 pixels a frame across, but stay between x=10 and the middle of the arena (380): the player keeps to the left half.&quot;},{&quot;l&quot;:[[13,13]],&quot;t&quot;:&quot;Up and down the same way, from y=90 (the jump jets) to standing on the ground (330 − 66 = 264).&quot;}]"><pre class="run-file" hidden>public class Player extends GameObject {
     private int health = 100;
     private int cooldown = 0;               // frames until the next shot
     private int flash = 0;                  // frames to show the muzzle flash
@@ -140,7 +140,7 @@ public abstract class GameObject {
     }</pre><ul class="walk-notes"><li>move() keeps the player in the left half of the arena.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Player: the rifle" aria-label="Player: the rifle" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 4 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: the rifle</h2><div class="walk-side g-walk"><pre class="code walk-code">@Override
+<p class="kicker">Topic 1 of 6 · our game program · 4 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: the rifle</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;Each frame, both counters go down by 1 until they reach 0.&quot;},{&quot;l&quot;:[[8,11]],&quot;t&quot;:&quot;While &lt;code&gt;cooldown&lt;/code&gt; is above 0 the rifle is still cooling: return &lt;code&gt;null&lt;/code&gt;, meaning “no bullet”.&quot;},{&quot;l&quot;:[[12,13]],&quot;t&quot;:&quot;Ready: wait 10 frames before the next shot (about 6 shots a second) and show the muzzle flash for 3 frames.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;Return a new bullet at the end of the rifle, 36 pixels above the boots, flying right at 9 pixels a frame.&quot;}]"><pre class="run-file" hidden>@Override
 public void update() {
     if (cooldown &gt; 0) cooldown--;
     if (flash &gt; 0) flash--;
@@ -157,7 +157,7 @@ public Bullet tryShoot() {
 }</pre><ul class="walk-notes"><li>A cooldown stops the rifle firing every frame.</li><li>tryShoot() returns null while it cools down.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Player: damage and drawing" aria-label="Player: damage and drawing" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 5 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: damage and drawing</h2><div class="walk-side g-walk"><pre class="code walk-code">public void takeDamage(int amount) {
+<p class="kicker">Topic 1 of 6 · our game program · 5 of 10 · <span class="walk-file">Player.java</span></p><h2>Player: damage and drawing</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,2]],&quot;t&quot;:&quot;Lose health, never below 0. A tank shell costs 20; crashing into a drone 15, into a tank 30.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;At 0 health the player is destroyed. The game sees that and ends.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;The HUD reads the health through this getter.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;The chapter 9 drawing code, reused: the commando is drawn from the point between the boots (the middle of the bottom of the box), with the flash while &lt;code&gt;flash&lt;/code&gt; is above 0.&quot;}]"><pre class="run-file" hidden>public void takeDamage(int amount) {
     health = Math.max(0, health - amount);
     if (health == 0) {
         destroy();
@@ -172,7 +172,7 @@ public void draw(Graphics2D g) {
 }</pre><ul class="walk-notes"><li>At 0 HP the player is destroyed, which ends the game.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Enemy: the abstract middle class" aria-label="Enemy: the abstract middle class" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 6 of 10 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: the abstract middle class</h2><pre class="code walk-code wide">// Shared enemy behaviour; each kind decides how it moves, looks and fights
+<p class="kicker">Topic 1 of 6 · our game program · 6 of 10 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: the abstract middle class</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Enemy is abstract too. It sits between GameObject and the real enemies, Drone and Tank, and holds what they share.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;How many hits it can take, the points it is worth, and the damage it does if it crashes into the player.&quot;},{&quot;l&quot;:[[7,12]],&quot;t&quot;:&quot;Pass the box up to GameObject, then store the three enemy values. A drone and a tank pass different numbers.&quot;}]"><pre class="run-file" hidden>// Shared enemy behaviour; each kind decides how it moves, looks and fights
 public abstract class Enemy extends GameObject {
     protected int health;
     protected final int points;
@@ -183,10 +183,10 @@ public abstract class Enemy extends GameObject {
         this.health = health;
         this.points = points;
         this.touchDamage = touchDamage;
-    }</pre><ul class="walk-notes"><li>Health, points and touch damage for every enemy.</li></ul>
+    }</pre><ul class="walk-notes"><li>Health, points and touch damage for every enemy.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Enemy: hits, shots and leaving the screen" aria-label="Enemy: hits, shots and leaving the screen" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 7 of 10 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: hits, shots and leaving the screen</h2><div class="walk-side g-walk"><pre class="code walk-code">public void takeHit() {
+<p class="kicker">Topic 1 of 6 · our game program · 7 of 10 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: hits, shots and leaving the screen</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,6]],&quot;t&quot;:&quot;Each bullet that hits takes 1 health. At 0 the enemy is destroyed.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;By default an enemy never shoots, so &lt;code&gt;tryShoot()&lt;/code&gt; returns &lt;code&gt;null&lt;/code&gt;. Drone keeps this; Tank overrides it.&quot;},{&quot;l&quot;:[[17,21]],&quot;t&quot;:&quot;Once the right edge of its box (&lt;code&gt;x + w&lt;/code&gt;) is past the left side of the screen, it has flown past the player: mark it inactive, with no points.&quot;}]"><pre class="run-file" hidden>public void takeHit() {
     health--;
     if (health &lt;= 0) {
         destroy();
@@ -209,7 +209,7 @@ public void update() {
 }</pre><ul class="walk-notes"><li>Most enemies never shoot: tryShoot() returns null.</li><li>An enemy that flies past is removed without points.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Drone" aria-label="Drone" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 8 of 10 · <span class="walk-file">Drone.java</span></p><h2>Drone</h2><div class="walk-side g-walk"><pre class="code walk-code">public class Drone extends Enemy {
+<p class="kicker">Topic 1 of 6 · our game program · 8 of 10 · <span class="walk-file">Drone.java</span></p><h2>Drone</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;A drone is 60 × 22, has 1 health (one hit destroys it), is worth 100 points and does 15 damage if it crashes into you.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Remember the height it was made at; it bobs around that line.&quot;},{&quot;l&quot;:[[12,13]],&quot;t&quot;:&quot;Each frame: count one more frame of age and fly 2.6 pixels left.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;&lt;code&gt;Math.sin&lt;/code&gt; swings smoothly between −1 and +1, so y moves up to 18 pixels above and below &lt;code&gt;baseY&lt;/code&gt;.&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;Then run Enemy’s &lt;code&gt;update()&lt;/code&gt; as well, which removes the drone once it has left the screen.&quot;}]"><pre class="run-file" hidden>public class Drone extends Enemy {
     private final double baseY;
     private int age = 0;
 
@@ -233,7 +233,7 @@ public void update() {
 }</pre><ul class="walk-notes"><li>A drone bobs on a sine wave while it flies left.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Tank" aria-label="Tank" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 9 of 10 · <span class="walk-file">Tank.java</span></p><h2>Tank</h2><div class="walk-side g-walk"><pre class="code walk-code">public class Tank extends Enemy {
+<p class="kicker">Topic 1 of 6 · our game program · 9 of 10 · <span class="walk-file">Tank.java</span></p><h2>Tank</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Frames until the tank can fire. The first shell comes after 60 frames, about a second.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;A tank sits on the ground, is 80 × 40, takes 3 hits, is worth 300 points and does 30 damage on a crash.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Tanks are slow: 1.1 pixels a frame.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;Count the reload down by one each frame.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Then Enemy’s &lt;code&gt;update()&lt;/code&gt;, for leaving the screen.&quot;}]"><pre class="run-file" hidden>public class Tank extends Enemy {
     private int reload = 60;
 
     public Tank(double x) {
@@ -248,7 +248,7 @@ public void update() {
     }</pre><ul class="walk-notes"><li>Slow, and three hits to destroy.</li><li>It counts down a reload timer every frame.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Tank: firing shells" aria-label="Tank: firing shells" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · our game program · 10 of 10 · <span class="walk-file">Tank.java</span></p><h2>Tank: firing shells</h2><div class="walk-side g-walk"><pre class="code walk-code wide">@Override
+<p class="kicker">Topic 1 of 6 · our game program · 10 of 10 · <span class="walk-file">Tank.java</span></p><h2>Tank: firing shells</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;No shell while reloading, or while the tank is still at the right edge (not fully on screen).&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;Fire, then wait 110 frames, almost 2 seconds, for the next one.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;A shell from the cannon, flying left at 5 pixels a frame. &lt;code&gt;true&lt;/code&gt; marks it as an enemy bullet.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;Draw the chapter 9 tank. Its picture starts 10 pixels in, so the cannon sticks out to the left of the box.&quot;}]"><pre class="run-file" hidden>@Override
 public Bullet tryShoot() {
     if (reload &gt; 0 || x &gt; GamePanel.W - 40) {
         return null;
@@ -277,7 +277,7 @@ public void stop() {
 <p class="kicker">Topic 2 of 6 · in the game</p><h2>The game loop</h2><div data-demo="g-loop"></div>
 </div></section>
 <section class="slide " data-title="The game loop" aria-label="The game loop" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · our game program · 1 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>The game loop</h2><div class="walk-side g-walk"><pre class="code walk-code">// The game loop: update, then repaint, then sleep until the next frame
+<p class="kicker">Topic 2 of 6 · our game program · 1 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>The game loop</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;GamePanel is a Runnable, and this &lt;code&gt;run()&lt;/code&gt; is the game thread. It is separate from the Event Dispatch Thread that handles keys and drawing.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Loop once per frame until the game is stopped.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;Note the time the frame started.&quot;},{&quot;l&quot;:[[6,8]],&quot;t&quot;:&quot;Move everything one step while holding &lt;code&gt;lock&lt;/code&gt;. Painting takes the same lock, so it never sees the lists half-changed.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;&lt;code&gt;repaint()&lt;/code&gt; asks the Event Dispatch Thread to draw. It returns at once.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;A frame should last 16 ms, which gives about 60 frames a second. Subtract the time this frame already took and sleep the rest, at least 2 ms.&quot;}]"><pre class="run-file" hidden>// The game loop: update, then repaint, then sleep until the next frame
 @Override
 public void run() {
     while (running) {
@@ -296,7 +296,7 @@ public void run() {
 }</pre><ul class="walk-notes"><li>update() runs while holding the lock; repaint() asks the EDT to draw.</li><li>The sleep time subtracts the time the frame already took.</li></ul></div>
 </div></section>
 <section class="slide " data-title="update(): the player" aria-label="update(): the player" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · our game program · 2 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>update(): the player</h2><div class="walk-side g-walk"><pre class="code walk-code wide">private void update() {
+<p class="kicker">Topic 2 of 6 · our game program · 2 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>update(): the player</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,8]],&quot;t&quot;:&quot;After GAME OVER nothing moves. update() only checks whether R was pressed, and if so starts a new game.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;Count the frame.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Turn the key flags into a direction: right held gives +1, left −1, both or neither 0. The same for down and up.&quot;},{&quot;l&quot;:[[13,13]],&quot;t&quot;:&quot;Count down the rifle’s cooldown and flash.&quot;},{&quot;l&quot;:[[14,17]],&quot;t&quot;:&quot;While Space is held, try to shoot. &lt;code&gt;tryShoot()&lt;/code&gt; returns null during the cooldown, so only real bullets are added to the list.&quot;}]"><pre class="run-file" hidden>private void update() {
     if (gameOver) {
         if (restart) {
             restart = false;
@@ -315,7 +315,7 @@ public void run() {
     }</pre><ul class="walk-notes"><li>After GAME OVER, update() only waits for R.</li><li>The key flags become a direction and a trigger.</li></ul></div>
 </div></section>
 <section class="slide " data-title="update(): spawning and moving" aria-label="update(): spawning and moving" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · our game program · 3 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>update(): spawning and moving</h2><div class="walk-side g-walk"><pre class="code walk-code">// 2. new enemies, a little faster as the score grows
+<p class="kicker">Topic 2 of 6 · our game program · 3 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>update(): spawning and moving</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Count the spawn timer down. At 0 it is time for a new enemy.&quot;},{&quot;l&quot;:[[4,8]],&quot;t&quot;:&quot;&lt;code&gt;random.nextInt(4)&lt;/code&gt; gives 0, 1, 2 or 3, so 1 time in 4 it is a tank. Otherwise a drone at a random height between 90 and 259. Both start just past the right edge.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;Set the timer for the next one: 80 frames at the start, a frame less for every 200 points, but never below 30. At 10 000 points enemies come every 30 frames.&quot;},{&quot;l&quot;:[[13,17]],&quot;t&quot;:&quot;Move each enemy. Then ask it for a shell: drones always give null, tanks sometimes a Bullet, which goes into the list.&quot;},{&quot;l&quot;:[[18,19]],&quot;t&quot;:&quot;Move every bullet and age every explosion.&quot;}]"><pre class="run-file" hidden>// 2. new enemies, a little faster as the score grows
 spawnTimer--;
 if (spawnTimer &lt;= 0) {
     if (random.nextInt(4) == 0) {
@@ -352,8 +352,8 @@ protected void paintComponent(Graphics g0) {   // the EDT
     }
 }</pre><ul class="pts"><li>One thread runs the loop; the Swing thread handles keys and painting.</li><li>A flag one thread writes and another reads should be <code>volatile</code>, so the change is seen at once.</li><li>In the game: the key flags and the running flag are volatile.</li><li>The game thread changes the objects; the EDT draws them.</li></ul></div>
 </div></section>
-<section class="slide " data-title="GamePanel: state shared by two threads" aria-label="GamePanel: state shared by two threads" tabindex="-1"><div style="zoom:0.97;" class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 1 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>GamePanel: state shared by two threads</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class GamePanel extends JPanel implements Runnable, KeyListener {
+<section class="slide " data-title="GamePanel: state shared by two threads" aria-label="GamePanel: state shared by two threads" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6 · our game program · 1 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>GamePanel: state shared by two threads</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;The panel draws (JPanel), runs the game thread (Runnable) and hears the keys (KeyListener).&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;An object used only as a lock. Code that changes or reads the lists below takes it first.&quot;},{&quot;l&quot;:[[5,11]],&quot;t&quot;:&quot;The game’s state: three lists, a random number source, the player, the score, a frame count, the spawn timer and whether the game is over.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;These flags are written by the Event Dispatch Thread when keys change and read by the game thread every frame. &lt;code&gt;volatile&lt;/code&gt; makes sure a change made by one thread is seen at once by the other.&quot;},{&quot;l&quot;:[[18,23]],&quot;t&quot;:&quot;Set the panel’s size, let it take the keyboard focus, listen to its own keys, and set up the first game.&quot;}]"><pre class="run-file" hidden>public class GamePanel extends JPanel implements Runnable, KeyListener {
     public static final int W = 760, H = 380, GROUND = 330;
 
     private final Object lock = new Object();           // guards the lists below
@@ -377,8 +377,8 @@ protected void paintComponent(Graphics g0) {   // the EDT
         newGame();
     }</pre><ul class="walk-notes"><li><code>lock</code> guards the lists.</li><li>The key flags are volatile.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Keys: flags for the game thread" aria-label="Keys: flags for the game thread" tabindex="-1"><div style="zoom:0.94;" class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 2 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>Keys: flags for the game thread</h2><div class="walk-side g-walk"><pre class="code walk-code">@Override
+<section class="slide " data-title="Keys: flags for the game thread" aria-label="Keys: flags for the game thread" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6 · our game program · 2 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>Keys: flags for the game thread</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;A key goes down: set its flag to true.&quot;},{&quot;l&quot;:[[7,9]],&quot;t&quot;:&quot;A key comes up: set it back to false. Holding a key keeps its flag true, so the player keeps moving every frame.&quot;},{&quot;l&quot;:[[11,20]],&quot;t&quot;:&quot;One switch handles both. Inside, &lt;code&gt;down&lt;/code&gt; is the parameter, so the field for the Down arrow has to be written &lt;code&gt;this.down&lt;/code&gt;.&quot;},{&quot;l&quot;:[[18,18]],&quot;t&quot;:&quot;R only sets &lt;code&gt;restart&lt;/code&gt; when pressed; the game thread clears it after it has started the new game.&quot;},{&quot;l&quot;:[[2,20]],&quot;t&quot;:&quot;These methods run on the Event Dispatch Thread. They do not move anything themselves: they only set flags, and the game thread acts on them in its next frame.&quot;}]"><pre class="run-file" hidden>@Override
 public void keyPressed(KeyEvent e) {
     setKey(e.getKeyCode(), true);
 }
@@ -404,7 +404,7 @@ private void setKey(int code, boolean down) {
 public void keyTyped(KeyEvent e) { }</pre><ul class="walk-notes"><li>The EDT only sets flags; the game thread reads them every frame.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Keys and main" aria-label="Keys and main" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · our game program · 3 of 3 · <span class="walk-file">CodeCommando.java</span></p><h2>Keys and main</h2><div class="walk-side g-walk"><pre class="code walk-code">public class CodeCommando {
+<p class="kicker">Topic 3 of 6 · our game program · 3 of 3 · <span class="walk-file">CodeCommando.java</span></p><h2>Keys and main</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Build the window on the Event Dispatch Thread, as in chapter 9.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;A window titled “Code Commando”, and the game panel.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;Closing the window ends the whole program, game thread included.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Put the panel in, size the window around it, fix its size, centre it and show it.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Give the panel the keyboard focus, so the keys work straight away.&quot;},{&quot;l&quot;:[[13,13]],&quot;t&quot;:&quot;&lt;code&gt;start()&lt;/code&gt; makes the game thread and starts it, and the loop begins.&quot;}]"><pre class="run-file" hidden>public class CodeCommando {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -&gt; {
             JFrame window = new JFrame(&quot;Code Commando&quot;);
@@ -437,7 +437,7 @@ public void destroy()     { active = false; }</pre></div><ul class="pts"><li>Giv
 <p class="kicker">Topic 4 of 6 · in the game</p><h2>Collisions</h2><div data-demo="g-collide"></div>
 </div></section>
 <section class="slide " data-title="update(): bullets hit things" aria-label="update(): bullets hit things" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>update(): bullets hit things</h2><div class="walk-side g-walk"><pre class="code walk-code">// 4. collisions
+<p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>update(): bullets hit things</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Check every bullet, skipping any that already hit something this frame.&quot;},{&quot;l&quot;:[[4,9]],&quot;t&quot;:&quot;A tank shell only checks the player. If their boxes overlap, the shell is used up and the player loses 20 health.&quot;},{&quot;l&quot;:[[11,12]],&quot;t&quot;:&quot;A player bullet checks the enemies, to find one that is still active and overlaps it.&quot;},{&quot;l&quot;:[[13,14]],&quot;t&quot;:&quot;The bullet is used up and the enemy takes one hit.&quot;},{&quot;l&quot;:[[15,17]],&quot;t&quot;:&quot;If that hit destroyed it, add its points (100 for a drone, 300 for a tank) and start an explosion at the centre of its box.&quot;},{&quot;l&quot;:[[19,19]],&quot;t&quot;:&quot;&lt;code&gt;break&lt;/code&gt;: a bullet hits one enemy at most.&quot;}]"><pre class="run-file" hidden>// 4. collisions
 for (Bullet b : bullets) {
     if (!b.isActive()) continue;
     if (b.isFromEnemy()) {
@@ -461,7 +461,7 @@ for (Bullet b : bullets) {
 }</pre><ul class="walk-notes"><li>Enemy shells hurt the player; player bullets hurt enemies.</li><li>A destroyed enemy adds points and an explosion.</li></ul></div>
 </div></section>
 <section class="slide " data-title="update(): crashes and clean-up" aria-label="update(): crashes and clean-up" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>update(): crashes and clean-up</h2><div class="walk-side g-walk"><pre class="code walk-code">    // enemies that crash into the player
+<p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>update(): crashes and clean-up</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,8]],&quot;t&quot;:&quot;An enemy that runs into the player is destroyed and does its touch damage (15 or 30), with an explosion, but gives no points.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;&lt;code&gt;removeIf&lt;/code&gt; removes every item for which the lambda is true: here, everything that is no longer active.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;If the player was destroyed this frame, the game is over. From the next frame, update() only waits for R.&quot;}]"><pre class="run-file" hidden>    // enemies that crash into the player
     for (Enemy e : enemies) {
         if (e.isActive() &amp;&amp; e.collidesWith(player)) {
             e.destroy();
@@ -483,7 +483,7 @@ for (Bullet b : bullets) {
 <p class="kicker">Topic 5 of 6</p><h2>Double buffering</h2><div class="g-ingame"><div>In the game:</div><div>Double buffering and smooth animation</div></div><ul class="pts"><li>Draw the whole frame on a hidden image first, then copy it to the screen in one go.</li><li>The viewer never sees a half-drawn frame, so nothing flickers.</li><li>Swing’s <code>JPanel</code> does this for you, so the game does not flicker.</li><li>Drawing straight onto the screen can flicker: you see half-finished frames.</li></ul>
 </div></section>
 <section class="slide " data-title="Painting" aria-label="Painting" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · our game program · 1 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>Painting</h2><div class="walk-side g-walk"><pre class="code walk-code wide">@Override
+<p class="kicker">Topic 5 of 6 · our game program · 1 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>Painting</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;As in chapter 9: clear the old picture, use Graphics2D, and turn on smooth edges.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;This runs on the Event Dispatch Thread while the game thread may be changing the lists. Taking the same lock means it waits until update() has finished.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Back to front: background, enemies, bullets, the player (if alive), then explosions over everything.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Draw the HUD last, so it is always on top.&quot;}]"><pre class="run-file" hidden>@Override
 protected void paintComponent(Graphics g0) {
     super.paintComponent(g0);
     Graphics2D g = (Graphics2D) g0;
@@ -499,7 +499,7 @@ protected void paintComponent(Graphics g0) {
 }</pre><ul class="walk-notes"><li>Painting holds the same lock as update().</li></ul></div>
 </div></section>
 <section class="slide " data-title="The HUD" aria-label="The HUD" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · our game program · 2 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>The HUD</h2><div class="walk-side g-walk"><pre class="code walk-code wide">private void drawHud(Graphics2D g) {
+<p class="kicker">Topic 5 of 6 · our game program · 2 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>The HUD</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;A see-through black box in the top-left corner, 210 × 22: the empty health bar.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;A red bar on top, 2 pixels wide for each health point: 200 pixels at 100 HP, 100 pixels at 50 HP.&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;Write the health over the bar and the score at the top right.&quot;},{&quot;l&quot;:[[10,15]],&quot;t&quot;:&quot;After the game ends, write GAME OVER in large letters in the middle, with the score and how to play again.&quot;}]"><pre class="run-file" hidden>private void drawHud(Graphics2D g) {
     g.setColor(new Color(0, 0, 0, 120));
     g.fillRect(10, 10, 210, 22);
     g.setColor(new Color(220, 60, 60));

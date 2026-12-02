@@ -109,6 +109,7 @@ I18N_BN_ADD({
 "Enemy is the blueprint (code). drone1 refers to one object built from it, with its own health.": "Enemy হলো blueprint (কোড)। drone1 সেটি থেকে তৈরি একটি object-কে নির্দেশ করে, যার নিজস্ব health আছে।",
 "Enemy: fields, counter and constructor": "Enemy: field, counter ও constructor",
 "Enemy: its methods": "Enemy: এর method-গুলো",
+"Exit": "সমাপ্তি",
 "Expected 12, got 11: a lost update": "প্রত্যাশিত 12, পাওয়া গেল 11: একটি আপডেট হারিয়ে গেছে",
 "Expected 12, got 12": "প্রত্যাশিত 12, পাওয়া গেল 12",
 "Expected output": "প্রত্যাশিত output",

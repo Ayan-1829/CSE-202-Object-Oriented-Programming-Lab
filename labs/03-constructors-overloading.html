@@ -91,7 +91,7 @@
 <p class="kicker">Topic 1 of 5 · in the game</p><h2>Four ways to build a Weapon</h2><div data-demo="g-armory"></div>
 </div></section>
 <section class="slide " data-title="Parameterised and full constructors" aria-label="Parameterised and full constructors" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · our game program · 1 of 4 · <span class="walk-file">Weapon.java</span></p><h2>Parameterised and full constructors</h2><pre class="code walk-code">// 2. Parameterised constructor: a standard clip of 12
+<p class="kicker">Topic 1 of 5 · our game program · 1 of 4 · <span class="walk-file">Weapon.java</span></p><h2>Parameterised and full constructors</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A constructor with two parameters: &lt;code&gt;new Weapon(\&quot;Rifle\&quot;, 25)&lt;/code&gt; runs this one, with no clip size given.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;&lt;code&gt;this(...)&lt;/code&gt; as the first line calls another constructor of the same class. Here it passes the name, the damage and a standard clip of 12.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;The full constructor takes all three values. &lt;code&gt;new Weapon(\&quot;Rocket\&quot;, 80, 3)&lt;/code&gt; comes straight here.&quot;},{&quot;l&quot;:[[8,10]],&quot;t&quot;:&quot;Copy each parameter into the field of the same name. This is the only place the fields are set, so the other constructors all end up here.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;Print the new weapon. &lt;code&gt;\&quot;  crafted \&quot; + this&lt;/code&gt; uses the weapon’s &lt;code&gt;toString()&lt;/code&gt;, so the rifle prints &lt;code&gt;crafted Rifle [25 dmg, 12 ammo]&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// 2. Parameterised constructor: a standard clip of 12
 public Weapon(String name, int damage) {
     this(name, damage, 12);             // chain to the full constructor
 }
@@ -102,10 +102,10 @@ public Weapon(String name, int damage, int ammo) {
     this.damage = damage;
     this.ammo = ammo;
     System.out.println(&quot;  crafted &quot; + this);
-}</pre><ul class="walk-notes"><li>The 2-argument version adds a standard clip of 12.</li><li>Only the full constructor writes the fields.</li></ul>
+}</pre><ul class="walk-notes"><li>The 2-argument version adds a standard clip of 12.</li><li>Only the full constructor writes the fields.</li></ul></div>
 </div></section>
 <section class="slide " data-title="The copy constructor, getters and fire()" aria-label="The copy constructor, getters and fire()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · our game program · 2 of 4 · <span class="walk-file">Weapon.java</span></p><h2>The copy constructor, getters and fire()</h2><div class="walk-side g-walk"><pre class="code walk-code">// 4. Copy constructor: a new weapon with the same settings
+<p class="kicker">Topic 1 of 5 · our game program · 2 of 4 · <span class="walk-file">Weapon.java</span></p><h2>The copy constructor, getters and fire()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The &lt;b&gt;copy constructor&lt;/b&gt; is given another Weapon, called &lt;code&gt;other&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;It passes the other weapon’s name, damage and ammo to the full constructor, so the new weapon starts with the same settings. Reading &lt;code&gt;other.name&lt;/code&gt; is allowed even though it is private: this code is inside the Weapon class.&quot;},{&quot;l&quot;:[[6,8]],&quot;t&quot;:&quot;Three getters, each on one line: other classes read the private fields through them.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;&lt;code&gt;fire()&lt;/code&gt; returns a &lt;code&gt;boolean&lt;/code&gt;. With an empty clip it returns &lt;code&gt;false&lt;/code&gt; at once: no shot.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;Otherwise use one bullet and return &lt;code&gt;true&lt;/code&gt;: the shot went off.&quot;}]"><pre class="run-file" hidden>// 4. Copy constructor: a new weapon with the same settings
 public Weapon(Weapon other) {
     this(other.name, other.damage, other.ammo);
 }
@@ -123,7 +123,7 @@ public boolean fire() {
 }</pre><ul class="walk-notes"><li>The copy reads the other weapon’s private fields: allowed, it is the same class.</li><li><code>fire()</code> returns false when the clip is empty.</li></ul></div>
 </div></section>
 <section class="slide " data-title="addAmmo(), upgrade() and toString()" aria-label="addAmmo(), upgrade() and toString()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · our game program · 3 of 4 · <span class="walk-file">Weapon.java</span></p><h2>addAmmo(), upgrade() and toString()</h2><pre class="code walk-code">public void addAmmo(int amount) {
+<p class="kicker">Topic 1 of 5 · our game program · 3 of 4 · <span class="walk-file">Weapon.java</span></p><h2>addAmmo(), upgrade() and toString()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;Add the given amount to the clip. &lt;code&gt;refill(pistol)&lt;/code&gt; later uses this to go from 12 to 22.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;Add extra damage: the spare rifle’s &lt;code&gt;upgrade(5)&lt;/code&gt; takes it from 25 to 30.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;&lt;code&gt;@Override&lt;/code&gt; tells Java this method replaces one every class already has. If the name were misspelt, the compiler would say so.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;Build and return the text that stands for the weapon, such as &lt;code&gt;Rifle [25 dmg, 12 ammo]&lt;/code&gt;. Java calls it whenever a Weapon is glued onto a string or printed.&quot;}]"><pre class="run-file" hidden>public void addAmmo(int amount) {
     ammo += amount;
 }
 
@@ -134,10 +134,10 @@ public void upgrade(int extraDamage) {
 @Override
 public String toString() {
     return name + &quot; [&quot; + damage + &quot; dmg, &quot; + ammo + &quot; ammo]&quot;;
-}</pre><ul class="walk-notes"><li><code>toString()</code> decides how a Weapon prints: <code>"  crafted " + this</code> uses it.</li></ul>
+}</pre><ul class="walk-notes"><li><code>toString()</code> decides how a Weapon prints: <code>"  crafted " + this</code> uses it.</li></ul></div>
 </div></section>
 <section class="slide " data-title="main: building and copying" aria-label="main: building and copying" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · our game program · 4 of 4 · <span class="walk-file">ArmoryDemo.java</span></p><h2>main: building and copying</h2><pre class="code walk-code">System.out.println(&quot;=== Constructors ===&quot;);
+<p class="kicker">Topic 1 of 5 · our game program · 4 of 4 · <span class="walk-file">ArmoryDemo.java</span></p><h2>main: building and copying</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;No arguments, so the default constructor runs: a Pistol with 10 damage and 12 ammo.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Two arguments: the parameterised constructor, which hands on to the full one with a clip of 12.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Three arguments: the full constructor directly. The rocket has only 3 ammo.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;The copy constructor makes a &lt;b&gt;new&lt;/b&gt; object with the rifle’s settings. It prints “crafted” too, because it also ends in the full constructor.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;Upgrade the spare only: its damage goes from 25 to 30.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;The rifle still prints 25 dmg and the spare 30 dmg. Two separate objects, so changing one leaves the other alone.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;=== Constructors ===&quot;);
 Weapon pistol = new Weapon();
 Weapon rifle = new Weapon(&quot;Rifle&quot;, 25);
 Weapon rocket = new Weapon(&quot;Rocket&quot;, 80, 3);
@@ -146,7 +146,7 @@ System.out.println(&quot;\n=== Copy constructor ===&quot;);
 Weapon spare = new Weapon(rifle);
 spare.upgrade(5);
 System.out.println(&quot;rifle: &quot; + rifle);
-System.out.println(&quot;spare: &quot; + spare + &quot;  (a separate object)&quot;);</pre><ul class="walk-notes"><li>Each line runs a different constructor; each prints “crafted”.</li><li>Upgrading the spare leaves the rifle alone.</li></ul>
+System.out.println(&quot;spare: &quot; + spare + &quot;  (a separate object)&quot;);</pre><ul class="walk-notes"><li>Each line runs a different constructor; each prints “crafted”.</li><li>Upgrading the spare leaves the rifle alone.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Constructor chaining" aria-label="Constructor chaining" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5</p><h2>Constructor chaining</h2><div class="g-ingame"><div>In the game:</div><div>Constructor chaining with this(…)</div></div><div class="g-codeside"><pre class="code small-code">public Weapon() {
@@ -164,7 +164,7 @@ public Weapon(String name, int damage, int ammo) {
 }</pre><ul class="pts"><li><code>this(…)</code> calls another constructor of the same class.</li><li>It must be the <b>first</b> line of the constructor.</li><li>The real work is written once, in one constructor.</li><li><code>this(…)</code> calls another constructor of the same class.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Player: chained constructors and equip()" aria-label="Player: chained constructors and equip()" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 5 · our game program · 1 of 1 · <span class="walk-file">Player.java</span></p><h2>Player: chained constructors and equip()</h2><div class="walk-side g-walk"><pre class="code walk-code">public Player(String name) {
+<p class="kicker">Topic 2 of 5 · our game program · 1 of 1 · <span class="walk-file">Player.java</span></p><h2>Player: chained constructors and equip()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;&lt;code&gt;new Player(\&quot;Ranger\&quot;)&lt;/code&gt; gives only a name, so &lt;code&gt;this(name, 100)&lt;/code&gt; passes it on with a default health of 100.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;The two-parameter constructor stores the name and the health.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;Each player gets a new pistol of their own. This is why &lt;code&gt;crafted Pistol&lt;/code&gt; is printed again when the ranger is made.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;&lt;code&gt;Math.min(100, health)&lt;/code&gt; caps the value at 100, and &lt;code&gt;Math.max(0, …)&lt;/code&gt; keeps it at 0 or more, so health always stays between 0 and 100.&quot;},{&quot;l&quot;:[[18,21]],&quot;t&quot;:&quot;&lt;code&gt;equip&lt;/code&gt; swaps the player’s weapon for the one given and prints it: &lt;code&gt;Ranger equips Rocket [80 dmg, 3 ammo]&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public Player(String name) {
     this(name, 100);                    // chain: default health is 100
 }
 
@@ -197,8 +197,8 @@ ranger.shoot(&quot;Drone&quot;, 3);</pre></div><ul class="pts"><li>Several metho
 <section class="slide " data-title="Overloading shoot()" aria-label="Overloading shoot()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · in the game</p><h2>Overloading shoot()</h2><div data-demo="g-overload"></div>
 </div></section>
-<section class="slide " data-title="Three shoot() methods" aria-label="Three shoot() methods" tabindex="-1"><div style="zoom:0.97;" class="slide-inner">
-<p class="kicker">Topic 3 of 5 · our game program · 1 of 1 · <span class="walk-file">Player.java</span></p><h2>Three shoot() methods</h2><div class="walk-side g-walk"><pre class="code walk-code wide">// Overloaded shoot(): same name, different parameter lists
+<section class="slide " data-title="Three shoot() methods" aria-label="Three shoot() methods" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 5 · our game program · 1 of 1 · <span class="walk-file">Player.java</span></p><h2>Three shoot() methods</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Version 1 has no parameters: &lt;code&gt;ranger.shoot()&lt;/code&gt; calls this one.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Call &lt;code&gt;fire()&lt;/code&gt; on the weapon. It uses a bullet and returns true, so the line is printed: &lt;code&gt;Ranger fires the Rocket into the air&lt;/code&gt; (rocket ammo 3 → 2).&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;If &lt;code&gt;fire()&lt;/code&gt; returns false, the clip was empty: print “click!” instead.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;Version 2 takes one String. &lt;code&gt;shoot(\&quot;Tank\&quot;)&lt;/code&gt; fires and prints the damage: &lt;code&gt;Ranger hits Tank for 80&lt;/code&gt; (ammo 2 → 1).&quot;},{&quot;l&quot;:[[18,19]],&quot;t&quot;:&quot;Version 3 takes a String and an int. Java picks the version whose parameter list matches the call, so &lt;code&gt;shoot(\&quot;Drone\&quot;, 3)&lt;/code&gt; lands here.&quot;},{&quot;l&quot;:[[20,22]],&quot;t&quot;:&quot;It calls version 2 three times. Only 1 rocket is left, so the first call hits and the other two print “click!”.&quot;}]"><pre class="run-file" hidden>// Overloaded shoot(): same name, different parameter lists
 public void shoot() {
     if (weapon.fire()) {
         System.out.println(name + &quot; fires the &quot; + weapon.getName() + &quot; into the air&quot;);
@@ -229,7 +229,7 @@ public void shoot(String target, int burst) {
 <p class="kicker">Topic 4 of 5 · in the game</p><h2>Passing a primitive and passing a reference</h2><div data-demo="g-pass"></div>
 </div></section>
 <section class="slide " data-title="Primitive and reference parameters" aria-label="Primitive and reference parameters" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · our game program · 1 of 2 · <span class="walk-file">ArmoryDemo.java</span></p><h2>Primitive and reference parameters</h2><div class="walk-side g-walk"><pre class="code walk-code">// Receives a copy of the int: the change stays inside this method
+<p class="kicker">Topic 4 of 5 · our game program · 1 of 2 · <span class="walk-file">ArmoryDemo.java</span></p><h2>Primitive and reference parameters</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;This &lt;code&gt;refill&lt;/code&gt; takes an &lt;code&gt;int&lt;/code&gt;. Java passes a copy of the number: &lt;code&gt;ammo&lt;/code&gt; here is a new variable holding 5.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Changing the copy to 99 changes only this method’s variable. It prints 99.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;This &lt;code&gt;refill&lt;/code&gt; takes a Weapon. The parameter is a copy of the &lt;b&gt;reference&lt;/b&gt;, so it points at the very same Weapon object as the caller’s variable.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;Add 10 ammo to that object. The caller sees the change, because there is only one object.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;&lt;code&gt;swap&lt;/code&gt; points its own copy &lt;code&gt;w&lt;/code&gt; at a brand-new Water gun. The caller’s variable still points at the old pistol.&quot;}]"><pre class="run-file" hidden>// Receives a copy of the int: the change stays inside this method
 static void refill(int ammo) {
     ammo = 99;
     System.out.println(&quot;  inside refill(int): ammo = &quot; + ammo);
@@ -248,7 +248,7 @@ static void swap(Weapon w) {
 }</pre><ul class="walk-notes"><li><code>refill(int)</code> and <code>refill(Weapon)</code> overload each other too.</li><li><code>swap</code> re-points its own copy only.</li></ul></div>
 </div></section>
 <section class="slide " data-title="main: passing values and references" aria-label="main: passing values and references" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · our game program · 2 of 2 · <span class="walk-file">ArmoryDemo.java</span></p><h2>main: passing values and references</h2><div class="walk-side g-walk"><pre class="code walk-code">System.out.println(&quot;\n=== Passing a primitive ===&quot;);
+<p class="kicker">Topic 4 of 5 · our game program · 2 of 2 · <span class="walk-file">ArmoryDemo.java</span></p><h2>main: passing values and references</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;&lt;code&gt;ammo&lt;/code&gt; is 5. &lt;code&gt;refill(ammo)&lt;/code&gt; matches the &lt;code&gt;int&lt;/code&gt; version, which prints 99 inside.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Back in main, &lt;code&gt;ammo&lt;/code&gt; is still 5: the method only changed its copy.&quot;},{&quot;l&quot;:[[7,8]],&quot;t&quot;:&quot;&lt;code&gt;refill(pistol)&lt;/code&gt; matches the Weapon version. The pistol goes from 12 to 22 ammo, and main sees 22 too.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;&lt;code&gt;swap(pistol)&lt;/code&gt; crafts a Water gun inside the method, but main’s &lt;code&gt;pistol&lt;/code&gt; is still the Pistol with 22 ammo.&quot;},{&quot;l&quot;:[[13,15]],&quot;t&quot;:&quot;Make a medic, and the ranger takes 40 damage: health 100 → 60.&quot;},{&quot;l&quot;:[[16,17]],&quot;t&quot;:&quot;&lt;code&gt;doc.heal(ranger, 30)&lt;/code&gt; passes a reference to the ranger, so the medic changes the same object: health 90, and main reads 90 as well.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Passing a primitive ===&quot;);
 int ammo = 5;
 refill(ammo);
 System.out.println(&quot;  after refill(int): ammo = &quot; + ammo);
@@ -277,7 +277,7 @@ doc.heal(ranger, 30);         // p and ranger: the same Player
 ranger.getHealth();           // 90</pre><ul class="pts"><li>A method can take another object as a parameter.</li><li>Through that reference it can call the other object’s methods and change it.</li><li>In the game: a <code>Medic</code> heals a <code>Player</code>.</li><li><code>p</code> is a copy of the reference in <code>ranger</code>.</li></ul></div>
 </div></section>
 <section class="slide " data-title="Medic" aria-label="Medic" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · our game program · 1 of 1 · <span class="walk-file">Medic.java</span></p><h2>Medic</h2><div class="walk-side g-walk"><pre class="code walk-code wide">public class Medic {
+<p class="kicker">Topic 5 of 5 · our game program · 1 of 1 · <span class="walk-file">Medic.java</span></p><h2>Medic</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,2]],&quot;t&quot;:&quot;A small class with one private field, the medic’s name.&quot;},{&quot;l&quot;:[[4,6]],&quot;t&quot;:&quot;The constructor stores the name: &lt;code&gt;new Medic(\&quot;Doc\&quot;)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;&lt;code&gt;heal&lt;/code&gt; is given a Player and an amount. &lt;code&gt;p&lt;/code&gt; is a copy of the caller’s reference, so it points at the caller’s Player object.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Read from the inside out: get the health (60), add the amount (30), and store 90 through the setter, which keeps it at 100 or below.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;Print the result: &lt;code&gt;Doc heals Ranger -&gt; health 90&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Medic {
     private String name;
 
     public Medic(String name) {

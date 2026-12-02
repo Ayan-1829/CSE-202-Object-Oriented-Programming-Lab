@@ -95,6 +95,7 @@ I18N_BN_ADD({
 "Exactly three shots: start, test and update all sit in the header.": "ঠিক তিনটি শট: শুরু, পরীক্ষা আর update সবই header-এ থাকে।",
 "Example": "উদাহরণ",
 "Execution falls through into <code>default</code>, so key 2 prints “Weapon: Rifle” and then “Weapon: Fists”.": "Execution <code>default</code>-এ গড়িয়ে যায়, তাই কী 2 প্রথমে “Weapon: Rifle” এবং তারপর “Weapon: Fists” ছাপে।",
+"Exit": "সমাপ্তি",
 "Expected 12, got 11: a lost update": "প্রত্যাশিত 12, পাওয়া গেল 11: একটি আপডেট হারিয়ে গেছে",
 "Expected 12, got 12": "প্রত্যাশিত 12, পাওয়া গেল 12",
 "Expected output": "প্রত্যাশিত output",
