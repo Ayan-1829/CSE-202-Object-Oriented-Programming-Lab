@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,34 +54,34 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="GUI Components, Drawing, AWT &amp; Swing" aria-label="GUI Components, Drawing, AWT &amp; Swing" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="GUI Components, Drawing, AWT &amp; Swing" aria-label="GUI Components, Drawing, AWT &amp; Swing" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="9" aria-hidden="true"></div>
 <span class="badge big">9</span>
 <p class="kicker">Chapter 9 · Lab IX · CSE 202</p>
 <h1>GUI Components, Drawing, AWT & Swing</h1>
 <p class="g-mission">Mission 9 · Put the game on screen</p>
 <p class="lead">Put the game in a window: draw it with shapes and react to keys and buttons.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 9 · Put the game on screen</p><h2>Your mission</h2><div class="hook"><p class="q">For eight chapters the commando has been a line of text: “Ranger | health 100”. Today he finally gets a body, a helmet and a rifle.</p><p>With <b>Swing</b>, a <code>JFrame</code> is the window, a <code>JPanel</code> is the canvas and <code>paintComponent(Graphics g)</code> draws everything from rectangles and ovals. Buttons and keys send <b>events</b>.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 9 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Tell AWT from Swing</li><li>Build a window from components and containers</li><li>Arrange them with BorderLayout and FlowLayout</li><li>Handle button clicks and key presses with listeners</li><li>Draw the game with Graphics in paintComponent and refresh it with repaint()</li><li>Explain why Swing work belongs on the Event Dispatch Thread</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapters 2–5: classes, inheritance and interfaces (listeners are interfaces)</li><li>Chapter 7: what a thread is</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 9 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=27">Run the game</a></li><li><a href="#s=28">Game practice tasks</a></li><li><a href="#s=31">Lab tasks</a></li><li><a href="#s=36">Lab report exercises</a></li><li><a href="#s=39">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 9 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=30">Run the game</a></li><li><a href="#n=31">Game practice tasks</a></li><li><a href="#n=34">Lab tasks</a></li><li><a href="#n=39">Lab report exercises</a></li><li><a href="#n=42">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 9</p><h2>Today’s build</h2><ul class="pts"><li>Three files: <code>Sprites</code> draws every character from shapes, <code>GamePanel</code> is the drawing area and key listener, <code>GameFrame</code> is the window with its label and buttons.</li><li>Nothing moves on its own yet: the panel repaints only after a key or a click.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Build the window on the Event Dispatch Thread</li><li>Lay out the score label, the game panel and the buttons</li><li>Draw the sky, the city, the ground, three drones and the commando</li><li>Move with the arrow keys; Space or the Fire button shoots a laser</li><li>The laser stops at the first drone in line and destroys it</li><li>Reset puts everything back</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>Sprites.java</code> <span class="muted">(112 lines)</span></li><li><code>GamePanel.java</code> <span class="muted">(107 lines)</span></li><li><code>GameFrame.java</code> <span class="muted">(52 lines)</span></li></ul><p class="muted">271 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="AWT and Swing" aria-label="AWT and Swing" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6</p><h2>AWT and Swing</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>AWT (java.awt)</th><th>Swing (javax.swing)</th></tr></thead><tbody><tr><td>Components</td><td>Frame, Button, Label</td><td>JFrame, JButton, JLabel, JPanel</td></tr><tr><td>Drawn by</td><td>the operating system</td><td>Java itself</td></tr><tr><td>Look</td><td>changes per system</td><td>the same everywhere</td></tr><tr><td>Still used for</td><td>Graphics, Color, Font, events</td><td>every component in this game</td></tr></tbody></table></div><ul class="pts"><li><b>AWT</b> (<code>java.awt</code>): Java’s first GUI toolkit, drawn by the operating system.</li><li><b>Swing</b> (<code>javax.swing</code>): built on AWT, classes start with J: <code>JFrame</code>, <code>JButton</code>.</li><li>This course uses Swing, plus AWT’s <code>Graphics</code>, <code>Color</code> and layouts.</li><li>Swing is built on top of AWT: we use both.</li></ul>
+<section data-lv="1" class="slide " data-title="AWT and Swing" aria-label="AWT and Swing" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 1 of 6</p><h2>AWT and Swing</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>AWT (java.awt)</th><th>Swing (javax.swing)</th></tr></thead><tbody><tr><td>Components</td><td>Frame, Button, Label</td><td>JFrame, JButton, JLabel, JPanel</td></tr><tr><td>Drawn by</td><td>the operating system</td><td>Java itself</td></tr><tr><td>Look</td><td>changes per system</td><td>the same everywhere</td></tr><tr><td>Still used for</td><td>Graphics, Color, Font, events</td><td>every component in this game</td></tr></tbody></table></div><ul class="pts"><li><b>AWT</b> (<code>java.awt</code>): Java’s first GUI toolkit, drawn by the operating system.</li><li><b>Swing</b> (<code>javax.swing</code>): built on AWT, classes start with J: <code>JFrame</code>, <code>JButton</code>.</li><li>This course uses Swing, plus AWT’s <code>Graphics</code>, <code>Color</code> and layouts.</li><li data-lv="2">Swing is built on top of AWT: we use both.</li></ul>
 </div></section>
-<section class="slide " data-title="A window: JFrame" aria-label="A window: JFrame" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="A window: JFrame" aria-label="A window: JFrame" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>A window: JFrame</h2><div class="g-ingame"><div>In the game:</div><div>The game window</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">GameFrame.java</div><div>·</div><div>GameFrame: label and panel</div></div><pre class="code small-code">public GameFrame() {
     super(&quot;Code Commando - Chapter 9&quot;);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -91,12 +92,12 @@
     add(scoreLabel, BorderLayout.NORTH);
 
     panel = new GamePanel(this);
-    add(panel, BorderLayout.CENTER);</pre></div><ul class="pts"><li><code>JFrame</code> is a top-level window with a title bar.</li><li>Set its size, what closing does, and then make it visible.</li><li><code>setLocationRelativeTo(null)</code> centres it on the screen.</li><li>BorderLayout: the label goes NORTH, the panel CENTER.</li></ul></div>
+    add(panel, BorderLayout.CENTER);</pre></div><ul class="pts"><li><code>JFrame</code> is a top-level window with a title bar.</li><li>Set its size, what closing does, and then make it visible.</li><li><code>setLocationRelativeTo(null)</code> centres it on the screen.</li><li data-lv="2">BorderLayout: the label goes NORTH, the panel CENTER.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The game window" aria-label="The game window" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The game window" aria-label="The game window" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · in the game</p><h2>The game window</h2><div data-demo="g-swing"></div>
 </div></section>
-<section class="slide " data-title="Components, containers and layouts" aria-label="Components, containers and layouts" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Components, containers and layouts" aria-label="Components, containers and layouts" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Components, containers and layouts</h2><div class="g-codeside g-topic"><pre class="code small-code">setLayout(new BorderLayout());
 add(scoreLabel, BorderLayout.NORTH);
 add(panel, BorderLayout.CENTER);
@@ -107,10 +108,13 @@ buttons.add(reset);
 add(buttons, BorderLayout.SOUTH);
 pack();                       // size the window to fit</pre><ul class="pts"><li><b>Components</b>: buttons, labels, text fields.</li><li><b>Containers</b> (<code>JFrame</code>, <code>JPanel</code>) hold components.</li><li>A <b>layout manager</b> places them: <code>BorderLayout</code>, <code>FlowLayout</code>, <code>GridLayout</code>.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Components, containers and layouts" aria-label="Components, containers and layouts" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Layout managers in depth" aria-label="Layout managers in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6</p><h2>Layout managers in depth</h2><div class="scrollx"><table class="doc"><thead><tr><th>Layout</th><th>How it places components</th><th>Good for</th></tr></thead><tbody><tr><td><code>BorderLayout</code></td><td>five regions: NORTH, SOUTH, EAST, WEST, CENTER (centre takes the rest)</td><td>a frame: HUD on top, game in the centre</td></tr><tr><td><code>FlowLayout</code></td><td>left to right, wrapping like text</td><td>a row of buttons</td></tr><tr><td><code>GridLayout</code></td><td>equal-size cells, rows × columns</td><td>a keypad, an inventory grid</td></tr><tr><td><code>BoxLayout</code></td><td>one row or column, respecting preferred sizes</td><td>a settings panel</td></tr><tr><td><code>GridBagLayout</code></td><td>a flexible grid with weights and spans</td><td>complex forms (NetBeans’ GUI builder uses GroupLayout)</td></tr></tbody></table></div><ul><li>Nest panels, each with a simple layout, rather than forcing one complex layout.</li><li>Avoid <code>setLayout(null)</code> with fixed pixel positions: the window breaks on other screen sizes and DPI settings.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Components, containers and layouts" aria-label="Components, containers and layouts" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · in the game</p><h2>Components, containers and layouts</h2><div data-demo="g-border"></div>
 </div></section>
-<section class="slide " data-title="GamePanel: fields and the constructor" aria-label="GamePanel: fields and the constructor" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="GamePanel: fields and the constructor" aria-label="GamePanel: fields and the constructor" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 1 of 1 · <span class="walk-file">GamePanel.java</span></p><h2>GamePanel: fields and the constructor</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;GamePanel &lt;b&gt;is&lt;/b&gt; a JPanel, a rectangle Swing can draw on, and it also implements KeyListener, so it can react to keys itself.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Constants for the size of the panel, 760 × 380 pixels, and the height of the ground line, 330. In Swing, y counts &lt;b&gt;down&lt;/b&gt; from the top edge.&quot;},{&quot;l&quot;:[[4,9]],&quot;t&quot;:&quot;The game’s state: the window (to update its score label), the player’s position, a list of drone positions, the score, and the laser. &lt;code&gt;laserY&lt;/code&gt; of −1 means no shot is on screen.&quot;},{&quot;l&quot;:[[13,13]],&quot;t&quot;:&quot;Ask for a 760 × 380 drawing area. The window’s &lt;code&gt;pack()&lt;/code&gt; will use this size.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;Only the component that has the keyboard focus gets key presses. &lt;code&gt;setFocusable(true)&lt;/code&gt; lets the panel take it, and &lt;code&gt;addKeyListener(this)&lt;/code&gt; sends its key events to the panel’s own methods.&quot;},{&quot;l&quot;:[[16,16]],&quot;t&quot;:&quot;Put the drones and the player in their starting places.&quot;}]"><pre class="run-file" hidden>public class GamePanel extends JPanel implements KeyListener {
     public static final int W = 760, H = 380, GROUND = 330;
 
@@ -129,7 +133,7 @@ pack();                       // size the window to fit</pre><ul class="pts"><li
         reset();
     }</pre><ul class="walk-notes"><li>setFocusable(true) lets the panel receive key presses.</li><li>The panel is its own KeyListener.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Events and listeners" aria-label="Events and listeners" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Events and listeners" aria-label="Events and listeners" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6</p><h2>Events and listeners</h2><div class="g-ingame"><div>In the game:</div><div>Events: buttons and keys</div></div><div class="g-codeside"><pre class="code small-code">fire.addActionListener(e -&gt; panel.fire());       // a click
 
 public class GamePanel extends JPanel implements KeyListener {
@@ -139,9 +143,12 @@ public class GamePanel extends JPanel implements KeyListener {
             fire();
         }
     }
-}</pre><ul class="pts"><li>Clicking or typing creates an <b>event</b>.</li><li>A <b>listener</b> is the code that reacts: <code>addActionListener</code> for buttons, <code>KeyListener</code> for keys.</li><li>A lambda is the shortest way to write a listener.</li><li>A <b>listener</b> is an object that Swing calls when something happens.</li></ul></div>
+}</pre><ul class="pts"><li>Clicking or typing creates an <b>event</b>.</li><li>A <b>listener</b> is the code that reacts: <code>addActionListener</code> for buttons, <code>KeyListener</code> for keys.</li><li>A lambda is the shortest way to write a listener.</li><li data-lv="2">A <b>listener</b> is an object that Swing calls when something happens.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>A listener is the <b>Observer</b> pattern: the button keeps a list of listeners and calls each one when it is clicked. Listeners run on the Event Dispatch Thread, one after another — a listener that takes 2 seconds freezes the whole window for 2 seconds. Remove listeners you no longer need, or the window keeps objects alive.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Model–View–Controller in a Swing game" aria-label="Model–View–Controller in a Swing game" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 4 of 6</p><h2>Model–View–Controller in a Swing game</h2><ul><li><b>Model</b>: the game state — Player, enemies, score — plain classes that know nothing about Swing.</li><li><b>View</b>: the <code>JPanel</code> that draws the model in <code>paintComponent</code>.</li><li><b>Controller</b>: key and mouse listeners that turn input into model actions (<code>player.moveLeft()</code>).</li><li>Benefits: the model can be unit-tested without a window, and the same model could be drawn by a different view (JavaFX, Android).</li><li>Swing itself is built this way: a <code>JTable</code> (view) shows a <code>TableModel</code> (model); change the model and fire an event, and the table redraws.</li></ul>
 </div></section>
-<section class="slide " data-title="Key events" aria-label="Key events" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Key events" aria-label="Key events" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">GamePanel.java</span></p><h2>Key events</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Swing calls &lt;code&gt;keyPressed&lt;/code&gt; for every key pressed while the panel has the focus. &lt;code&gt;getKeyCode()&lt;/code&gt; says which key.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;Left and right move the player 10 pixels. &lt;code&gt;Math.max&lt;/code&gt; and &lt;code&gt;Math.min&lt;/code&gt; keep x between 30 and 700, inside the window.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;Up and down move 10 pixels too: up to y=120 at most (the jump jets), down to the ground at 330.&quot;},{&quot;l&quot;:[[8,9]],&quot;t&quot;:&quot;Space fires and returns at once. Any other key is ignored.&quot;},{&quot;l&quot;:[[11,12]],&quot;t&quot;:&quot;After a move: clear the old laser, then &lt;code&gt;repaint()&lt;/code&gt; to draw the new picture.&quot;},{&quot;l&quot;:[[15,19]],&quot;t&quot;:&quot;KeyListener has three methods, and a class that implements it must have all three, even if two are empty.&quot;}]"><pre class="run-file" hidden>@Override
 public void keyPressed(KeyEvent e) {
     switch (e.getKeyCode()) {
@@ -162,7 +169,7 @@ public void keyReleased(KeyEvent e) { }
 @Override
 public void keyTyped(KeyEvent e) { }</pre><ul class="walk-notes"><li>The arrow keys move the player; Space fires.</li><li>keyReleased and keyTyped must exist, even if empty.</li></ul></div>
 </div></section>
-<section class="slide " data-title="GameFrame: the buttons" aria-label="GameFrame: the buttons" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="GameFrame: the buttons" aria-label="GameFrame: the buttons" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">GameFrame.java</span></p><h2>GameFrame: the buttons</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,2]],&quot;t&quot;:&quot;Two buttons, still inside the window’s constructor.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;A clicked button would normally take the keyboard focus, and the arrow keys would stop working. &lt;code&gt;setFocusable(false)&lt;/code&gt; keeps the focus on the panel.&quot;},{&quot;l&quot;:[[5,6]],&quot;t&quot;:&quot;A lambda is the click handler: clicking Fire calls &lt;code&gt;panel.fire()&lt;/code&gt;, clicking Reset calls &lt;code&gt;panel.reset()&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,10]],&quot;t&quot;:&quot;A row panel with FlowLayout lays its parts out left to right: the two buttons and a hint.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;Put that row along the bottom (SOUTH) of the window.&quot;},{&quot;l&quot;:[[13,14]],&quot;t&quot;:&quot;&lt;code&gt;pack()&lt;/code&gt; sizes the window to fit its parts, and &lt;code&gt;setLocationRelativeTo(null)&lt;/code&gt; centres it on the screen.&quot;}]"><pre class="run-file" hidden>    JButton fire = new JButton(&quot;Fire&quot;);
     JButton reset = new JButton(&quot;Reset&quot;);
     fire.setFocusable(false);           // keep the keyboard focus on the panel
@@ -179,7 +186,7 @@ public void keyTyped(KeyEvent e) { }</pre><ul class="walk-notes"><li>The arrow k
     setLocationRelativeTo(null);        // centre it on the screen
 }</pre><ul class="walk-notes"><li>Buttons are not focusable, so the keys keep going to the panel.</li><li>pack() sizes the window around its parts.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Drawing with Graphics" aria-label="Drawing with Graphics" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Drawing with Graphics" aria-label="Drawing with Graphics" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>Drawing with Graphics</h2><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">Sprites.java</div><div>·</div><div>Sprites: the background</div></div><pre class="code small-code">public static void drawBackground(Graphics2D g, int w, int h, int ground) {
     g.setPaint(new GradientPaint(0, 0, SKY_TOP, 0, ground, SKY_BOTTOM));
     g.fillRect(0, 0, w, ground);
@@ -193,12 +200,12 @@ public void keyTyped(KeyEvent e) { }</pre><ul class="walk-notes"><li>The arrow k
     g.fillRect(0, ground, w, h - ground);
     g.setColor(GRASS);
     g.fillRect(0, ground, w, 4);
-}</pre></div><ul class="pts"><li>Extend <code>JPanel</code> and override <code>paintComponent(Graphics g)</code>.</li><li>Draw with <code>setColor</code>, <code>fillRect</code>, <code>fillOval</code>, <code>drawLine</code>, <code>drawString</code>.</li><li>(0, 0) is the top-left corner; y grows downward.</li><li>A GradientPaint fills the sky.</li></ul></div>
-</div></section>
-<section class="slide " data-title="Drawing with Graphics" aria-label="Drawing with Graphics" tabindex="-1"><div class="slide-inner">
+}</pre></div><ul class="pts"><li>Extend <code>JPanel</code> and override <code>paintComponent(Graphics g)</code>.</li><li>Draw with <code>setColor</code>, <code>fillRect</code>, <code>fillOval</code>, <code>drawLine</code>, <code>drawString</code>.</li><li>(0, 0) is the top-left corner; y grows downward.</li><li data-lv="2">A GradientPaint fills the sky.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>The <code>Graphics</code> passed to <code>paintComponent</code> is really a <code>Graphics2D</code>: cast it to get antialiasing (<code>g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)</code>), strokes, gradients and transforms such as <code>g2.rotate(angle, cx, cy)</code> for a turret. Always call <code>super.paintComponent(g)</code> first, or old frames show through.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Drawing with Graphics" aria-label="Drawing with Graphics" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · in the game</p><h2>Drawing with Graphics</h2><div data-demo="g-paint"></div>
 </div></section>
-<section class="slide " data-title="Sprites: the commando’s body" aria-label="Sprites: the commando’s body" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Sprites: the commando’s body" aria-label="Sprites: the commando’s body" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 1 of 5 · <span class="walk-file">Sprites.java</span></p><h2>Sprites: the commando’s body</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;&lt;code&gt;static&lt;/code&gt;: called as &lt;code&gt;Sprites.drawCommando(g, x, y, firing)&lt;/code&gt;, without a Sprites object. (x, y) is the point between the commando’s boots.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Make the four colours used below, each from red, green and blue values (0 to 255).&quot;},{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;&lt;code&gt;fillRect(left, top, width, height)&lt;/code&gt; fills a rectangle. Every part is placed from (x, y): the legs start 22 pixels up (&lt;code&gt;y - 22&lt;/code&gt;) and are 22 tall, so they reach the ground.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;Two black boots, 4 pixels tall, at the very bottom.&quot;},{&quot;l&quot;:[[12,15]],&quot;t&quot;:&quot;The green body from 46 pixels up, then a thin brown belt across it.&quot;},{&quot;l&quot;:[[16,16]],&quot;t&quot;:&quot;Switch to the skin colour for the head, which the next slide draws. Move (x, y) and the whole commando moves with it.&quot;}]"><pre class="run-file" hidden>// (x, y) = the point between the boots, on the ground
 public static void drawCommando(Graphics2D g, int x, int y, boolean firing) {
     Color dark = new Color(47, 93, 44), green = new Color(62, 123, 58);
@@ -216,7 +223,7 @@ public static void drawCommando(Graphics2D g, int x, int y, boolean firing) {
     g.fillRect(x - 12, y - 24, 24, 3);                  // belt
     g.setColor(skin);</pre><ul class="walk-notes"><li>Every part is placed relative to one point (x, y), between the boots.</li><li>Up means y minus something.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Sprites: head, helmet and rifle" aria-label="Sprites: head, helmet and rifle" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Sprites: head, helmet and rifle" aria-label="Sprites: head, helmet and rifle" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 2 of 5 · <span class="walk-file">Sprites.java</span></p><h2>Sprites: head, helmet and rifle</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;fillOval&lt;/code&gt; fills the oval that fits in a box: a 16 × 16 box gives a round head.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;&lt;code&gt;fillArc&lt;/code&gt; fills part of an oval. From 0° to 180° is the top half: the helmet.&quot;},{&quot;l&quot;:[[4,6]],&quot;t&quot;:&quot;A helmet brim and one black eye.&quot;},{&quot;l&quot;:[[7,9]],&quot;t&quot;:&quot;The rifle and its barrel, pointing right, at the height the laser leaves from (36 pixels up).&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;An arm and a hand over the rifle. Later shapes are painted over earlier ones.&quot;},{&quot;l&quot;:[[14,17]],&quot;t&quot;:&quot;Only while firing, a yellow muzzle flash at the end of the barrel.&quot;}]"><pre class="run-file" hidden>    g.fillOval(x - 8, y - 60, 16, 16);                  // head
     g.setColor(dark);
     g.fillArc(x - 10, y - 66, 20, 16, 0, 180);          // helmet
@@ -236,7 +243,7 @@ public static void drawCommando(Graphics2D g, int x, int y, boolean firing) {
     }
 }</pre><ul class="walk-notes"><li>fillArc draws the top half of an oval: the helmet.</li><li>The muzzle flash is drawn only while firing.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Sprites: drone and tank" aria-label="Sprites: drone and tank" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Sprites: drone and tank" aria-label="Sprites: drone and tank" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 3 of 5 · <span class="walk-file">Sprites.java</span></p><h2>Sprites: drone and tank</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A drone is placed by its centre (cx, cy) instead of its feet.&quot;},{&quot;l&quot;:[[3,7]],&quot;t&quot;:&quot;A dark bar for the arms, then two flat grey ovals for the rotors at each end.&quot;},{&quot;l&quot;:[[8,11]],&quot;t&quot;:&quot;The body, and a small red eye in the middle.&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;A tank is placed by the left end of its tracks, on the ground.&quot;},{&quot;l&quot;:[[16,21]],&quot;t&quot;:&quot;&lt;code&gt;fillRoundRect&lt;/code&gt; is a rectangle with rounded corners: the tracks, then the hull and the turret on top.&quot;},{&quot;l&quot;:[[22,23]],&quot;t&quot;:&quot;The cannon starts 10 pixels left of the tank, so it points left, at the player.&quot;}]"><pre class="run-file" hidden>// (cx, cy) = the centre of the drone
 public static void drawDrone(Graphics2D g, int cx, int cy) {
     g.setColor(new Color(58, 63, 71));
@@ -262,7 +269,7 @@ public static void drawTank(Graphics2D g, int x, int y) {
     g.fillRect(x - 10, y - 36, 32, 5);                  // cannon, pointing left
 }</pre><ul class="walk-notes"><li>The same idea for every character.</li><li>The tank’s cannon points left, at the player.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Sprites: bullets, explosions and the laser" aria-label="Sprites: bullets, explosions and the laser" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Sprites: bullets, explosions and the laser" aria-label="Sprites: bullets, explosions and the laser" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 4 of 5 · <span class="walk-file">Sprites.java</span></p><h2>Sprites: bullets, explosions and the laser</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,4]],&quot;t&quot;:&quot;A bullet is a small rounded bar. &lt;code&gt;? :&lt;/code&gt; picks the colour: orange for enemy bullets, yellow for the player’s.&quot;},{&quot;l&quot;:[[7,9]],&quot;t&quot;:&quot;An explosion grows as it ages: at age 0 the radius is 6, at age 20 it is 46. Its alpha (how solid the colour is) falls from 220 to 0.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;A fourth number in &lt;code&gt;new Color(…)&lt;/code&gt; is that alpha. An orange circle with a smaller yellow one inside, both fading as the explosion ages.&quot;},{&quot;l&quot;:[[16,21]],&quot;t&quot;:&quot;The laser is a line 3 pixels thick. The thickness is set back to 1 afterwards, so later drawing is not affected.&quot;}]"><pre class="run-file" hidden>public static void drawBullet(Graphics2D g, int x, int y, boolean enemy) {
     g.setColor(enemy ? new Color(255, 120, 60) : new Color(255, 214, 90));
     g.fillRoundRect(x - 5, y - 2, 10, 4, 4, 4);
@@ -285,7 +292,7 @@ public static void drawLaser(Graphics2D g, int x1, int y, int x2) {
     g.setStroke(new BasicStroke(1));
 }</pre><ul class="walk-notes"><li>The explosion fades by lowering its alpha (transparency).</li><li>Chapter 10 reuses this class unchanged.</li></ul></div>
 </div></section>
-<section class="slide " data-title="paintComponent(): drawing the scene" aria-label="paintComponent(): drawing the scene" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="paintComponent(): drawing the scene" aria-label="paintComponent(): drawing the scene" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 5 of 5 · <span class="walk-file">GamePanel.java</span></p><h2>paintComponent(): drawing the scene</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Swing calls &lt;code&gt;paintComponent&lt;/code&gt; whenever the panel needs drawing. Our code never calls it; it calls &lt;code&gt;repaint()&lt;/code&gt; to ask for it.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Let JPanel clear the old picture first, or the moving player would leave a trail.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;Cast to Graphics2D, which has more drawing tools, and turn on antialiasing for smooth edges.&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;Draw the background, then every drone still in the list.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Draw the commando on top. The last argument is true while a laser is on screen, so the muzzle flash shows.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;If a shot was fired, draw the laser from the end of the rifle to where it stopped.&quot;},{&quot;l&quot;:[[14,18]],&quot;t&quot;:&quot;When the list is empty, write &lt;code&gt;All drones down!&lt;/code&gt; in the middle of the panel.&quot;}]"><pre class="run-file" hidden>@Override
 protected void paintComponent(Graphics g0) {
     super.paintComponent(g0);           // clear the old picture first
@@ -306,16 +313,30 @@ protected void paintComponent(Graphics g0) {
     }
 }</pre><ul class="walk-notes"><li><code>super.paintComponent</code> clears the old picture.</li><li>Draw order: background, drones, player, laser.</li></ul></div>
 </div></section>
-<section class="slide " data-title="repaint() and the Event Dispatch Thread" aria-label="repaint() and the Event Dispatch Thread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="repaint() and the Event Dispatch Thread" aria-label="repaint() and the Event Dispatch Thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>repaint() and the Event Dispatch Thread</h2><div class="g-codeside"><pre class="code small-code">// never call paintComponent yourself
 playerX += 10;
 repaint();               // &quot;please redraw soon&quot;
 
 public static void main(String[] args) {
     SwingUtilities.invokeLater(() -&gt; new GameFrame().setVisible(true));
-}</pre><ul class="pts"><li>Never call <code>paintComponent</code> yourself: call <code>repaint()</code> and Swing draws soon.</li><li>Swing work happens on one thread, the <b>Event Dispatch Thread</b> (EDT).</li><li>Start the GUI with <code>SwingUtilities.invokeLater(…)</code>.</li><li><code>repaint()</code> asks Swing to call paintComponent on its own thread.</li></ul></div>
+}</pre><ul class="pts"><li>Never call <code>paintComponent</code> yourself: call <code>repaint()</code> and Swing draws soon.</li><li>Swing work happens on one thread, the <b>Event Dispatch Thread</b> (EDT).</li><li>Start the GUI with <code>SwingUtilities.invokeLater(…)</code>.</li><li data-lv="2"><code>repaint()</code> asks Swing to call paintComponent on its own thread.</li></ul></div>
 </div></section>
-<section class="slide " data-title="reset()" aria-label="reset()" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Swing threading rules and SwingWorker" aria-label="Swing threading rules and SwingWorker" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Swing threading rules and SwingWorker</h2><div class="cols "><div><pre class="code small-code">// start the GUI on the EDT
+SwingUtilities.invokeLater(() -&gt; new GameFrame().setVisible(true));
+
+// slow work off the EDT
+new SwingWorker&lt;List&lt;Score&gt;, Void&gt;() {
+    @Override protected List&lt;Score&gt; doInBackground() {
+        return loadHighScores();        // background thread
+    }
+    @Override protected void done() {
+        table.setScores(get());          // back on the EDT
+    }
+}.execute();</pre></div><div><ul><li>Rule 1: create and change Swing components <b>only on the EDT</b>. Swing is not thread-safe; breaking the rule gives rare, random glitches.</li><li>Rule 2: never do slow work <b>on</b> the EDT (file, network, long loops) — the window stops repainting and responding.</li><li><code>SwingWorker</code> combines both: <code>doInBackground</code> on a worker thread, <code>done</code> and <code>process</code> on the EDT.</li><li><code>repaint()</code> is safe from any thread: it only queues a paint request on the EDT.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="reset()" aria-label="reset()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 1 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>reset()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;Empty the list, then put three drones back: at (560, 120), (640, 200) and (480, 270).&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;The player goes back to x=80 on the ground (y=330), the score to 0, and no laser.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Tell the window to show &lt;code&gt;Score: 0    Drones left: 3&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;&lt;code&gt;repaint()&lt;/code&gt; asks Swing to call &lt;code&gt;paintComponent&lt;/code&gt; soon. It does not draw anything itself.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Take the keyboard focus back, so the arrow keys work again after the Reset button is clicked.&quot;}]"><pre class="run-file" hidden>public void reset() {
     drones.clear();
     drones.add(new Point(560, 120));
@@ -330,7 +351,7 @@ public static void main(String[] args) {
     requestFocusInWindow();
 }</pre><ul class="walk-notes"><li>Three drones at fixed places, the player back at the start.</li><li>It ends with <code>repaint()</code>.</li></ul></div>
 </div></section>
-<section class="slide " data-title="fire(): the laser" aria-label="fire(): the laser" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="fire(): the laser" aria-label="fire(): the laser" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 2 of 3 · <span class="walk-file">GamePanel.java</span></p><h2>fire(): the laser</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;The laser leaves at the rifle’s height, 36 pixels above the player’s feet. On the ground that is y = 330 − 36 = 294. It flies to the right edge unless it hits something.&quot;},{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;Check each drone: is it to the right of the player, and is its centre within 16 pixels of the laser’s height?&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;Of the drones that pass, keep the nearest one (the smallest x).&quot;},{&quot;l&quot;:[[3,11]],&quot;t&quot;:&quot;From the start no drone is hit: the lowest one is at y=270, 24 pixels away. Press Up once (y=320, laser at 284) and the next shot hits it.&quot;},{&quot;l&quot;:[[13,17]],&quot;t&quot;:&quot;A hit: remove that drone from the list, stop the laser at it, and add 100 to the score.&quot;},{&quot;l&quot;:[[18,20]],&quot;t&quot;:&quot;Update the score label, redraw, and keep the keyboard focus on the panel.&quot;}]"><pre class="run-file" hidden>// One shot: a laser along the rifle&#x27;s height that stops at the first drone
 public void fire() {
     laserY = playerY - 36;
@@ -353,7 +374,7 @@ public void fire() {
     requestFocusInWindow();
 }</pre><ul class="walk-notes"><li>fire() finds the nearest drone ahead, at rifle height.</li><li>A hit removes it from the list and adds 100 points.</li></ul></div>
 </div></section>
-<section class="slide " data-title="updateScore() and main()" aria-label="updateScore() and main()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="updateScore() and main()" aria-label="updateScore() and main()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 3 of 3 · <span class="walk-file">GameFrame.java</span></p><h2>updateScore() and main()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;Change the text of the window’s score label, for example &lt;code&gt;Score: 100    Drones left: 2&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Swing is not thread-safe, so windows must be built and changed on one thread, the &lt;b&gt;Event Dispatch Thread&lt;/b&gt;. &lt;code&gt;invokeLater&lt;/code&gt; hands it the lambda, which makes the window and shows it.&quot;},{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;main then ends, but the program keeps running: the Event Dispatch Thread is still waiting for key presses and clicks.&quot;}]"><pre class="run-file" hidden>public void updateScore(int score, int dronesLeft) {
     scoreLabel.setText(&quot;Score: &quot; + score + &quot;    Drones left: &quot; + dronesLeft);
 }
@@ -363,7 +384,7 @@ public static void main(String[] args) {
     SwingUtilities.invokeLater(() -&gt; new GameFrame().setVisible(true));
 }</pre><ul class="walk-notes"><li>main builds the window with invokeLater, on the EDT.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 3 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="Sprites.java">import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.GradientPaint;
@@ -634,62 +655,62 @@ public class GameFrame extends JFrame {
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java GameFrame</code></p>
 </div></section>
-<section class="slide " data-title="What you should see" aria-label="What you should see" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="What you should see" aria-label="What you should see" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>What you should see</h2><p>The program opens a window instead of printing. When it works:</p><ul class="pts"><li>A window titled “Code Commando - Chapter 9”</li><li>The score and drones left in a label at the top</li><li>The night city, three drones and the commando in the middle</li><li>Fire and Reset buttons at the bottom</li><li>Arrow keys move the commando (up and down use the jump jets); Space fires</li><li>A yellow laser destroys the first drone in its line</li></ul>
 </div></section>
-<section class="slide " data-title="Game task 1: A pause button" aria-label="Game task 1: A pause button" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A pause button" aria-label="Game task 1: A pause button" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A pause button</h2><div class="ex task g-task"><div class="qq">More components.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g9t0r0" data-key="g9t0r0"><label for="g9t0r0">Add a JToggleButton “Pause” to the SOUTH panel</label></li><li><input type="checkbox" id="g9t0r1" data-key="g9t0r1"><label for="g9t0r1">While paused, key presses do nothing</label></li><li><input type="checkbox" id="g9t0r2" data-key="g9t0r2"><label for="g9t0r2">Show “PAUSED” in large letters on the panel</label></li><li><input type="checkbox" id="g9t0r3" data-key="g9t0r3"><label for="g9t0r3">Keep the keyboard focus on the panel after clicking it</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Store a <code>boolean paused</code> in GamePanel, check it at the top of keyPressed, and draw the text in paintComponent when it is true.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: Draw a health pack" aria-label="Game task 2: Draw a health pack" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: Draw a health pack" aria-label="Game task 2: Draw a health pack" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: Draw a health pack</h2><div class="ex task g-task"><div class="qq">Practise Graphics.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g9t1r0" data-key="g9t1r0"><label for="g9t1r0">Add <code>drawHealthPack(Graphics2D g, int x, int y)</code> to Sprites: a white box with a red cross</label></li><li><input type="checkbox" id="g9t1r1" data-key="g9t1r1"><label for="g9t1r1">Draw one on the ground in paintComponent</label></li><li><input type="checkbox" id="g9t1r2" data-key="g9t1r2"><label for="g9t1r2">When the player walks onto it, show “+25 HP” in the label</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Two red fillRect calls make the cross: one tall and thin, one short and wide.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: A menu bar" aria-label="Game task 3: A menu bar" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: A menu bar" aria-label="Game task 3: A menu bar" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: A menu bar</h2><div class="ex task g-task"><div class="qq">Menus are components too.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g9t2r0" data-key="g9t2r0"><label for="g9t2r0">A JMenuBar with a “Game” menu</label></li><li><input type="checkbox" id="g9t2r1" data-key="g9t2r1"><label for="g9t2r1">Items “New game” (calls reset) and “Quit” (closes the window)</label></li><li><input type="checkbox" id="g9t2r2" data-key="g9t2r2"><label for="g9t2r2">Keyboard shortcuts with setAccelerator</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Quit can call <code>dispose()</code> on the frame, or <code>System.exit(0)</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab09/Shape.java" download><code>Shape.java</code></a></li><li><a href="../starter/lab09/RectangleShape.java" download><code>RectangleShape.java</code></a></li><li><a href="../starter/lab09/CircleShape.java" download><code>CircleShape.java</code></a></li><li><a href="../starter/lab09/DrawingPanel.java" download><code>DrawingPanel.java</code></a></li><li><a href="../starter/lab09/DrawingApp.java" download><code>DrawingApp.java</code></a></li><li><a href="../starter/lab09/Lab9Demo.java" download><code>Lab9Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab9Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Add a TriangleShape" aria-label="Lab task 1: Add a TriangleShape" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Add a TriangleShape" aria-label="Lab task 1: Add a TriangleShape" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Add a TriangleShape</h2><div class="ex task"><div class="qq">Support triangles in the drawing app.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l9t0r0" data-key="l9t0r0"><label for="l9t0r0"><code>TriangleShape extends Shape</code></label></li><li><input type="checkbox" id="l9t0r1" data-key="l9t0r1"><label for="l9t0r1">Store three points or compute them from a starting point</label></li><li><input type="checkbox" id="l9t0r2" data-key="l9t0r2"><label for="l9t0r2">Override <code>draw(Graphics g)</code>: filled triangle + black outline</label></li><li><input type="checkbox" id="l9t0r3" data-key="l9t0r3"><label for="l9t0r3">Add an “Add Triangle” button</label></li><li><input type="checkbox" id="l9t0r4" data-key="l9t0r4"><label for="l9t0r4">Update the status label</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Use <code>g.fillPolygon(xs, ys, 3)</code> and <code>g.drawPolygon(xs, ys, 3)</code> with two int arrays.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Mouse-click drawing" aria-label="Lab task 2: Mouse-click drawing" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Mouse-click drawing" aria-label="Lab task 2: Mouse-click drawing" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Mouse-click drawing</h2><div class="ex task"><div class="qq">Draw where the user clicks.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l9t1r0" data-key="l9t1r0"><label for="l9t1r0">Add a mouse listener to DrawingPanel</label></li><li><input type="checkbox" id="l9t1r1" data-key="l9t1r1"><label for="l9t1r1">Draw a small circle at the clicked point</label></li><li><input type="checkbox" id="l9t1r2" data-key="l9t1r2"><label for="l9t1r2">Use the current colour</label></li><li><input type="checkbox" id="l9t1r3" data-key="l9t1r3"><label for="l9t1r3">Update the shape count</label></li><li><input type="checkbox" id="l9t1r4" data-key="l9t1r4"><label for="l9t1r4">Show the clicked coordinates in the status label</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Extend <code>MouseAdapter</code> and override only <code>mouseClicked(MouseEvent e)</code>; read <code>e.getX()</code>, <code>e.getY()</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Colour picker" aria-label="Lab task 3: Colour picker" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Colour picker" aria-label="Lab task 3: Colour picker" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Colour picker</h2><div class="ex task"><div class="qq">Choose any colour with JColorChooser.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l9t2r0" data-key="l9t2r0"><label for="l9t2r0">Add a “Choose Colour” button</label></li><li><input type="checkbox" id="l9t2r1" data-key="l9t2r1"><label for="l9t2r1">Open <code>JColorChooser</code> on click</label></li><li><input type="checkbox" id="l9t2r2" data-key="l9t2r2"><label for="l9t2r2">Store the result as the current colour</label></li><li><input type="checkbox" id="l9t2r3" data-key="l9t2r3"><label for="l9t2r3">Use it for new shapes</label></li><li><input type="checkbox" id="l9t2r4" data-key="l9t2r4"><label for="l9t2r4">Show its name or RGB value in the status label</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans"><code>JColorChooser.showDialog(this, "Pick a colour", current)</code> returns null if the user cancels.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Undo and redo</h2><div class="ex task report"><div class="qq">Extend the drawing app with history.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l9e0r0" data-key="l9e0r0"><label for="l9e0r0">Undo stack of previous states and redo stack of undone states</label></li><li><input type="checkbox" id="l9e0r1" data-key="l9e0r1"><label for="l9e0r1"><code>undo()</code> and <code>redo()</code> in DrawingPanel</label></li><li><input type="checkbox" id="l9e0r2" data-key="l9e0r2"><label for="l9e0r2">Undo and Redo buttons</label></li><li><input type="checkbox" id="l9e0r3" data-key="l9e0r3"><label for="l9e0r3">Ignore or disable them when there is nothing to undo/redo</label></li><li><input type="checkbox" id="l9e0r4" data-key="l9e0r4"><label for="l9e0r4">Clear the redo stack when a new shape is added</label></li><li><input type="checkbox" id="l9e0r5" data-key="l9e0r5"><label for="l9e0r5">Update the status label after each operation</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Freehand drawing with mouse drag</h2><div class="ex task report"><div class="qq">Draw by dragging the mouse.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l9e1r0" data-key="l9e1r0"><label for="l9e1r0">Add a MouseMotionListener to DrawingPanel</label></li><li><input type="checkbox" id="l9e1r1" data-key="l9e1r1"><label for="l9e1r1">Store the line segments created while dragging</label></li><li><input type="checkbox" id="l9e1r2" data-key="l9e1r2"><label for="l9e1r2">Draw each segment in the selected colour</label></li><li><input type="checkbox" id="l9e1r3" data-key="l9e1r3"><label for="l9e1r3">Freehand Mode toggle and a brush size selector (Small, Medium, Large)</label></li><li><input type="checkbox" id="l9e1r4" data-key="l9e1r4"><label for="l9e1r4">Use Graphics2D to set the line thickness</label></li><li><input type="checkbox" id="l9e1r5" data-key="l9e1r5"><label for="l9e1r5">Switch between shape mode and freehand mode</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">Why does GamePanel override paintComponent instead of drawing in fire()?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Swing decides when to paint (after resizing, covering, repaint()). Everything drawn must come from paintComponent, or it disappears at the next repaint.</div></details></div><div class="ex"><div class="qq">Why is <code>super.paintComponent(g0)</code> the first line?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">It clears the panel. Without it, the old picture stays and moving objects leave trails.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">Why are the buttons set to <code>setFocusable(false)</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A clicked button takes the keyboard focus, so the arrow keys would stop reaching the panel.</div></details></div><div class="ex"><div class="qq">Why is the window built inside <code>SwingUtilities.invokeLater</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Swing is not thread-safe: all Swing work must happen on the Event Dispatch Thread.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game9"></div><script type="application/json" class="quiz-json">[{"q": "Which class is the window?", "o": ["JPanel", "JFrame", "JButton", "Graphics"], "a": 1, "w": "JFrame is the top-level window."}, {"q": "In BorderLayout, the game panel goes in\u2026", "o": ["NORTH", "CENTER", "SOUTH", "EAST"], "a": 1, "w": "CENTER takes all the space that is left."}, {"q": "On screen, increasing y moves a shape\u2026", "o": ["up", "down", "left", "right"], "a": 1, "w": "(0, 0) is the top-left corner."}, {"q": "To redraw after a change you call\u2026", "o": ["paintComponent(g)", "repaint()", "draw()", "update()"], "a": 1, "w": "repaint() asks Swing to paint soon."}, {"q": "A button click is delivered to\u2026", "o": ["a KeyListener", "an ActionListener", "paintComponent", "main"], "a": 1, "w": "addActionListener registers it."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>Swing components (JFrame, JPanel, JButton, JLabel) are placed by layout managers.</li><li>Listeners turn clicks and key presses into method calls.</li><li>paintComponent draws everything; (0, 0) is top-left and y grows down.</li><li>repaint() asks for a redraw; Swing work belongs on the Event Dispatch Thread.</li><li>Next mission: make it move on its own.</li></ul><div class="nextcard"><a class="btn pri" href="10-animation.html">Next: Mission 10 · Bring it to life</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -700,6 +721,7 @@ public class GameFrame extends JFrame {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

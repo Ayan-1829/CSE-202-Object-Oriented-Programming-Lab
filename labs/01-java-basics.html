@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,86 +54,98 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Java Syntax, Data Types &amp; Control Flow" aria-label="Java Syntax, Data Types &amp; Control Flow" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Java Syntax, Data Types &amp; Control Flow" aria-label="Java Syntax, Data Types &amp; Control Flow" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="1" aria-hidden="true"></div>
 <span class="badge big">1</span>
 <p class="kicker">Chapter 1 · Lab I · CSE 202</p>
 <h1>Java Syntax, Data Types & Control Flow</h1>
 <p class="g-mission">Mission 1 · The numbers behind the game</p>
 <p class="lead">Meet Code Commando. Its health, ammo and score are variables; decisions and loops make it react.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 1 · The numbers behind the game</p><h2>Your mission</h2><div class="hook"><p class="q">Every game you have played is secretly a spreadsheet in a hurry. Behind the explosions, the computer is just updating a few numbers, sixty times a second.</p><p>Health 100, ammo 5, score 0, name “Ranger”: in Java each one lives in a <b>variable</b> with a <b>type</b>. Add <code>if</code> and <code>switch</code> to make decisions and loops to repeat them, and the numbers start to fight back.</p></div>
 </div></section>
-<section class="slide " data-title="Your mission (cont.)" aria-label="Your mission (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission (cont.)" aria-label="Your mission (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 1 · The numbers behind the game</p><h2>Your mission (cont.)</h2><div data-demo="g-intro"></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner fit">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Chapter 1 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Set up and check a JDK with an IDE (NetBeans, Eclipse or IntelliJ IDEA)</li><li>Explain how <code>GameBasics.java</code> becomes bytecode that the JVM runs</li><li>Store game data in the eight primitive types and <code>String</code></li><li>Turn a <code>double</code> hit into <code>int</code> health with a cast</li><li>Make game decisions with <code>if / else if / else</code> and <code>switch</code></li><li>Repeat actions with <code>for</code>, <code>while</code> and <code>do-while</code>, steered by <code>break</code> and <code>continue</code></li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Create folders and save files</li><li>No Java yet: this chapter starts from zero</li><li>JDK 11 or later and an IDE installed (the setup slides help)</li><li>The lab tasks also read keyboard input (<code>Scanner</code>) and use a first array: their hints show how</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 4 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 1 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Install Java and NetBeans</a></li><li><a href="#s=9">Today’s build: the game program</a></li><li><a href="#s=10">The topics: the idea, then the game</a></li><li><a href="#s=29">Run the game</a></li><li><a href="#s=30">Game practice tasks</a></li><li><a href="#s=33">Lab tasks</a></li><li><a href="#s=38">Lab report exercises</a></li><li><a href="#s=41">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 1 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Install Java and NetBeans</a></li><li><a href="#n=9">Today’s build: the game program</a></li><li><a href="#n=10">The topics: the idea, then the game</a></li><li><a href="#n=32">Run the game</a></li><li><a href="#n=33">Game practice tasks</a></li><li><a href="#n=36">Lab tasks</a></li><li><a href="#n=41">Lab report exercises</a></li><li><a href="#n=44">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Which Java do you need?" aria-label="Which Java do you need?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Which Java do you need?" aria-label="Which Java do you need?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Setting up · 1 of 4</p><h2>Which Java do you need?</h2><ul class="big-list"><li>A <b>JDK</b> (Java Development Kit): it contains the compiler <code>javac</code> and the runtime <code>java</code>. A JRE alone cannot compile.</li><li>Use the current <b>LTS</b> release, <b>JDK 25</b>, from the official Java site <code>oracle.com/java</code>. These labs need JDK 11 or later.</li><li>Install the JDK <b>first</b>, then the IDE: this course uses <b>Apache NetBeans</b>.</li><li>On the next slides, pick your operating system: each slide has direct download links, the steps and a YouTube video link.</li></ul>
 </div></section>
-<section class="slide " data-title="Install the JDK" aria-label="Install the JDK" tabindex="-1"><div class="slide-inner fit">
+<section data-lv="1" class="slide " data-title="Install the JDK" aria-label="Install the JDK" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Setting up · 2 of 4</p><h2>Install the JDK</h2><div class="os-setup" data-setup="jdk"></div>
 </div></section>
-<section class="slide " data-title="Install Apache NetBeans" aria-label="Install Apache NetBeans" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Install Apache NetBeans" aria-label="Install Apache NetBeans" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Setting up · 3 of 4</p><h2>Install Apache NetBeans</h2><div class="os-setup" data-setup="nb"></div>
 </div></section>
-<section class="slide " data-title="Your first project in NetBeans" aria-label="Your first project in NetBeans" tabindex="-1"><div class="slide-inner fit">
+<section data-lv="1" class="slide " data-title="Your first project in NetBeans" aria-label="Your first project in NetBeans" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Setting up · 4 of 4</p><h2>Your first project in NetBeans</h2><div class="os-setup" data-setup="proj"></div>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 1</p><h2>Today’s build</h2><ul class="pts"><li>One class, <code>GameBasics</code>, about 60 lines, with everything inside <code>main</code>.</li><li>Each topic below adds one short section to it. It prints a battle log; pictures come in Chapter 9.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Print the player’s stats</li><li>Cast a 12.75 hit to a whole number</li><li>Pick the health bar colour with if-else</li><li>Pick a weapon with switch</li><li>Fire a 3-shot burst with for</li><li>Shoot a drone until it falls with while</li><li>Skip a jammed shot and stop at an empty clip</li><li>Clear the waves with do-while</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>GameBasics.java</code> <span class="muted">(64 lines)</span></li></ul><p class="muted">64 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="Your first Java program" aria-label="Your first Java program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your first Java program" aria-label="Your first Java program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6</p><h2>Your first Java program</h2><div class="g-ingame"><div>In the game:</div><div>From GameBasics.java to a running program</div></div><div class="g-codeside g-topic"><pre class="code small-code">public class GameBasics {
     public static void main(String[] args) {
         System.out.println(&quot;Mission start!&quot;);
     }
-}</pre><ul class="pts"><li>Java code lives inside a <b>class</b>; the file is named after the class.</li><li><code>javac GameBasics.java</code> compiles it to bytecode, <code>GameBasics.class</code>.</li><li><code>java GameBasics</code> starts the JVM, which runs <code>main</code>.</li><li>Every statement lives inside a class.</li></ul></div>
+}</pre><ul class="pts"><li>Java code lives inside a <b>class</b>; the file is named after the class.</li><li><code>javac GameBasics.java</code> compiles it to bytecode, <code>GameBasics.class</code>.</li><li><code>java GameBasics</code> starts the JVM, which runs <code>main</code>.</li><li data-lv="2">Every statement lives inside a class.</li></ul></div>
 </div></section>
-<section class="slide " data-title="From GameBasics.java to a running program" aria-label="From GameBasics.java to a running program" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="JShell: try Java one line at a time" aria-label="JShell: try Java one line at a time" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 1 of 6</p><h2>JShell: try Java one line at a time</h2><div class="cols "><div><pre class="code small-code">$ jshell
+jshell&gt; int health = 100;
+health ==&gt; 100
+jshell&gt; double damage = 12.75;
+jshell&gt; health - (int) damage
+$3 ==&gt; 88
+jshell&gt; 7 / 2
+$4 ==&gt; 3
+jshell&gt; /vars
+jshell&gt; /exit</pre></div><div><ul><li><b>JShell</b> (Java 9+) is a REPL: type an expression and see its value at once — no class, no <code>main</code>, no compile step.</li><li>Perfect for checking a cast, an operator or a library method before you put it in the game.</li><li><code>/vars</code>, <code>/methods</code> and <code>/list</code> show what you have defined; <code>/open File.java</code> loads code.</li><li>Professional habit: test a small idea in isolation before changing a big program.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="From GameBasics.java to a running program" aria-label="From GameBasics.java to a running program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>From GameBasics.java to a running program</h2><div data-demo="g-jvm"></div>
 </div></section>
-<section class="slide " data-title="Variables and data types" aria-label="Variables and data types" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Variables and data types" aria-label="Variables and data types" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>Variables and data types</h2><div class="g-ingame"><div>In the game:</div><div>Variables: the numbers on the screen</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">GameBasics.java</div><div>·</div><div>The player’s stats</div></div><pre class="code small-code wide">// 1. Variables: the player&#x27;s stats
 String name = &quot;Ranger&quot;;
 int health = 100;
 int ammo = 5;
 double damage = 12.75;
 boolean alive = true;
-System.out.println(name + &quot; | health &quot; + health + &quot; | ammo &quot; + ammo + &quot; | alive &quot; + alive);</pre></div><ul class="pts"><li>A <b>variable</b> is a named box that holds one value.</li><li>Its <b>type</b> decides what may go in: whole numbers, decimals, one character, true/false or text.</li><li>Declare it once with its type, then use it by name.</li><li>Five variables, four types: <code>health</code> and <code>ammo</code> are both <code>int</code>, and still hold different values.</li></ul></div>
+System.out.println(name + &quot; | health &quot; + health + &quot; | ammo &quot; + ammo + &quot; | alive &quot; + alive);</pre></div><ul class="pts"><li>A <b>variable</b> is a named box that holds one value.</li><li>Its <b>type</b> decides what may go in: whole numbers, decimals, one character, true/false or text.</li><li>Declare it once with its type, then use it by name.</li><li data-lv="2">Five variables, four types: <code>health</code> and <code>ammo</code> are both <code>int</code>, and still hold different values.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Variables: the numbers on the screen" aria-label="Variables: the numbers on the screen" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Variables: the numbers on the screen" aria-label="Variables: the numbers on the screen" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · in the game</p><h2>Variables: the numbers on the screen</h2><div data-demo="g-hud"></div>
 </div></section>
-<section class="slide " data-title="Variables: the numbers on the screen (in code)" aria-label="Variables: the numbers on the screen (in code)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Variables: the numbers on the screen (in code)" aria-label="Variables: the numbers on the screen (in code)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · in the game, in code</p><h2>Variables: the numbers on the screen</h2><div class="scrollx"><table class="doc"><thead><tr><th>Type</th><th>In the game</th><th>Example</th></tr></thead><tbody><tr><td>byte / short</td><td>small whole numbers</td><td><code>byte lives = 3;</code> · <code>short level = 1;</code></td></tr><tr><td>int</td><td>most whole numbers</td><td><code>int health = 100;</code></td></tr><tr><td>long</td><td>huge whole numbers (suffix L)</td><td><code>long highScore = 2500000000L;</code></td></tr><tr><td>float</td><td>decimals, less precise (suffix f)</td><td><code>float speed = 2.5f;</code></td></tr><tr><td>double</td><td>decimals, the usual choice</td><td><code>double damage = 12.75;</code></td></tr><tr><td>char</td><td>one character</td><td><code>char rank = 'B';</code></td></tr><tr><td>boolean</td><td>true or false</td><td><code>boolean alive = true;</code></td></tr><tr><td>String</td><td>text (a class, not a primitive)</td><td><code>String name = "Ranger";</code></td></tr></tbody></table></div><ul class="pts"><li>Use <code>int</code> for whole numbers and <code>double</code> for decimals. Reach for the others only with a reason, such as <code>long</code> for a number too big for <code>int</code>.</li></ul>
 </div></section>
-<section class="slide " data-title="Type casting" aria-label="Type casting" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Type casting" aria-label="Type casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Type casting</h2><div class="g-ingame"><div>In the game:</div><div>Type casting: damage into health</div></div><div class="g-codeside g-topic"><pre class="code small-code">int hit = (int) damage;                 // narrowing: 12.75 -&gt; 12
 health = health - hit;                  // 100 - 12 = 88
 double healthAsDouble = health;         // widening: 88 -&gt; 88.0
-char nextRank = (char) (rank - 1);      // &#x27;B&#x27; - 1 = &#x27;A&#x27;</pre><ul class="pts"><li><b>Widening</b>: a small type goes into a bigger one by itself (int → double).</li><li><b>Narrowing</b>: a bigger type into a smaller one needs a cast, <code>(int)</code>, and drops the fraction.</li><li>Watch int ÷ int: 7 / 2 is 3. Cast one side to get 3.5.</li><li>The cast truncates: 12.75 becomes 12, not 13.</li></ul></div>
-</div></section>
-<section class="slide " data-title="Type casting: damage into health" aria-label="Type casting: damage into health" tabindex="-1"><div class="slide-inner">
+char nextRank = (char) (rank - 1);      // &#x27;B&#x27; - 1 = &#x27;A&#x27;</pre><ul class="pts"><li><b>Widening</b>: a small type goes into a bigger one by itself (int → double).</li><li><b>Narrowing</b>: a bigger type into a smaller one needs a cast, <code>(int)</code>, and drops the fraction.</li><li>Watch int ÷ int: 7 / 2 is 3. Cast one side to get 3.5.</li><li data-lv="2">The cast truncates: 12.75 becomes 12, not 13.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Integer arithmetic happens in <code>int</code> even for <code>byte</code> and <code>short</code>: <code>byte b = 10; b = b * 2;</code> does not compile. <code>Math.round(12.75)</code> returns 13 (a <code>long</code>), <code>(int) 12.75</code> is 12, and <code>(int) -12.75</code> is −12 — casting truncates toward zero, <code>Math.floor</code> goes down. <code>char</code> is a number too: <code>(char) ('A' + 2)</code> is <code>'C'</code>.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Type casting: damage into health" aria-label="Type casting: damage into health" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · in the game</p><h2>Type casting: damage into health</h2><div data-demo="g-cast"></div>
 </div></section>
-<section class="slide " data-title="Casting the damage" aria-label="Casting the damage" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Casting the damage" aria-label="Casting the damage" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 1 of 1 · <span class="walk-file">GameBasics.java</span></p><h2>Casting the damage</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A comment, for people reading the code. Java ignores everything after &lt;code&gt;//&lt;/code&gt; on a line.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;&lt;code&gt;damage&lt;/code&gt; is 12.75, a &lt;code&gt;double&lt;/code&gt;. &lt;code&gt;(int)&lt;/code&gt; in front turns it into a whole number by cutting off the .75, so &lt;code&gt;hit&lt;/code&gt; becomes 12. It does not round.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Read it right to left: first work out &lt;code&gt;health - hit&lt;/code&gt; (100 − 12 = 88), then store 88 back in &lt;code&gt;health&lt;/code&gt;. The old 100 is gone.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Print one line. Each &lt;code&gt;+&lt;/code&gt; glues the next piece on, so it prints &lt;code&gt;Hit for 12.75 -&gt; loses 12 -&gt; health 88&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// 2. Casting: a 12.75 hit becomes a whole number
 int hit = (int) damage;
 health = health - hit;
 System.out.println(&quot;Hit for &quot; + damage + &quot; -&gt; loses &quot; + hit + &quot; -&gt; health &quot; + health);</pre><ul class="walk-notes"><li><code>(int) damage</code> drops .75: the health loses 12.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The if-else statement" aria-label="The if-else statement" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The if-else statement" aria-label="The if-else statement" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6</p><h2>The if-else statement</h2><div class="g-ingame"><div>In the game:</div><div>if / else: the health bar colour</div></div><div class="g-codeside g-topic"><pre class="code small-code">if (health &gt;= 70) {
     System.out.println(health + &quot; HP: Healthy (green bar)&quot;);
 } else if (health &gt;= 30) {
@@ -141,12 +154,12 @@ System.out.println(&quot;Hit for &quot; + damage + &quot; -&gt; loses &quot; + h
     System.out.println(health + &quot; HP: Critical (red bar)&quot;);
 } else {
     System.out.println(&quot;Game over&quot;);
-}</pre><ul class="pts"><li><code>if</code> runs a block only when its condition is <code>true</code>.</li><li><code>else if</code> tests the next condition; <code>else</code> catches the rest.</li><li>Only the <b>first</b> true branch runs.</li><li>88 HP: the first test is true, so the other branches are skipped.</li></ul></div>
+}</pre><ul class="pts"><li><code>if</code> runs a block only when its condition is <code>true</code>.</li><li><code>else if</code> tests the next condition; <code>else</code> catches the rest.</li><li>Only the <b>first</b> true branch runs.</li><li data-lv="2">88 HP: the first test is true, so the other branches are skipped.</li></ul></div>
 </div></section>
-<section class="slide " data-title="if / else: the health bar colour" aria-label="if / else: the health bar colour" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="if / else: the health bar colour" aria-label="if / else: the health bar colour" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · in the game</p><h2>if / else: the health bar colour</h2><div data-demo="g-ifflow"></div>
 </div></section>
-<section class="slide " data-title="The health bar colour" aria-label="The health bar colour" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The health bar colour" aria-label="The health bar colour" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 1 of 1 · <span class="walk-file">GameBasics.java</span></p><h2>The health bar colour</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Is &lt;code&gt;health&lt;/code&gt; (88) at least 70? Yes, so Java runs the code inside the first pair of braces.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;It prints &lt;code&gt;Health bar: green&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,8]],&quot;t&quot;:&quot;Once one branch has run, every &lt;code&gt;else&lt;/code&gt; after it is skipped. The yellow test is only reached when health is below 70, and red only when it is below 30.&quot;},{&quot;l&quot;:[[2,8]],&quot;t&quot;:&quot;Try it in your head: with health 45 the first test fails and the second passes, so the bar is yellow. With 10 both tests fail, and &lt;code&gt;else&lt;/code&gt; prints red.&quot;}]"><pre class="run-file" hidden>// 3. if-else: the colour of the health bar
 if (health &gt;= 70) {
     System.out.println(&quot;Health bar: green&quot;);
@@ -156,29 +169,42 @@ if (health &gt;= 70) {
     System.out.println(&quot;Health bar: red&quot;);
 }</pre><ul class="walk-notes"><li>88 is at least 70, so the first branch runs and the rest are skipped.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The switch statement" aria-label="The switch statement" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The switch statement" aria-label="The switch statement" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>The switch statement</h2><div class="g-ingame"><div>In the game:</div><div>switch: pick a weapon</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">GameBasics.java</div><div>·</div><div>Weapon select</div></div><pre class="code small-code">// 4. switch: key 2 picks the rifle
 int key = 2;
 switch (key) {
     case 1:  System.out.println(&quot;Weapon: Pistol&quot;); break;
     case 2:  System.out.println(&quot;Weapon: Rifle&quot;);  break;
     default: System.out.println(&quot;Weapon: Fists&quot;);
-}</pre></div><ul class="pts"><li><code>switch</code> picks one <code>case</code> by the value of a variable.</li><li><code>break</code> ends the case; without it the next case runs too (fall-through).</li><li><code>default</code> runs when no case matches.</li><li>key 2 jumps straight to <code>case 2</code>; <code>break</code> stops it there.</li></ul></div>
-</div></section>
-<section class="slide " data-title="switch: pick a weapon" aria-label="switch: pick a weapon" tabindex="-1"><div class="slide-inner">
+}</pre></div><ul class="pts"><li><code>switch</code> picks one <code>case</code> by the value of a variable.</li><li><code>break</code> ends the case; without it the next case runs too (fall-through).</li><li><code>default</code> runs when no case matches.</li><li data-lv="2">key 2 jumps straight to <code>case 2</code>; <code>break</code> stops it there.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Java 14+ switch expressions have no fall-through and return a value: <code>String weapon = switch (key) { case 1 -&gt; "Pistol"; case 2 -&gt; "Rifle"; case 3 -&gt; "Shotgun"; default -&gt; "Fists"; };</code> — several labels can share an arm: <code>case 4, 5 -&gt; …</code>.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="switch: pick a weapon" aria-label="switch: pick a weapon" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · in the game</p><h2>switch: pick a weapon</h2><div data-demo="g-switch"></div>
 </div></section>
-<section class="slide " data-title="Loops" aria-label="Loops" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Loops" aria-label="Loops" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>Loops</h2><div class="g-ingame"><div>In the game:</div><div>Loops: fire, fire, fire</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">GameBasics.java</div><div>·</div><div>Burst fire</div></div><pre class="code small-code">// 5. for: a burst of exactly 3 shots
 for (int shot = 1; shot &lt;= 3; shot++) {
     ammo--;
     System.out.println(&quot;Shot &quot; + shot + &quot;, ammo left &quot; + ammo);
-}</pre></div><ul class="pts"><li>A loop repeats a block of code. <code>for (start; test; update)</code>: you know how many times.</li><li><code>while</code> tests first (may run zero times); <code>do-while</code> tests after (runs at least once).</li><li><code>break</code> leaves the loop at once; <code>continue</code> skips to the next round.</li><li>Exactly three shots: start, test and update all sit in the header.</li></ul></div>
+}</pre></div><ul class="pts"><li>A loop repeats a block of code. <code>for (start; test; update)</code>: you know how many times.</li><li><code>while</code> tests first (may run zero times); <code>do-while</code> tests after (runs at least once).</li><li><code>break</code> leaves the loop at once; <code>continue</code> skips to the next round.</li><li data-lv="2">Exactly three shots: start, test and update all sit in the header.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Loops: fire, fire, fire" aria-label="Loops: fire, fire, fire" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Debugging with breakpoints" aria-label="Debugging with breakpoints" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Debugging with breakpoints</h2><ul><li>Printing values works, but a <b>debugger</b> shows every variable without changing the code. In NetBeans: click the line number to set a <b>breakpoint</b>, then Debug ▸ Debug Project (Ctrl+F5).</li><li><b>Step Over</b> (F8) runs one line; <b>Step Into</b> (F7) enters a method call; <b>Continue</b> (F5) runs to the next breakpoint.</li><li>The <b>Variables</b> window shows <code>ammo</code>, <code>shot</code> and <code>health</code> after every step; a <b>watch</b> evaluates any expression, e.g. <code>ammo &lt;= 0</code>.</li><li><b>Conditional breakpoints</b> stop only when a condition holds — <code>shot == 3</code> — so you don’t press F8 a hundred times in a loop.</li><li>Find an infinite loop by pausing the running program (Debug ▸ Pause) and looking at where each thread is.</li></ul>
+</div></section>
+<section class="slide lv-x" data-lv="3" data-title="Random numbers and game balance" aria-label="Random numbers and game balance" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Random numbers and game balance</h2><div class="cols "><div><pre class="code small-code">import java.util.Random;
+
+Random rng = new Random(42);   // fixed seed
+int roll = rng.nextInt(100);   // 0..99
+boolean crit = roll &lt; 15;      // 15% chance
+double dmg = 10 + rng.nextDouble() * 5;  // 10.0..15.0
+int r = java.util.concurrent.ThreadLocalRandom
+            .current().nextInt(1, 7);   // dice 1..6</pre></div><div><ul><li><code>Random</code> is a <b>pseudo-random</b> generator: the same <b>seed</b> gives the same sequence — perfect for repeatable tests and replays.</li><li><code>nextInt(n)</code> is uniform on 0 … n−1. <code>Math.random()</code> gives a double in [0, 1).</li><li>Game feel: a 15% critical chance over 20 shots gives on average 3 crits, but 0 happens about 4% of the time — players notice streaks.</li><li>For passwords and tokens use <code>SecureRandom</code>, never <code>Random</code>.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Loops: fire, fire, fire" aria-label="Loops: fire, fire, fire" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · in the game</p><h2>Loops: fire, fire, fire</h2><div data-demo="g-loops"></div>
 </div></section>
-<section class="slide " data-title="Destroy the drone" aria-label="Destroy the drone" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Destroy the drone" aria-label="Destroy the drone" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 1 of 3 · <span class="walk-file">GameBasics.java</span></p><h2>Destroy the drone</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The drone starts with 60 health.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;&lt;code&gt;while&lt;/code&gt; checks its condition before every round: is the drone still alive (health above 0)? 60 &amp;gt; 0, so the body runs.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;&lt;code&gt;droneHealth -= 25&lt;/code&gt; is short for &lt;code&gt;droneHealth = droneHealth - 25&lt;/code&gt;: 60 becomes 35.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;&lt;code&gt;Math.max(droneHealth, 0)&lt;/code&gt; gives the larger of the two numbers, so a health below 0 is printed as 0.&quot;},{&quot;l&quot;:[[3,6]],&quot;t&quot;:&quot;Back to the test: 35 &amp;gt; 0, shoot (10); 10 &amp;gt; 0, shoot (−15, printed as 0). Now −15 &amp;gt; 0 is false and the loop stops: three shots, and nobody had to count them in advance.&quot;}]"><pre class="run-file" hidden>// 6. while: shoot the drone until it falls
 int droneHealth = 60;
 while (droneHealth &gt; 0) {
@@ -186,7 +212,7 @@ while (droneHealth &gt; 0) {
     System.out.println(&quot;Drone health &quot; + Math.max(droneHealth, 0));
 }</pre><ul class="walk-notes"><li>We do not know in advance how many shots it takes: three.</li></ul></div>
 </div></section>
-<section class="slide " data-title="A jam and an empty clip" aria-label="A jam and an empty clip" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="A jam and an empty clip" aria-label="A jam and an empty clip" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 2 of 3 · <span class="walk-file">GameBasics.java</span></p><h2>A jam and an empty clip</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A &lt;code&gt;for&lt;/code&gt; loop that would try shots 1 to 5. Before it starts, &lt;code&gt;ammo&lt;/code&gt; is 2: the burst used 3 of the 5.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;On shot 2 the gun jams. &lt;code&gt;continue&lt;/code&gt; skips the rest of this round and goes straight on to shot 3.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;When the clip is empty, &lt;code&gt;break&lt;/code&gt; leaves the loop completely.&quot;},{&quot;l&quot;:[[5,6]],&quot;t&quot;:&quot;Otherwise, use one bullet and print how many are left.&quot;},{&quot;l&quot;:[[2,7]],&quot;t&quot;:&quot;So: shot 1 fires (ammo 1), shot 2 jams, shot 3 fires (ammo 0), and shot 4 finds the clip empty and breaks. Shot 5 never happens.&quot;}]"><pre class="run-file" hidden>// 7. break and continue: a jammed shot, then an empty clip
 for (int shot = 1; shot &lt;= 5; shot++) {
     if (shot == 2) continue;            // jammed: skip this shot
@@ -195,7 +221,7 @@ for (int shot = 1; shot &lt;= 5; shot++) {
     System.out.println(&quot;Bang! ammo left &quot; + ammo);
 }</pre><ul class="walk-notes"><li><code>continue</code> skips shot 2; <code>break</code> stops when ammo is 0.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Waves" aria-label="Waves" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Waves" aria-label="Waves" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 3 of 3 · <span class="walk-file">GameBasics.java</span></p><h2>Waves</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;5 enemies are waiting, and no wave has been fought yet.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;&lt;code&gt;do&lt;/code&gt; runs the body first, with no test: &lt;code&gt;wave&lt;/code&gt; becomes 1, 3 enemies are cleared (5 − 3 = 2) and it prints &lt;code&gt;Wave 1 cleared&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;Only now is the condition tested: 2 &amp;gt; 0, so go round again. Wave 2 leaves −1 enemies, −1 &amp;gt; 0 is false, and the loop ends after two waves.&quot;},{&quot;l&quot;:[[4,8]],&quot;t&quot;:&quot;Use &lt;code&gt;do-while&lt;/code&gt; when the body must run at least once, like the first wave of a game.&quot;}]"><pre class="run-file" hidden>// 8. do-while: fight waves until no enemies are left
 int enemies = 5;
 int wave = 0;
@@ -205,7 +231,7 @@ do {
     System.out.println(&quot;Wave &quot; + wave + &quot; cleared&quot;);
 } while (enemies &gt; 0);</pre><ul class="walk-notes"><li>The body runs first, then <code>enemies &gt; 0</code> is tested.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 1 file</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="GameBasics.java">public class GameBasics {
     public static void main(String[] args) {
 
@@ -271,7 +297,7 @@ do {
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java GameBasics</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java GameBasics" data-steps="[{&quot;o&quot;:&quot;Ranger | health 100 | ammo 5 | alive true&quot;,&quot;f&quot;:[[0,10]]},{&quot;o&quot;:&quot;Hit for 12.75 -&gt; loses 12 -&gt; health 88&quot;,&quot;f&quot;:[[0,15]]},{&quot;o&quot;:&quot;Health bar: green&quot;,&quot;f&quot;:[[0,19]]},{&quot;o&quot;:&quot;Weapon: Rifle&quot;,&quot;f&quot;:[[0,30]]},{&quot;o&quot;:&quot;Shot 1, ammo left 4&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;Shot 2, ammo left 3&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;Shot 3, ammo left 2&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;Drone health 35&quot;,&quot;f&quot;:[[0,44]]},{&quot;o&quot;:&quot;Drone health 10&quot;,&quot;f&quot;:[[0,44]]},{&quot;o&quot;:&quot;Drone health 0&quot;,&quot;f&quot;:[[0,44]]},{&quot;o&quot;:&quot;Bang! ammo left 1&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;Bang! ammo left 0&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;Wave 1 cleared&quot;,&quot;f&quot;:[[0,61]]},{&quot;o&quot;:&quot;Wave 2 cleared&quot;,&quot;f&quot;:[[0,61]]}]"><pre class="run-file" data-file="GameBasics.java" hidden>public class GameBasics {
     public static void main(String[] args) {
 
@@ -337,58 +363,58 @@ do {
     }
 }</pre></div>
 </div></section>
-<section class="slide " data-title="Game task 1: Add a shield" aria-label="Game task 1: Add a shield" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: Add a shield" aria-label="Game task 1: Add a shield" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: Add a shield</h2><div class="ex task g-task"><div class="qq">Give the commando a shield that soaks up damage first.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g1t0r0" data-key="g1t0r0"><label for="g1t0r0">Declare <code>int shield = 30;</code> and print it with the stats</label></li><li><input type="checkbox" id="g1t0r1" data-key="g1t0r1"><label for="g1t0r1">When a hit arrives, take it from the shield first; only the rest reduces health</label></li><li><input type="checkbox" id="g1t0r2" data-key="g1t0r2"><label for="g1t0r2">Use an <code>if</code> so the shield never goes below 0</label></li><li><input type="checkbox" id="g1t0r3" data-key="g1t0r3"><label for="g1t0r3">Print shield and health after a hit of 45</label></li><li><input type="checkbox" id="g1t0r4" data-key="g1t0r4"><label for="g1t0r4">Check, each time from 100 health and 30 shield: a hit of 10 leaves 20 shield, 100 health; 30 leaves 0 shield, 100 health; 45 leaves 0 shield, 85 health</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Work out <code>int overflow = hit - shield;</code> first. If it is positive the shield is gone and health loses <code>overflow</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: A fourth weapon" aria-label="Game task 2: A fourth weapon" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: A fourth weapon" aria-label="Game task 2: A fourth weapon" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: A fourth weapon</h2><div class="ex task g-task"><div class="qq">Add key 4: a Laser with 40 damage.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g1t1r0" data-key="g1t1r0"><label for="g1t1r0">Add <code>case 4</code> to the switch</label></li><li><input type="checkbox" id="g1t1r1" data-key="g1t1r1"><label for="g1t1r1">Try keys 1 to 5 in a for loop and print each weapon</label></li><li><input type="checkbox" id="g1t1r2" data-key="g1t1r2"><label for="g1t1r2">For each weapon, count the shots needed to destroy a 60 HP drone (a while loop inside the for loop)</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Put the while loop inside the for loop, and reset <code>droneHealth</code> to 60 for every weapon.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: Accuracy grade" aria-label="Game task 3: Accuracy grade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: Accuracy grade" aria-label="Game task 3: Accuracy grade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: Accuracy grade</h2><div class="ex task g-task"><div class="qq">Grade the player from shots fired and hits.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g1t2r0" data-key="g1t2r0"><label for="g1t2r0"><code>int shotsFired = 40, hits = 31;</code></label></li><li><input type="checkbox" id="g1t2r1" data-key="g1t2r1"><label for="g1t2r1">Work out the accuracy as a percentage in a double (watch out for integer division)</label></li><li><input type="checkbox" id="g1t2r2" data-key="g1t2r2"><label for="g1t2r2">Use <code>switch ((int) accuracy / 10)</code> to print S (90+), A (80s), B (70s) or C</label></li><li><input type="checkbox" id="g1t2r3" data-key="g1t2r3"><label for="g1t2r3">Print the accuracy with <code>printf</code> and one decimal place</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans"><code>hits / shotsFired</code> is 0 with two ints. Cast one of them first: <code>(double) hits / shotsFired * 100</code>. In <code>printf</code>, <code>%.1f</code> is replaced by a double with one decimal place and <code>%n</code> ends the line.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 1: Temperature converter" aria-label="Lab task 1: Temperature converter" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Temperature converter" aria-label="Lab task 1: Temperature converter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 4</p><h2>Lab task 1: Temperature converter</h2><div class="ex task"><div class="qq">Read a temperature in Celsius and convert it to Fahrenheit, Kelvin and Rankine: F = C × 1.8 + 32, K = C + 273.15, R = F + 459.67.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1t0r0" data-key="l1t0r0"><label for="l1t0r0">Use <code>double</code> variables for all temperatures</label></li><li><input type="checkbox" id="l1t0r1" data-key="l1t0r1"><label for="l1t0r1">Print every converted value with a clear label</label></li><li><input type="checkbox" id="l1t0r2" data-key="l1t0r2"><label for="l1t0r2">Use meaningful variable names</label></li></ul><p class="task-check"><b>Check your answer:</b> 0 °C gives 32 °F, 273.15 K and 491.67 °R. 100 °C gives 212 °F, 373.15 K and 671.67 °R.</p><details class="reveal"><summary>Show a hint</summary><div class="ans">Put <code>import java.util.Scanner;</code> above the class, then read with <code>Scanner sc = new Scanner(System.in); double c = sc.nextDouble();</code>. Compute F first, because R depends on it.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: FizzBuzz extended" aria-label="Lab task 2: FizzBuzz extended" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: FizzBuzz extended" aria-label="Lab task 2: FizzBuzz extended" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 4</p><h2>Lab task 2: FizzBuzz extended</h2><div class="ex task"><div class="qq">Print 1 to 50: FizzBuzz if divisible by 3 and 5, Fizz for 3, Buzz for 5, Boom for 7, otherwise the number.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1t1r0" data-key="l1t1r0"><label for="l1t1r0">Use a <code>for</code> loop</label></li><li><input type="checkbox" id="l1t1r1" data-key="l1t1r1"><label for="l1t1r1">Use <code>if / else if / else</code></label></li><li><input type="checkbox" id="l1t1r2" data-key="l1t1r2"><label for="l1t1r2">Test “3 and 5” <b>before</b> 3 or 5 alone</label></li></ul><p class="task-check"><b>Check your answer:</b> The first ten lines: 1, 2, Fizz, 4, Buzz, Fizz, Boom, 8, Fizz, Buzz. 15 prints FizzBuzz.</p><details class="reveal"><summary>Show a hint</summary><div class="ans">Order matters: once one branch of an if-else chain matches, the rest are skipped. Use <code>i % 15 == 0</code> or <code>i % 3 == 0 && i % 5 == 0</code> first. The task does not say what 21, 35 and 42 (7 and also 3 or 5) should print: ask your instructor, or pick a rule (for example, test 7 last, so 21 prints Fizz), write it as a comment and say it in your report.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Number system classifier" aria-label="Lab task 3: Number system classifier" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Number system classifier" aria-label="Lab task 3: Number system classifier" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 4</p><h2>Lab task 3: Number system classifier</h2><div class="ex task"><div class="qq">Read an integer and classify it by the remainder when divided by 4: 0 → Divisible by 4, 1 or 3 → Odd, 2 → Even, not divisible by 4.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1t2r0" data-key="l1t2r0"><label for="l1t2r0">Read input with <code>Scanner</code></label></li><li><input type="checkbox" id="l1t2r1" data-key="l1t2r1"><label for="l1t2r1">Use a traditional <code>switch</code></label></li><li><input type="checkbox" id="l1t2r2" data-key="l1t2r2"><label for="l1t2r2">Print the number and its classification</label></li></ul><p class="task-check"><b>Check your answer:</b> 8 → Divisible by 4. 7 → Odd. 6 → Even, not divisible by 4.</p><details class="reveal"><summary>Show a hint</summary><div class="ans">Read with <code>Scanner</code> (put <code>import java.util.Scanner;</code> above the class). <code>case 1: case 3:</code> can share one body. Careful with negative numbers: <code>-3 % 4</code> is <code>-3</code> in Java.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 4: Digit frequency counter" aria-label="Lab task 4: Digit frequency counter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 4: Digit frequency counter" aria-label="Lab task 4: Digit frequency counter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 4 of 4</p><h2>Lab task 4: Digit frequency counter</h2><div class="ex task"><div class="qq">Read a positive integer and count how often each digit 0–9 appears.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1t3r0" data-key="l1t3r0"><label for="l1t3r0">Repeat input with <code>do-while</code> until the number is positive</label></li><li><input type="checkbox" id="l1t3r1" data-key="l1t3r1"><label for="l1t3r1">Store counts in an <code>int[10]</code></label></li><li><input type="checkbox" id="l1t3r2" data-key="l1t3r2"><label for="l1t3r2">Extract digits with a <code>while</code> loop</label></li><li><input type="checkbox" id="l1t3r3" data-key="l1t3r3"><label for="l1t3r3">Print the frequency of each digit</label></li></ul><p class="task-check"><b>Check your answer:</b> For 1002: the digit 0 appears 2 times, 1 and 2 once each, and every other digit 0 times.</p><details class="reveal"><summary>Show a hint</summary><div class="ans"><code>int[] freq = new int[10];</code> is ten counters, <code>freq[0]</code> to <code>freq[9]</code>. <code>n % 10</code> is the last digit and <code>n / 10</code> drops it. Try 1002 on paper first: which counter goes up at each step, and when does the loop stop? Use <code>long</code> for very large inputs.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Student grade management system</h2><div class="ex task report"><div class="qq">Manage the marks of five students in Mathematics, Physics and Chemistry.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1e0r0" data-key="l1e0r0"><label for="l1e0r0">Store the marks of 5 students × 3 subjects in arrays</label></li><li><input type="checkbox" id="l1e0r1" data-key="l1e0r1"><label for="l1e0r1">Compute each student’s average with loops</label></li><li><input type="checkbox" id="l1e0r2" data-key="l1e0r2"><label for="l1e0r2">Assign grades with if-else: ≥80 A, ≥70 B, ≥60 C, ≥50 D, else F</label></li><li><input type="checkbox" id="l1e0r3" data-key="l1e0r3"><label for="l1e0r3">Find and print the highest and lowest scorer</label></li><li><input type="checkbox" id="l1e0r4" data-key="l1e0r4"><label for="l1e0r4">Print a motivational message per grade using <code>switch</code></label></li><li><input type="checkbox" id="l1e0r5" data-key="l1e0r5"><label for="l1e0r5">Display the results in a clear table</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Pattern & sequence explorer</h2><div class="ex task report"><div class="qq">A menu-driven program: 1. Pascal’s triangle, 2. Primes by the Sieve of Eratosthenes, 3. Perfect numbers up to 10000, 4. Exit.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l1e1r0" data-key="l1e1r0"><label for="l1e1r0">Repeat the menu with <code>do-while</code></label></li><li><input type="checkbox" id="l1e1r1" data-key="l1e1r1"><label for="l1e1r1">Handle choices with <code>switch</code></label></li><li><input type="checkbox" id="l1e1r2" data-key="l1e1r2"><label for="l1e1r2">Use nested loops where needed</label></li><li><input type="checkbox" id="l1e1r3" data-key="l1e1r3"><label for="l1e1r3">Use arrays where appropriate (the sieve)</label></li><li><input type="checkbox" id="l1e1r4" data-key="l1e1r4"><label for="l1e1r4">Validate user input</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">Why is <code>long highScore = 2500000000L;</code> written with an L?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The number is too big for an int. Without the L, Java reads it as an int and refuses to compile.</div></details></div><div class="ex"><div class="qq"><code>int hit = (int) 12.75;</code> gives 12. Why not 13?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A cast to int truncates: it drops the fraction. Use <code>Math.round</code> to round.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">What happens if you remove the <code>break</code> after <code>case 2</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Execution falls through into <code>default</code>, so key 2 prints “Weapon: Rifle” and then “Weapon: Fists”.</div></details></div><div class="ex"><div class="qq">When would a game use do-while instead of while?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">When the body must run at least once, such as showing the menu or playing the first wave before checking whether to go on.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game1"></div><script type="application/json" class="quiz-json">[{"q": "Which type fits <code>alive<\/code> (is the player still in the game)?", "o": ["int", "char", "boolean", "String"], "a": 2, "w": "boolean holds true or false."}, {"q": "<code>double damage = 12.75; int hit = (int) damage;<\/code> What is hit?", "o": ["13", "12", "12.75", "a compile error"], "a": 1, "w": "A cast to int cuts off the fraction."}, {"q": "A switch has no <code>break<\/code> after case 1, and key is 1. Which code runs?", "o": ["only case 1", "case 1 and the cases below it, until a break", "only default", "nothing"], "a": 1, "w": "Without break, execution falls through."}, {"q": "Which loop always runs its body at least once?", "o": ["for", "while", "do-while", "none of them"], "a": 2, "w": "do-while tests after the body."}, {"q": "Inside a loop, <code>continue<\/code>\u2026", "o": ["ends the program", "leaves the loop", "skips to the next round of the loop", "restarts the loop from the beginning"], "a": 2, "w": "break leaves the loop; continue skips the rest of this round."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>A game is numbers and words in variables; the type decides what fits.</li><li>double → int needs a cast and drops the fraction; int → double is automatic.</li><li>if-else chooses by condition; switch chooses by value (remember break).</li><li>for: a known number of times. while: while a condition holds. do-while: at least once.</li><li>Next mission: turn the player and the enemies into objects.</li></ul><div class="nextcard"><a class="btn pri" href="02-classes-and-objects.html">Next: Mission 2 · Build the characters</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -399,6 +425,7 @@ do {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

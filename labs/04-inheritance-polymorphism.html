@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,42 +54,42 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Inheritance, Polymorphism &amp; Overriding" aria-label="Inheritance, Polymorphism &amp; Overriding" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Inheritance, Polymorphism &amp; Overriding" aria-label="Inheritance, Polymorphism &amp; Overriding" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="4" aria-hidden="true"></div>
 <span class="badge big">4</span>
 <p class="kicker">Chapter 4 · Lab IV · CSE 202</p>
 <h1>Inheritance, Polymorphism & Overriding</h1>
 <p class="g-mission">Mission 4 · Many enemies, one fight</p>
 <p class="lead">Drones, tanks and snipers are all enemies: shared code, their own attacks, one loop for the wave.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 4 · Many enemies, one fight</p><h2>Your mission</h2><div class="hook"><p class="q">The commander shouts one order: “Attack!” The drone dives, the tank fires a shell, the sniper takes aim. Nobody asked which kind of enemy they were.</p><p>They all <b>extend</b> <code>Enemy</code>, so one <code>Enemy[]</code> holds them all, and one call, <code>e.attack(ranger)</code>, makes each one attack <b>in its own way</b>. That is polymorphism.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 4 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Build a class hierarchy with <code>extends</code>: GameCharacter → Enemy → Drone, Tank, Sniper</li><li>Use <code>super(…)</code> for the inherited part and <code>protected</code> to share fields</li><li>Override <code>attack()</code>, <code>takeDamage()</code> and <code>describe()</code>; tell overriding from overloading</li><li>Run a mixed wave through Enemy references (polymorphism)</li><li>Use <code>instanceof</code> before casting to reach Tank- or Sniper-only methods</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapters 2–3: classes, constructors and overloading</li><li>Arrays and the for-each loop</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 4 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=26">Run the game</a></li><li><a href="#s=27">Game practice tasks</a></li><li><a href="#s=30">Lab tasks</a></li><li><a href="#s=35">Lab report exercises</a></li><li><a href="#s=38">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 4 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=29">Run the game</a></li><li><a href="#n=30">Game practice tasks</a></li><li><a href="#n=33">Lab tasks</a></li><li><a href="#n=38">Lab report exercises</a></li><li><a href="#n=41">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 4</p><h2>Today’s build</h2><ul class="pts"><li>Seven files: the hierarchy <code>GameCharacter</code> → <code>Player</code>, <code>Enemy</code> → <code>Drone</code>, <code>Tank</code>, <code>Sniper</code>, and <code>WaveDemo</code> to run it.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Create the player, a drone, a tank and a sniper, and describe each</li><li>Put the enemies in an Enemy[] and let each one attack</li><li>Shoot the drone and the tank: armor blocks part of the hit</li><li>Use the overloaded shoot(target, power)</li><li>Use instanceof and casts to call raiseShield() and aim()</li><li>Call describe() through a GameCharacter reference</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>GameCharacter.java</code> <span class="muted">(25 lines)</span></li><li><code>Player.java</code> <span class="muted">(26 lines)</span></li><li><code>Enemy.java</code> <span class="muted">(19 lines)</span></li><li><code>Drone.java</code> <span class="muted">(12 lines)</span></li><li><code>Tank.java</code> <span class="muted">(34 lines)</span></li><li><code>Sniper.java</code> <span class="muted">(17 lines)</span></li><li><code>WaveDemo.java</code> <span class="muted">(47 lines)</span></li></ul><p class="muted">180 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="Inheritance" aria-label="Inheritance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inheritance" aria-label="Inheritance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6</p><h2>Inheritance</h2><div class="g-ingame"><div>In the game:</div><div>The family tree of the game</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">Player.java</div><div>·</div><div>Player extends GameCharacter</div></div><pre class="code small-code wide">public class Player extends GameCharacter {
     private int score;
 
     public Player(String name) {
         super(name, 100);                   // build the GameCharacter part first
-    }</pre></div><ul class="pts"><li><code>class Enemy extends GameCharacter</code>: Enemy gets every field and method of GameCharacter.</li><li>The parent is the <b>superclass</b>, the child the <b>subclass</b>.</li><li>A subclass <b>is a</b> kind of its superclass, and can add its own members.</li><li><code>super(name, 100)</code> builds the inherited part.</li></ul></div>
+    }</pre></div><ul class="pts"><li><code>class Enemy extends GameCharacter</code>: Enemy gets every field and method of GameCharacter.</li><li>The parent is the <b>superclass</b>, the child the <b>subclass</b>.</li><li>A subclass <b>is a</b> kind of its superclass, and can add its own members.</li><li data-lv="2"><code>super(name, 100)</code> builds the inherited part.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The family tree of the game" aria-label="The family tree of the game" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The family tree of the game" aria-label="The family tree of the game" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>The family tree of the game</h2><div data-demo="g-family"></div>
 </div></section>
-<section class="slide " data-title="GameCharacter: the root of the tree" aria-label="GameCharacter: the root of the tree" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="GameCharacter: the root of the tree" aria-label="GameCharacter: the root of the tree" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · our game program · 1 of 1 · <span class="walk-file">GameCharacter.java</span></p><h2>GameCharacter: the root of the tree</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;The most general class: everything in the game that has a name and health. Player and Enemy will both &lt;b&gt;extend&lt;/b&gt; it.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;&lt;code&gt;protected&lt;/code&gt; sits between private and public: code in this class and in its subclasses can use these fields directly.&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;The constructor stores the name and the health. A subclass calls it with &lt;code&gt;super(name, health)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,20]],&quot;t&quot;:&quot;&lt;code&gt;isAlive&lt;/code&gt; and &lt;code&gt;takeDamage&lt;/code&gt; are written once here, and every subclass gets them for free. &lt;code&gt;Math.max(0, …)&lt;/code&gt; stops health going below 0.&quot;},{&quot;l&quot;:[[22,24]],&quot;t&quot;:&quot;A plain &lt;code&gt;describe()&lt;/code&gt;. Subclasses will override it to print more.&quot;}]"><pre class="run-file" hidden>public class GameCharacter {
     // protected: visible to subclasses such as Player and Enemy
     protected String name;
@@ -115,7 +116,7 @@
     }
 }</pre><ul class="walk-notes"><li>What every character has: a name and health.</li><li>protected fields are visible to subclasses.</li></ul></div>
 </div></section>
-<section class="slide " data-title="super and protected" aria-label="super and protected" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="super and protected" aria-label="super and protected" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>super and protected</h2><div class="g-ingame"><div>In the game:</div><div>super(…) and protected</div></div><div class="g-codeside"><pre class="code small-code">public class Enemy extends GameCharacter {
     protected int damage;
 
@@ -129,9 +130,9 @@ public class Drone extends Enemy {
     public Drone(String name) {
         super(name, 30, 5);             // light and weak
     }
-}</pre><ul class="pts"><li><code>super(…)</code> calls the parent’s constructor; it must be the first line.</li><li><code>protected</code> members are visible in subclasses (and the package).</li><li><code>super.method()</code> calls the parent’s version of a method.</li><li>A subclass constructor starts with <code>super(…)</code>.</li></ul></div>
+}</pre><ul class="pts"><li><code>super(…)</code> calls the parent’s constructor; it must be the first line.</li><li><code>protected</code> members are visible in subclasses (and the package).</li><li><code>super.method()</code> calls the parent’s version of a method.</li><li data-lv="2">A subclass constructor starts with <code>super(…)</code>.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Enemy: what all enemies share" aria-label="Enemy: what all enemies share" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Enemy: what all enemies share" aria-label="Enemy: what all enemies share" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · our game program · 1 of 1 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: what all enemies share</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;extends GameCharacter&lt;/code&gt;: an Enemy is a GameCharacter, so it already has a name, health, &lt;code&gt;isAlive()&lt;/code&gt; and &lt;code&gt;takeDamage()&lt;/code&gt;.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;One extra field that only enemies have: how hard they hit.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;&lt;code&gt;super(name, health)&lt;/code&gt; must come first: it runs the parent’s constructor to set the inherited fields. Then the enemy sets its own &lt;code&gt;damage&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;A default attack: hurt the target and print it. The parameter type is GameCharacter, so an enemy can attack anything in the tree.&quot;},{&quot;l&quot;:[[15,18]],&quot;t&quot;:&quot;Replace the parent’s &lt;code&gt;describe()&lt;/code&gt; with one that also shows the damage: &lt;code&gt;Enemy Drone-1 (30 HP, 5 damage)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Enemy extends GameCharacter {
     protected int damage;
 
@@ -152,7 +153,7 @@ public class Drone extends Enemy {
     }
 }</pre><ul class="walk-notes"><li>Adds damage and a default attack().</li><li>Overrides describe() to show the damage.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Method overriding" aria-label="Method overriding" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Method overriding" aria-label="Method overriding" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Method overriding</h2><div class="g-ingame"><div>In the game:</div><div>Overriding: each enemy attacks its own way</div></div><div class="g-codeside"><pre class="code small-code">// Drone
 @Override
 public void attack(GameCharacter target) {
@@ -165,9 +166,9 @@ public void attack(GameCharacter target) {
 public void takeDamage(int amount) {
     int blocked = Math.min(armor, amount);
     super.takeDamage(amount - blocked);   // the inherited version does the rest
-}</pre><ul class="pts"><li>A subclass writes its own version of a parent method: same name, same parameters.</li><li>Mark it with <code>@Override</code> so the compiler checks it.</li><li>The object’s real class decides which version runs.</li><li>Same signature as the parent’s method, a new body.</li></ul></div>
-</div></section>
-<section class="slide " data-title="Drone: overriding attack()" aria-label="Drone: overriding attack()" tabindex="-1"><div class="slide-inner">
+}</pre><ul class="pts"><li>A subclass writes its own version of a parent method: same name, same parameters.</li><li>Mark it with <code>@Override</code> so the compiler checks it.</li><li>The object’s real class decides which version runs.</li><li data-lv="2">Same signature as the parent’s method, a new body.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Overriding rules: same name and parameters; the return type may be a <b>subtype</b> (covariant); access may widen but not narrow; checked exceptions may narrow but not widen. <code>static</code> methods are <b>hidden</b>, not overridden — the reference type picks them. Always write <code>@Override</code>: a typo such as <code>attack(int)</code> then becomes a compile error instead of a new, never-called method.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Drone: overriding attack()" aria-label="Drone: overriding attack()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 1 of 4 · <span class="walk-file">Drone.java</span></p><h2>Drone: overriding attack()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A Drone is an Enemy, and so also a GameCharacter.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;The caller gives only the name. Every drone gets 30 health and 5 damage, passed up to Enemy’s constructor.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Its own &lt;code&gt;attack&lt;/code&gt;, which replaces Enemy’s: same damage, different message. In the wave it prints &lt;code&gt;Drone-1 dives at Ranger! -5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[1,12]],&quot;t&quot;:&quot;There is no &lt;code&gt;describe()&lt;/code&gt; here, so a drone uses the one it inherits from Enemy.&quot;}]"><pre class="run-file" hidden>public class Drone extends Enemy {
 
     public Drone(String name) {
@@ -181,7 +182,7 @@ public void takeDamage(int amount) {
     }
 }</pre><ul class="walk-notes"><li>No new fields at all: only a different attack.</li><li>Drone inherits Enemy’s describe().</li></ul></div>
 </div></section>
-<section class="slide " data-title="Tank: armor and its own takeDamage()" aria-label="Tank: armor and its own takeDamage()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Tank: armor and its own takeDamage()" aria-label="Tank: armor and its own takeDamage()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 2 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: armor and its own takeDamage()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A field only tanks have.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;Every tank has 120 health and 20 damage; the armor comes from the caller. &lt;code&gt;new Tank(\&quot;Tank-1\&quot;, 8)&lt;/code&gt; gives armor 8.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;Its own attack: &lt;code&gt;Tank-1 fires a shell at Ranger! -20&lt;/code&gt;.&quot;},{&quot;l&quot;:[[17,18]],&quot;t&quot;:&quot;Tanks also override &lt;code&gt;takeDamage&lt;/code&gt;. &lt;code&gt;Math.min(armor, amount)&lt;/code&gt;: the armor blocks up to 8 of each hit. A 25-point shot is blocked by 8.&quot;},{&quot;l&quot;:[[19,19]],&quot;t&quot;:&quot;It prints &lt;code&gt;Tank-1&#x27;s armor blocks 8&lt;/code&gt;.&quot;},{&quot;l&quot;:[[20,20]],&quot;t&quot;:&quot;&lt;code&gt;super.takeDamage(…)&lt;/code&gt; runs the version in GameCharacter with what is left: 25 − 8 = 17, so health goes from 120 to 103.&quot;}]"><pre class="run-file" hidden>public class Tank extends Enemy {
     private int armor;
 
@@ -204,7 +205,7 @@ public void takeDamage(int amount) {
         super.takeDamage(amount - blocked);
     }</pre><ul class="walk-notes"><li>A field only tanks have: armor.</li><li><code>super.takeDamage(…)</code> reuses the inherited logic.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Tank: raiseShield() and describe()" aria-label="Tank: raiseShield() and describe()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Tank: raiseShield() and describe()" aria-label="Tank: raiseShield() and describe()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 3 of 4 · <span class="walk-file">Tank.java</span></p><h2>Tank: raiseShield() and describe()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;A method that exists only in Tank: armor goes up by 10, from 8 to 18.&quot;},{&quot;l&quot;:[[8,9]],&quot;t&quot;:&quot;&lt;code&gt;super.describe()&lt;/code&gt; first runs Enemy’s version, which prints the name, health and damage.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Then it adds one more line of its own: &lt;code&gt;armor 18&lt;/code&gt;. The parent’s output is extended, not thrown away.&quot;}]"><pre class="run-file" hidden>// Only tanks have this method
 public void raiseShield() {
     armor += 10;
@@ -217,7 +218,7 @@ public void describe() {
     System.out.println(&quot;  armor &quot; + armor);
 }</pre><ul class="walk-notes"><li>raiseShield() exists only in Tank.</li><li>describe() extends the parent’s output instead of replacing it.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Sniper" aria-label="Sniper" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Sniper" aria-label="Sniper" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 4 of 4 · <span class="walk-file">Sniper.java</span></p><h2>Sniper</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;Every sniper has only 50 health but 35 damage.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Its own attack: &lt;code&gt;Sniper-1 takes aim... headshot on Ranger! -35&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;&lt;code&gt;aim()&lt;/code&gt; exists only in Sniper. To call it through an Enemy variable, the code must first cast to Sniper (a later slide).&quot;}]"><pre class="run-file" hidden>public class Sniper extends Enemy {
 
     public Sniper(String name) {
@@ -236,10 +237,13 @@ public void describe() {
     }
 }</pre><ul class="walk-notes"><li>Its own attack() and an extra aim() method.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Overloading vs overriding" aria-label="Overloading vs overriding" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6</p><h2>Overloading vs overriding</h2><div class="g-ingame"><div>In the game:</div><div>Overloading or overriding?</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>in one class</td><td>in a subclass</td></tr><tr><td>Parameters</td><td>different</td><td>exactly the same</td></tr><tr><td>Chosen</td><td>at compile time, from the arguments</td><td>at run time, from the object</td></tr><tr><td>In the game</td><td><code>shoot(target)</code> / <code>shoot(target, power)</code></td><td><code>Drone.attack()</code> / <code>Tank.attack()</code></td></tr></tbody></table></div><ul class="pts"><li><b>Overloading</b>: same name, different parameters, usually in one class. Chosen at compile time.</li><li><b>Overriding</b>: same name and parameters, in a subclass. Chosen at run time.</li><li>A class can do both.</li><li>Overloading gives one class several versions of a method.</li></ul>
+<section data-lv="1" class="slide " data-title="Overloading vs overriding" aria-label="Overloading vs overriding" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 4 of 6</p><h2>Overloading vs overriding</h2><div class="g-ingame"><div>In the game:</div><div>Overloading or overriding?</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>in one class</td><td>in a subclass</td></tr><tr><td>Parameters</td><td>different</td><td>exactly the same</td></tr><tr><td>Chosen</td><td>at compile time, from the arguments</td><td>at run time, from the object</td></tr><tr><td>In the game</td><td><code>shoot(target)</code> / <code>shoot(target, power)</code></td><td><code>Drone.attack()</code> / <code>Tank.attack()</code></td></tr></tbody></table></div><ul class="pts"><li><b>Overloading</b>: same name, different parameters, usually in one class. Chosen at compile time.</li><li><b>Overriding</b>: same name and parameters, in a subclass. Chosen at run time.</li><li>A class can do both.</li><li data-lv="2">Overloading gives one class several versions of a method.</li></ul>
 </div></section>
-<section class="slide " data-title="Player: overloaded shoot() and describe()" aria-label="Player: overloaded shoot() and describe()" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="super calls and the fragile base class" aria-label="super calls and the fragile base class" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 4 of 6</p><h2>super calls and the fragile base class</h2><ul><li>A subclass that overrides a method and calls <code>super.method()</code> depends on what the superclass does <i>inside</i> — not just its contract.</li><li>If <code>GameCharacter.takeDamage()</code> later starts calling <code>die()</code> itself, a <code>Tank</code> that also calls <code>die()</code> after <code>super.takeDamage()</code> now dies twice: the <b>fragile base class</b> problem.</li><li>Defences: document which methods call which (“self-use”), make methods that must not change <code>final</code>, and design hooks on purpose — a <code>protected void onDeath()</code> the superclass calls exactly once.</li><li>The <b>Template Method</b> pattern formalises this: a final method defines the steps, subclasses fill in protected abstract steps.</li><li>Never call an overridable method from a constructor: it runs on a half-built subclass object.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Player: overloaded shoot() and describe()" aria-label="Player: overloaded shoot() and describe()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 1 of 2 · <span class="walk-file">Player.java</span></p><h2>Player: overloaded shoot() and describe()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;The short version: no power given, so it calls the long version with 25.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;The long version takes the power too. Java chooses between the two by the arguments in the call.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;&lt;code&gt;target&lt;/code&gt; is declared as Enemy, but the object decides which &lt;code&gt;takeDamage&lt;/code&gt; runs: a Tank’s armor kicks in, a Drone uses the plain one.&quot;},{&quot;l&quot;:[[9,12]],&quot;t&quot;:&quot;If the shot destroyed the target, add 100 to the score and say so.&quot;},{&quot;l&quot;:[[15,18]],&quot;t&quot;:&quot;The player’s own &lt;code&gt;describe()&lt;/code&gt; shows the score: &lt;code&gt;Player Ranger (100 HP, score 0)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// Overloaded: same name, different parameters (chosen at compile time)
 public void shoot(Enemy target) {
     shoot(target, 25);
@@ -259,7 +263,7 @@ public void describe() {
     System.out.println(&quot;Player &quot; + name + &quot; (&quot; + health + &quot; HP, score &quot; + score + &quot;)&quot;);
 }</pre><ul class="walk-notes"><li>Two overloaded shoot() methods.</li><li><code>target.takeDamage(power)</code> runs the target’s own version.</li><li>describe() is overridden.</li></ul></div>
 </div></section>
-<section class="slide " data-title="WaveDemo: overriding and overloading" aria-label="WaveDemo: overriding and overloading" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="WaveDemo: overriding and overloading" aria-label="WaveDemo: overriding and overloading" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 2 of 2 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: overriding and overloading</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;&lt;code&gt;shoot(drone)&lt;/code&gt; uses the short version, power 25. The drone drops from 30 to 5: still alive.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;The same call on the tank. This time Tank’s own &lt;code&gt;takeDamage&lt;/code&gt; runs and prints &lt;code&gt;armor blocks 8&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;So the tank lost only 17: &lt;code&gt;Tank health: 103&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Two arguments pick the long version, power 60. The sniper had 50, so it is destroyed and the score becomes 100.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Overriding takeDamage() ===&quot;);
 ranger.shoot(drone);
 ranger.shoot(tank);
@@ -268,18 +272,21 @@ System.out.println(&quot;Tank health: &quot; + tank.getHealth());
 System.out.println(&quot;\n=== Overloading shoot() ===&quot;);
 ranger.shoot(sniper, 60);</pre><ul class="walk-notes"><li>The tank’s armor kicks in automatically: its own takeDamage() runs.</li><li>shoot(sniper, 60) picks the 2-argument overload.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Polymorphism" aria-label="Polymorphism" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Polymorphism" aria-label="Polymorphism" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>Polymorphism</h2><div class="g-ingame"><div>In the game:</div><div>Polymorphism: one loop, three attacks</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">WaveDemo.java</div><div>·</div><div>WaveDemo: polymorphism</div></div><pre class="code small-code">System.out.println(&quot;\n=== Polymorphism: one loop, three attacks ===&quot;);
 Enemy[] wave = { drone, tank, sniper };
 for (Enemy e : wave) {
     e.attack(ranger);               // the object&#x27;s own attack() runs
 }
-System.out.println(&quot;Ranger&#x27;s health after the wave: &quot; + ranger.getHealth());</pre></div><ul class="pts"><li>A parent-type variable can refer to any subclass object.</li><li>One call, <code>e.attack(ranger)</code>, runs a different method for each real object.</li><li>New subclasses work without changing the loop.</li><li>One loop, three different attacks.</li></ul></div>
+System.out.println(&quot;Ranger&#x27;s health after the wave: &quot; + ranger.getHealth());</pre></div><ul class="pts"><li>A parent-type variable can refer to any subclass object.</li><li>One call, <code>e.attack(ranger)</code>, runs a different method for each real object.</li><li>New subclasses work without changing the loop.</li><li data-lv="2">One loop, three different attacks.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>The JVM finds the right <code>attack()</code> through each class’s method table (vtable). The JIT watches each call site: if it only ever sees <code>Drone</code>, it inlines <code>Drone.attack()</code> behind a cheap type check, so a polymorphic call usually costs no more than a direct one.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Composition in games: the entity–component idea" aria-label="Composition in games: the entity–component idea" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 5 of 6</p><h2>Composition in games: the entity–component idea</h2><ul><li>Deep hierarchies get stuck: a flying tank must extend Tank <i>and</i> Drone, which Java forbids.</li><li><b>Composition</b>: a game entity <i>has</i> parts — a <code>Health</code>, a <code>Weapon</code>, a <code>Mover</code> — and delegates to them. A flying tank is an entity with armor health, a cannon and a flying mover.</li><li>Professional game engines (Unity, Unreal, Bevy) use <b>entity–component</b> designs: entities are IDs, components are data, systems are loops over all entities with certain components.</li><li>Rule of thumb: inherit for a true and stable “is-a”; compose when behaviours mix and match.</li><li>The <b>Strategy</b> pattern is composition in small: <code>enemy.setAttack(new SniperAttack())</code> changes behaviour at run time — inheritance cannot.</li></ul>
 </div></section>
-<section class="slide " data-title="Polymorphism: one loop, three attacks" aria-label="Polymorphism: one loop, three attacks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Polymorphism: one loop, three attacks" aria-label="Polymorphism: one loop, three attacks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · in the game</p><h2>Polymorphism: one loop, three attacks</h2><div data-demo="g-wave"></div>
 </div></section>
-<section class="slide " data-title="WaveDemo: the characters" aria-label="WaveDemo: the characters" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="WaveDemo: the characters" aria-label="WaveDemo: the characters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: the characters</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;Make one object of each class. The tank gets armor 8.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;Player’s &lt;code&gt;describe()&lt;/code&gt;: &lt;code&gt;Player Ranger (100 HP, score 0)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Drone has no &lt;code&gt;describe()&lt;/code&gt; of its own, so Enemy’s runs: &lt;code&gt;Enemy Drone-1 (30 HP, 5 damage)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;Tank’s version prints Enemy’s line and then &lt;code&gt;armor 8&lt;/code&gt;: two lines.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;Sniper also has no &lt;code&gt;describe()&lt;/code&gt;, so it prints Enemy’s line too.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;=== The characters ===&quot;);
 Player ranger = new Player(&quot;Ranger&quot;);
 Drone drone = new Drone(&quot;Drone-1&quot;);
@@ -290,13 +297,31 @@ drone.describe();                   // Drone has no describe(): Enemy&#x27;s run
 tank.describe();
 sniper.describe();</pre><ul class="walk-notes"><li>Each describe() call runs the version of that object’s class.</li></ul></div>
 </div></section>
-<section class="slide " data-title="instanceof and casting" aria-label="instanceof and casting" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="instanceof and casting" aria-label="instanceof and casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>instanceof and casting</h2><div class="g-ingame"><div>In the game:</div><div>instanceof and safe casting</div></div><ul class="pts big-list"><li>Through a parent reference you can only call the parent’s methods.</li><li><code>e instanceof Tank</code> checks the real class first.</li><li>Then cast down, <code>(Tank) e</code>, to reach the subclass’s own method.</li></ul>
 </div></section>
-<section class="slide " data-title="instanceof and safe casting" aria-label="instanceof and safe casting" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Pattern matching for instanceof and switch" aria-label="Pattern matching for instanceof and switch" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Pattern matching for instanceof and switch</h2><div class="cols "><div><pre class="code small-code">// old style
+if (c instanceof Tank) {
+    Tank t = (Tank) c;
+    t.raiseShield();
+}
+// Java 16+: test and bind in one step
+if (c instanceof Tank t &amp;&amp; t.getArmor() &gt; 0) {
+    t.raiseShield();
+}
+// Java 21: switch on the type
+String info = switch (c) {
+    case Tank t   -&gt; "Tank, armor " + t.getArmor();
+    case Sniper s -&gt; "Sniper, range " + s.getRange();
+    case Drone d  -&gt; "Drone";
+    default       -&gt; "Unknown";
+};</pre></div><div><ul><li>A <b>type pattern</b> (<code>Tank t</code>) tests the type and declares a variable of that type in one step — no separate cast that could fail.</li><li>Pattern <code>switch</code> picks a branch by type; with a <b>sealed</b> class hierarchy the compiler checks that every subtype is covered.</li><li>Still: many instanceof checks in one place often mean a method is missing in the superclass. Prefer <code>c.describe()</code> over asking what <code>c</code> is.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="instanceof and safe casting" aria-label="instanceof and safe casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · in the game</p><h2>instanceof and safe casting</h2><div data-demo="g-cast4"></div>
 </div></section>
-<section class="slide " data-title="WaveDemo: instanceof and casting" aria-label="WaveDemo: instanceof and casting" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="WaveDemo: instanceof and casting" aria-label="WaveDemo: instanceof and casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 1 of 1 · <span class="walk-file">WaveDemo.java</span></p><h2>WaveDemo: instanceof and casting</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Go through the wave: drone, tank, sniper. Each is held in an Enemy variable &lt;code&gt;e&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;&lt;code&gt;instanceof Tank&lt;/code&gt; asks: is this object really a Tank? Only then is the cast &lt;code&gt;(Tank) e&lt;/code&gt; safe, and &lt;code&gt;raiseShield()&lt;/code&gt; can be called: armor 8 → 18.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;The same check for a sniper, with the cast and the call on one line: &lt;code&gt;((Sniper) e).aim()&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,10]],&quot;t&quot;:&quot;The drone is neither, so it falls to &lt;code&gt;else&lt;/code&gt;. &lt;code&gt;getClass().getSimpleName()&lt;/code&gt; gives the real class name: &lt;code&gt;Drone&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;A GameCharacter variable can hold the tank: every Tank is a GameCharacter (an &lt;b&gt;upcast&lt;/b&gt;).&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;The variable’s type does not decide which method runs; the object does. Tank’s &lt;code&gt;describe()&lt;/code&gt; prints both lines, with 103 HP and armor 18.&quot;},{&quot;l&quot;:[[16,17]],&quot;t&quot;:&quot;The object is an Enemy (true) but not a Drone (false).&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== instanceof and casting ===&quot;);
 for (Enemy e : wave) {
     if (e instanceof Tank) {
@@ -315,7 +340,7 @@ c.describe();                       // still runs Tank&#x27;s describe()
 System.out.println(&quot;c instanceof Enemy : &quot; + (c instanceof Enemy));
 System.out.println(&quot;c instanceof Drone : &quot; + (c instanceof Drone));</pre><ul class="walk-notes"><li>Check first, then cast, then call the special method.</li><li>An upcast to GameCharacter still runs Tank’s describe().</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 7 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="GameCharacter.java">public class GameCharacter {
     // protected: visible to subclasses such as Player and Enemy
     protected String name;
@@ -491,7 +516,7 @@ System.out.println(&quot;c instanceof Drone : &quot; + (c instanceof Drone));</p
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java WaveDemo</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java WaveDemo" data-steps="[{&quot;o&quot;:&quot;=== The characters ===&quot;,&quot;f&quot;:[[0,4]]},{&quot;o&quot;:&quot;Player Ranger (100 HP, score 0)&quot;,&quot;f&quot;:[[1,24],[0,9]]},{&quot;o&quot;:&quot;Enemy Drone-1 (30 HP, 5 damage)&quot;,&quot;f&quot;:[[2,17],[0,10]]},{&quot;o&quot;:&quot;Enemy Tank-1 (120 HP, 20 damage)&quot;,&quot;f&quot;:[[2,17],[4,31],[0,11]]},{&quot;o&quot;:&quot;  armor 8&quot;,&quot;f&quot;:[[4,32],[0,11]]},{&quot;o&quot;:&quot;Enemy Sniper-1 (50 HP, 35 damage)&quot;,&quot;f&quot;:[[2,17],[0,12]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,14]]},{&quot;o&quot;:&quot;=== Polymorphism: one loop, three attacks ===&quot;,&quot;f&quot;:[[0,14]]},{&quot;o&quot;:&quot;Drone-1 dives at Ranger! -5&quot;,&quot;f&quot;:[[3,10],[0,17]]},{&quot;o&quot;:&quot;Tank-1 fires a shell at Ranger! -20&quot;,&quot;f&quot;:[[4,12],[0,17]]},{&quot;o&quot;:&quot;Sniper-1 takes aim... headshot on Ranger! -35&quot;,&quot;f&quot;:[[5,10],[0,17]]},{&quot;o&quot;:&quot;Ranger&#x27;s health after the wave: 40&quot;,&quot;f&quot;:[[0,19]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,21]]},{&quot;o&quot;:&quot;=== Overriding takeDamage() ===&quot;,&quot;f&quot;:[[0,21]]},{&quot;o&quot;:&quot;Ranger shoots Drone-1 with power 25&quot;,&quot;f&quot;:[[1,14],[1,10],[0,22]]},{&quot;o&quot;:&quot;Ranger shoots Tank-1 with power 25&quot;,&quot;f&quot;:[[1,14],[1,10],[0,23]]},{&quot;o&quot;:&quot;  Tank-1&#x27;s armor blocks 8&quot;,&quot;f&quot;:[[4,19],[1,15],[1,10],[0,23]]},{&quot;o&quot;:&quot;Tank health: 103&quot;,&quot;f&quot;:[[0,24]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,26]]},{&quot;o&quot;:&quot;=== Overloading shoot() ===&quot;,&quot;f&quot;:[[0,26]]},{&quot;o&quot;:&quot;Ranger shoots Sniper-1 with power 60&quot;,&quot;f&quot;:[[1,14],[0,27]]},{&quot;o&quot;:&quot;Sniper-1 destroyed! Score 100&quot;,&quot;f&quot;:[[1,18],[0,27]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,29]]},{&quot;o&quot;:&quot;=== instanceof and casting ===&quot;,&quot;f&quot;:[[0,29]]},{&quot;o&quot;:&quot;Drone-1 is a Drone: no special move&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;Tank-1 raises its shield: armor 18&quot;,&quot;f&quot;:[[4,26],[0,33]]},{&quot;o&quot;:&quot;Sniper-1 steadies the rifle (red laser on)&quot;,&quot;f&quot;:[[5,15],[0,35]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,41]]},{&quot;o&quot;:&quot;=== A GameCharacter reference ===&quot;,&quot;f&quot;:[[0,41]]},{&quot;o&quot;:&quot;Enemy Tank-1 (103 HP, 20 damage)&quot;,&quot;f&quot;:[[2,17],[4,31],[0,43]]},{&quot;o&quot;:&quot;  armor 18&quot;,&quot;f&quot;:[[4,32],[0,43]]},{&quot;o&quot;:&quot;c instanceof Enemy : true&quot;,&quot;f&quot;:[[0,44]]},{&quot;o&quot;:&quot;c instanceof Drone : false&quot;,&quot;f&quot;:[[0,45]]}]"><pre class="run-file" data-file="WaveDemo.java" hidden>public class WaveDemo {
     public static void main(String[] args) {
 
@@ -643,59 +668,59 @@ System.out.println(&quot;c instanceof Drone : &quot; + (c instanceof Drone));</p
     }
 }</pre></div>
 </div></section>
-<section class="slide " data-title="Game task 1: A Boss enemy" aria-label="Game task 1: A Boss enemy" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A Boss enemy" aria-label="Game task 1: A Boss enemy" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A Boss enemy</h2><div class="ex task g-task"><div class="qq">An enemy with two phases.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g4t0r0" data-key="g4t0r0"><label for="g4t0r0"><code>Boss extends Enemy</code> with 300 HP and 40 damage</label></li><li><input type="checkbox" id="g4t0r1" data-key="g4t0r1"><label for="g4t0r1">A field <code>phase</code> (1 or 2)</label></li><li><input type="checkbox" id="g4t0r2" data-key="g4t0r2"><label for="g4t0r2">Override takeDamage(): below 150 HP it switches to phase 2 and prints a warning</label></li><li><input type="checkbox" id="g4t0r3" data-key="g4t0r3"><label for="g4t0r3">Override attack(): in phase 2 it hits twice as hard</label></li><li><input type="checkbox" id="g4t0r4" data-key="g4t0r4"><label for="g4t0r4">Add the boss to the wave array and run the same loop</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Call <code>super.takeDamage(amount)</code> first, then check <code>health &lt; 150</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: A Medic player class" aria-label="Game task 2: A Medic player class" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: A Medic player class" aria-label="Game task 2: A Medic player class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: A Medic player class</h2><div class="ex task g-task"><div class="qq">A player who can heal.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g4t1r0" data-key="g4t1r0"><label for="g4t1r0"><code>Medic extends Player</code> with a constructor that uses <code>super(name)</code></label></li><li><input type="checkbox" id="g4t1r1" data-key="g4t1r1"><label for="g4t1r1">A new method <code>heal(GameCharacter c, int amount)</code></label></li><li><input type="checkbox" id="g4t1r2" data-key="g4t1r2"><label for="g4t1r2">Override describe()</label></li><li><input type="checkbox" id="g4t1r3" data-key="g4t1r3"><label for="g4t1r3">Store a Medic in a Player variable and call describe()</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">The field health is protected, and all the game classes are in one package, so the Medic can write <code>c.health</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: Count by type" aria-label="Game task 3: Count by type" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: Count by type" aria-label="Game task 3: Count by type" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: Count by type</h2><div class="ex task g-task"><div class="qq">Report on a mixed wave.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g4t2r0" data-key="g4t2r0"><label for="g4t2r0">Build an Enemy[] with 2 drones, 2 tanks and 1 sniper</label></li><li><input type="checkbox" id="g4t2r1" data-key="g4t2r1"><label for="g4t2r1">Loop once and count each type with instanceof</label></li><li><input type="checkbox" id="g4t2r2" data-key="g4t2r2"><label for="g4t2r2">Raise every tank’s shield through a safe cast</label></li><li><input type="checkbox" id="g4t2r3" data-key="g4t2r3"><label for="g4t2r3">Print the counts and the total health of the wave</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">If you ever add a subclass of Tank, test the most specific class first.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab04/Vehicle.java" download><code>Vehicle.java</code></a></li><li><a href="../starter/lab04/Car.java" download><code>Car.java</code></a></li><li><a href="../starter/lab04/Motorcycle.java" download><code>Motorcycle.java</code></a></li><li><a href="../starter/lab04/ElectricCar.java" download><code>ElectricCar.java</code></a></li><li><a href="../starter/lab04/Lab4Demo.java" download><code>Lab4Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab4Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Add a Bus class" aria-label="Lab task 1: Add a Bus class" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Add a Bus class" aria-label="Lab task 1: Add a Bus class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Add a Bus class</h2><div class="ex task"><div class="qq">A new Vehicle subclass that sells tickets.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l4t0r0" data-key="l4t0r0"><label for="l4t0r0">Private fields <code>numSeats</code> and <code>ticketPrice</code> with getters</label></li><li><input type="checkbox" id="l4t0r1" data-key="l4t0r1"><label for="l4t0r1">Constructor that calls <code>super(make, year)</code></label></li><li><input type="checkbox" id="l4t0r2" data-key="l4t0r2"><label for="l4t0r2">Override <code>display()</code></label></li><li><input type="checkbox" id="l4t0r3" data-key="l4t0r3"><label for="l4t0r3"><code>calculateRevenue(int passengersBoarded)</code></label></li><li><input type="checkbox" id="l4t0r4" data-key="l4t0r4"><label for="l4t0r4">Demonstrate accelerate/brake, display and revenue in Lab4Demo</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Cap revenue at the number of seats: <code>Math.min(passengersBoarded, numSeats) * ticketPrice</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Create a HybridCar class" aria-label="Lab task 2: Create a HybridCar class" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Create a HybridCar class" aria-label="Lab task 2: Create a HybridCar class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Create a HybridCar class</h2><div class="ex task"><div class="qq">A Car subclass that can run on fuel or battery.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l4t1r0" data-key="l4t1r0"><label for="l4t1r0">Fields <code>batteryLevel</code> and <code>currentMode</code></label></li><li><input type="checkbox" id="l4t1r1" data-key="l4t1r1"><label for="l4t1r1"><code>useBattery(double)</code> and <code>switchMode(String)</code> ("Fuel" / "Battery")</label></li><li><input type="checkbox" id="l4t1r2" data-key="l4t1r2"><label for="l4t1r2">Override <code>display()</code></label></li><li><input type="checkbox" id="l4t1r3" data-key="l4t1r3"><label for="l4t1r3">Store it in a Vehicle reference and call display()</label></li><li><input type="checkbox" id="l4t1r4" data-key="l4t1r4"><label for="l4t1r4">Cast to HybridCar to call its own methods</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Calling <code>v.switchMode("Battery")</code> on a Vehicle reference will not compile — that is the point of the cast.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Test instanceof and casting" aria-label="Lab task 3: Test instanceof and casting" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Test instanceof and casting" aria-label="Lab task 3: Test instanceof and casting" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Test instanceof and casting</h2><div class="ex task"><div class="qq">Process a mixed array safely.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l4t2r0" data-key="l4t2r0"><label for="l4t2r0">Array with Car, Motorcycle, ElectricCar and Bus objects</label></li><li><input type="checkbox" id="l4t2r1" data-key="l4t2r1"><label for="l4t2r1">Loop over it</label></li><li><input type="checkbox" id="l4t2r2" data-key="l4t2r2"><label for="l4t2r2">Identify each actual type with <code>instanceof</code></label></li><li><input type="checkbox" id="l4t2r3" data-key="l4t2r3"><label for="l4t2r3">Call type-specific methods after a safe cast</label></li><li><input type="checkbox" id="l4t2r4" data-key="l4t2r4"><label for="l4t2r4">Print clear output</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Test the most specific type first: an ElectricCar is also a Car.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Employee hierarchy and payroll</h2><div class="ex task report"><div class="qq">Employee with Manager, Developer and Intern subclasses.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l4e0r0" data-key="l4e0r0"><label for="l4e0r0">Employee: protected empId, name, salary, department; getters/setters, <code>display()</code>, <code>calculateBonus()</code> = 5% of salary</label></li><li><input type="checkbox" id="l4e0r1" data-key="l4e0r1"><label for="l4e0r1">Manager: teamSize, responsibilityBonus; override bonus and display; add/remove team member</label></li><li><input type="checkbox" id="l4e0r2" data-key="l4e0r2"><label for="l4e0r2">Developer: programmingLanguage, yearsExperience; override bonus and display; upgradeLanguage, gainExperience</label></li><li><input type="checkbox" id="l4e0r3" data-key="l4e0r3"><label for="l4e0r3">Intern: university, monthsRemaining; bonus 0.0; decrementMonths</label></li><li><input type="checkbox" id="l4e0r4" data-key="l4e0r4"><label for="l4e0r4">≥2 objects of each subclass in an <code>Employee[]</code></label></li><li><input type="checkbox" id="l4e0r5" data-key="l4e0r5"><label for="l4e0r5">Print total salary, total bonus and average bonus using polymorphic calls</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Zoo animal classification</h2><div class="ex task report"><div class="qq">Animal → Mammal (Lion, Elephant) and Bird (Eagle).</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l4e1r0" data-key="l4e1r0"><label for="l4e1r0">Animal: species, age, weight, enclosure; eat, sleep, makeSound, display</label></li><li><input type="checkbox" id="l4e1r1" data-key="l4e1r1"><label for="l4e1r1">Mammal (hasFur) and Bird (canFly) override makeSound and display</label></li><li><input type="checkbox" id="l4e1r2" data-key="l4e1r2"><label for="l4e1r2">Lion "ROAR!" + hunt(prey); Elephant "TRUMPET!" + spray(); Eagle "SCREECH!" + dive()</label></li><li><input type="checkbox" id="l4e1r3" data-key="l4e1r3"><label for="l4e1r3">≥2 objects of each concrete class in an <code>Animal[]</code></label></li><li><input type="checkbox" id="l4e1r4" data-key="l4e1r4"><label for="l4e1r4">Simulate a day: everyone eats, sleeps and makes a sound</label></li><li><input type="checkbox" id="l4e1r5" data-key="l4e1r5"><label for="l4e1r5">Call class-specific methods safely with instanceof</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">Why does Tank’s constructor call <code>super(name, 120, 20)</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The Enemy part (name, health, damage) must be built first, and only Enemy’s constructor knows how.</div></details></div><div class="ex"><div class="qq"><code>wave[1]</code> is a Tank in an Enemy[]. Which attack() runs for <code>wave[1].attack(ranger)</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Tank’s. The actual object decides at run time.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">Why does <code>wave[1].raiseShield()</code> not compile?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The compiler only knows wave[1] is an Enemy, and Enemy has no raiseShield(). Check instanceof and cast to Tank first.</div></details></div><div class="ex"><div class="qq">Drone has no describe() method. What does <code>drone.describe()</code> print?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Enemy’s version: Drone inherits it from Enemy, which overrides GameCharacter’s.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game4"></div><script type="application/json" class="quiz-json">[{"q": "Which keyword calls the superclass constructor?", "o": ["this", "super", "extends", "base"], "a": 1, "w": "super(\u2026) must be the first statement."}, {"q": "A Tank is also a\u2026", "o": ["Drone", "Enemy and GameCharacter", "Player", "nothing else"], "a": 1, "w": "Tank \u2192 Enemy \u2192 GameCharacter."}, {"q": "Which attack() runs for <code>Enemy e = new Sniper(\"S\"); e.attack(p);<\/code>?", "o": ["Enemy\u2019s", "Sniper\u2019s", "GameCharacter\u2019s", "none: compile error"], "a": 1, "w": "Overriding is resolved from the object at run time."}, {"q": "<code>(Tank) e<\/code> where e refers to a Drone throws\u2026", "o": ["NullPointerException", "ClassCastException", "nothing", "only a compile error"], "a": 1, "w": "Check with instanceof first."}, {"q": "<code>shoot(target)<\/code> and <code>shoot(target, power)<\/code> in Player are\u2026", "o": ["overriding", "overloading", "polymorphism at run time", "inheritance"], "a": 1, "w": "Same name, different parameters, same class."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>extends builds an is-a tree; subclasses reuse everything above them.</li><li>super(…) builds the inherited part first; protected shares fields with subclasses.</li><li>Overriding replaces an inherited method; @Override lets the compiler check it.</li><li>Superclass references + overriding = polymorphism: one loop, many behaviours.</li><li>Check instanceof before you cast.</li><li>Next mission: rules that every game object must follow.</li></ul><div class="nextcard"><a class="btn pri" href="05-abstract-classes-interfaces.html">Next: Mission 5 · Rules every object follows</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -706,6 +731,7 @@ System.out.println(&quot;c instanceof Drone : &quot; + (c instanceof Drone));</p
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,43 +54,43 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Thread Creation &amp; Thread States" aria-label="Thread Creation &amp; Thread States" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Thread Creation &amp; Thread States" aria-label="Thread Creation &amp; Thread States" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="7" aria-hidden="true"></div>
 <span class="badge big">7</span>
 <p class="kicker">Chapter 7 · Lab VII · CSE 202</p>
 <h1>Thread Creation & Thread States</h1>
 <p class="g-mission">Mission 7 · Everything at once</p>
 <p class="lead">The spawner, ammo refill and timer run at the same time: one thread each.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 7 · Everything at once</p><h2>Your mission</h2><div class="hook"><p class="q">Drones keep spawning, the timer keeps ticking, ammo keeps refilling — and the player is still shooting. One program, four jobs, all at the same time.</p><p>Give each job its own <b>thread</b>. <code>EnemySpawner</code>, <code>AmmoRegen</code> and <code>Timer</code> run side by side, and <code>main</code> waits for them with <code>join()</code>.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 7 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Explain process and thread with the game’s three background jobs</li><li>Create threads by extending Thread, by implementing Runnable and with a lambda</li><li>Explain why start() is needed and run() alone is just a method call</li><li>Name the thread states and see them with getState()</li><li>Use sleep() and join()</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapters 2–6: classes, interfaces and exceptions (InterruptedException is checked)</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 7 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=22">Run the game</a></li><li><a href="#s=23">Game practice tasks</a></li><li><a href="#s=26">Lab tasks</a></li><li><a href="#s=31">Lab report exercises</a></li><li><a href="#s=34">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 7 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=25">Run the game</a></li><li><a href="#n=26">Game practice tasks</a></li><li><a href="#n=29">Lab tasks</a></li><li><a href="#n=34">Lab report exercises</a></li><li><a href="#n=37">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 7</p><h2>Today’s build</h2><ul class="pts"><li>Three files: <code>EnemySpawner</code> extends Thread, <code>AmmoRegen</code> implements Runnable, and <code>ThreadDemo</code> starts them, plus a third thread written as a lambda.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Create the spawner, the ammo regen and the timer threads</li><li>Print the spawner’s state before start(): NEW</li><li>Start all three; main checks the spawner while it sleeps</li><li>join() all three, then print TERMINATED and the final ammo</li><li>Call run() directly to show that no new thread is made</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>EnemySpawner.java</code> <span class="muted">(24 lines)</span></li><li><code>AmmoRegen.java</code> <span class="muted">(27 lines)</span></li><li><code>ThreadDemo.java</code> <span class="muted">(44 lines)</span></li></ul><p class="muted">95 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="What is a thread?" aria-label="What is a thread?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="What is a thread?" aria-label="What is a thread?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6</p><h2>What is a thread?</h2><div class="g-ingame"><div>In the game:</div><div>Three jobs, three threads</div></div><ul class="pts big-list"><li>A <b>thread</b> is one path of execution: one list of steps being run.</li><li>A program starts with one thread, <code>main</code>.</li><li>More threads let several jobs run at the same time.</li></ul>
 </div></section>
-<section class="slide " data-title="Three jobs, three threads" aria-label="Three jobs, three threads" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Three jobs, three threads" aria-label="Three jobs, three threads" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>Three jobs, three threads</h2><div data-demo="g-threads"></div>
 </div></section>
-<section class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>Process and thread</h2><ul class="pts big-list"><li>A <b>process</b> is a running program with its own memory (a browser, a music player).</li><li>A process holds one or more <b>threads</b> that share its memory.</li><li>Threads are cheaper to make than processes, but must share carefully.</li></ul>
 </div></section>
-<section class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · in the game</p><h2>Process and thread</h2><div data-demo="g-threadmem"></div>
 </div></section>
-<section class="slide " data-title="Creating a thread" aria-label="Creating a thread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Creating a thread" aria-label="Creating a thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Creating a thread</h2><div class="g-ingame"><div>In the game:</div><div>Two ways to create a thread</div></div><div class="g-codeside"><pre class="code small-code">// 1. extend Thread
 public class EnemySpawner extends Thread {
     @Override public void run() { … }
@@ -103,9 +104,18 @@ public class AmmoRegen implements Runnable {
 new Thread(new AmmoRegen(10), &quot;AmmoRegen&quot;).start();
 
 // 3. a lambda is a short Runnable
-new Thread(() -&gt; System.out.println(&quot;[Timer] GO!&quot;), &quot;Timer&quot;).start();</pre><ul class="pts"><li><b>Way 1</b>: extend <code>Thread</code> and override <code>run()</code>.</li><li><b>Way 2</b>: implement <code>Runnable</code> and pass it to <code>new Thread(…)</code>.</li><li>Way 2 leaves your class free to extend something else.</li><li>Extending Thread uses up the one superclass a class can have.</li></ul></div>
+new Thread(() -&gt; System.out.println(&quot;[Timer] GO!&quot;), &quot;Timer&quot;).start();</pre><ul class="pts"><li><b>Way 1</b>: extend <code>Thread</code> and override <code>run()</code>.</li><li><b>Way 2</b>: implement <code>Runnable</code> and pass it to <code>new Thread(…)</code>.</li><li>Way 2 leaves your class free to extend something else.</li><li data-lv="2">Extending Thread uses up the one superclass a class can have.</li></ul></div>
 </div></section>
-<section class="slide " data-title="EnemySpawner: extending Thread" aria-label="EnemySpawner: extending Thread" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Thread pools: ExecutorService" aria-label="Thread pools: ExecutorService" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6</p><h2>Thread pools: ExecutorService</h2><div class="cols "><div><pre class="code small-code">ExecutorService pool = Executors.newFixedThreadPool(3);
+pool.submit(() -&gt; spawnEnemies());
+pool.submit(() -&gt; playMusic());
+Future&lt;Integer&gt; score = pool.submit(() -&gt; computeScore());
+System.out.println("Score: " + score.get());  // waits
+pool.shutdown();
+pool.awaitTermination(5, TimeUnit.SECONDS);</pre></div><div><ul><li>Creating a thread is expensive (about 1 MB of stack and a system call). Real programs keep a <b>pool</b> of threads and hand them <b>tasks</b>.</li><li><code>submit</code> returns a <code>Future</code>: <code>get()</code> waits for the result and re-throws any exception from the task.</li><li><code>shutdown()</code> lets queued tasks finish; <code>shutdownNow()</code> interrupts them.</li><li>A <code>ScheduledExecutorService</code> runs a task repeatedly — <code>scheduleAtFixedRate(spawn, 0, 2, SECONDS)</code> — a cleaner enemy spawner than a sleep loop.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="EnemySpawner: extending Thread" aria-label="EnemySpawner: extending Thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 1 of 4 · <span class="walk-file">EnemySpawner.java</span></p><h2>EnemySpawner: extending Thread</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The first way to make a thread: extend the Thread class. An EnemySpawner object &lt;b&gt;is&lt;/b&gt; a thread.&quot;},{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;&lt;code&gt;super(\&quot;Spawner\&quot;)&lt;/code&gt; gives the thread a name, which shows up in the output as &lt;code&gt;[Spawner]&lt;/code&gt;. &lt;code&gt;count&lt;/code&gt; is how many drones to spawn.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;&lt;code&gt;run()&lt;/code&gt; holds the work the thread does. It is overridden here, but it is not called directly: &lt;code&gt;start()&lt;/code&gt; calls it on the new thread.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Ask which thread is running this code right now, and keep its name.&quot;},{&quot;l&quot;:[[13,14]],&quot;t&quot;:&quot;Spawn the drones one by one: &lt;code&gt;[Spawner] spawned Drone-1&lt;/code&gt;, then 2, then 3.&quot;},{&quot;l&quot;:[[15,20]],&quot;t&quot;:&quot;&lt;code&gt;Thread.sleep(300)&lt;/code&gt; pauses only this thread for 300 ms; the others keep going. If another thread interrupts it while it sleeps, the catch prints a message and &lt;code&gt;return&lt;/code&gt; ends the thread early.&quot;},{&quot;l&quot;:[[22,22]],&quot;t&quot;:&quot;After the last drone (about 900 ms in): &lt;code&gt;[Spawner] wave complete&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// Way 1: extend Thread and override run()
 public class EnemySpawner extends Thread {
     private final int count;
@@ -131,7 +141,7 @@ public class EnemySpawner extends Thread {
     }
 }</pre><ul class="walk-notes"><li>The constructor names the thread with <code>super("Spawner")</code>.</li><li>run() spawns, prints and sleeps 300 ms each time.</li><li>Interruption ends it early.</li></ul></div>
 </div></section>
-<section class="slide " data-title="AmmoRegen: implementing Runnable" aria-label="AmmoRegen: implementing Runnable" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="AmmoRegen: implementing Runnable" aria-label="AmmoRegen: implementing Runnable" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 2 of 4 · <span class="walk-file">AmmoRegen.java</span></p><h2>AmmoRegen: implementing Runnable</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The second way: implement the Runnable interface. AmmoRegen is not a thread itself; it is a task that a Thread object will run.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;The ammo this task tops up.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;&lt;code&gt;new AmmoRegen(10)&lt;/code&gt; starts at 10 ammo. Because it does not extend Thread, the class could still extend some other class if it needed to.&quot;}]"><pre class="run-file" hidden>// Way 2: implement Runnable and hand the task to a Thread
 public class AmmoRegen implements Runnable {
     private int ammo;
@@ -140,7 +150,7 @@ public class AmmoRegen implements Runnable {
         this.ammo = ammo;
     }</pre><ul class="walk-notes"><li>A plain class: the Thread that runs it is made in main.</li><li>It keeps the superclass free: it could still extend something else.</li></ul></div>
 </div></section>
-<section class="slide " data-title="AmmoRegen: the run() method" aria-label="AmmoRegen: the run() method" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="AmmoRegen: the run() method" aria-label="AmmoRegen: the run() method" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 3 of 4 · <span class="walk-file">AmmoRegen.java</span></p><h2>AmmoRegen: the run() method</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Runnable asks for exactly one method, &lt;code&gt;run()&lt;/code&gt;. The name comes from the Thread running it, &lt;code&gt;AmmoRegen&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,6]],&quot;t&quot;:&quot;Three times, add 5 ammo and print: 15, 20, 25.&quot;},{&quot;l&quot;:[[7,11]],&quot;t&quot;:&quot;Sleep 450 ms between refills, so this thread is slower than the spawner. An interrupt ends it quietly.&quot;},{&quot;l&quot;:[[13,13]],&quot;t&quot;:&quot;After three refills: &lt;code&gt;[AmmoRegen] clip full&lt;/code&gt;.&quot;},{&quot;l&quot;:[[16,18]],&quot;t&quot;:&quot;A getter, so main can read the result once the thread has finished: 25.&quot;}]"><pre class="run-file" hidden>@Override
 public void run() {
     String me = Thread.currentThread().getName();
@@ -160,7 +170,7 @@ public int getAmmo() {
     return ammo;
 }</pre><ul class="walk-notes"><li><code>Thread.currentThread().getName()</code> tells it which thread is running it.</li><li>getAmmo() lets main read the result after join().</li></ul></div>
 </div></section>
-<section class="slide " data-title="Creating the threads" aria-label="Creating the threads" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Creating the threads" aria-label="Creating the threads" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 4 of 4 · <span class="walk-file">ThreadDemo.java</span></p><h2>Creating the threads</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Way 1: the spawner is a Thread already. Making it does not start it.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Way 2: make the task, then hand it to a &lt;code&gt;new Thread(task, name)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Way 3: a &lt;b&gt;lambda&lt;/b&gt;, &lt;code&gt;() -&amp;gt; { … }&lt;/code&gt;, is a Runnable written in place, with no class of its own.&quot;},{&quot;l&quot;:[[8,15]],&quot;t&quot;:&quot;The timer counts 3, 2, 1, sleeping 400 ms after each number.&quot;},{&quot;l&quot;:[[16,17]],&quot;t&quot;:&quot;Then it prints &lt;code&gt;[Timer] GO!&lt;/code&gt;. The thread’s name, &lt;code&gt;\&quot;Timer\&quot;&lt;/code&gt;, comes after the lambda.&quot;},{&quot;l&quot;:[[19,19]],&quot;t&quot;:&quot;Nothing has started yet, so the spawner’s state is &lt;code&gt;NEW&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;=== Creating three game threads ===&quot;);
 EnemySpawner spawner = new EnemySpawner(3);
 AmmoRegen regen = new AmmoRegen(10);
@@ -181,34 +191,40 @@ Thread timer = new Thread(() -&gt; {
 
 System.out.println(&quot;spawner state before start(): &quot; + spawner.getState());</pre><ul class="walk-notes"><li>The lambda is a Runnable written in place.</li><li>Before start(), getState() is NEW.</li></ul></div>
 </div></section>
-<section class="slide " data-title="start() or run()?" aria-label="start() or run()?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="start() or run()?" aria-label="start() or run()?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6</p><h2>start() or run()?</h2><div class="g-codeside"><pre class="code small-code">spawner.start();   // a NEW thread runs run()
 
 direct.run();      // no new thread: main runs it like any method
-                   // prints [main] spawned Drone-1</pre><ul class="pts"><li><code>start()</code> creates a new thread, which then calls <code>run()</code>.</li><li>Calling <code>run()</code> yourself is a normal method call on the same thread.</li><li>A thread can be started only once.</li><li><code>start()</code> asks the JVM for a new thread, which then calls <code>run()</code>.</li></ul></div>
-</div></section>
-<section class="slide " data-title="run() is just a method call" aria-label="run() is just a method call" tabindex="-1"><div class="slide-inner">
+                   // prints [main] spawned Drone-1</pre><ul class="pts"><li><code>start()</code> creates a new thread, which then calls <code>run()</code>.</li><li>Calling <code>run()</code> yourself is a normal method call on the same thread.</li><li>A thread can be started only once.</li><li data-lv="2"><code>start()</code> asks the JVM for a new thread, which then calls <code>run()</code>.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p><code>start()</code> asks the JVM to create a new OS thread, which then calls <code>run()</code>. Calling <code>start()</code> twice on the same Thread throws <code>IllegalThreadStateException</code> — a finished thread cannot be restarted; create a new one. <b>Daemon</b> threads (<code>t.setDaemon(true)</code> before start) do not keep the JVM alive: when the last normal thread ends, the program exits even if a daemon (like a music thread) is still running.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="run() is just a method call" aria-label="run() is just a method call" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 1 of 1 · <span class="walk-file">ThreadDemo.java</span></p><h2>run() is just a method call</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Make another spawner that will spawn one drone.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Call &lt;code&gt;run()&lt;/code&gt; directly instead of &lt;code&gt;start()&lt;/code&gt;. No new thread is made: main itself runs the loop.&quot;},{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;That is why the output says &lt;code&gt;[main] spawned Drone-1&lt;/code&gt;, not &lt;code&gt;[Spawner]&lt;/code&gt;, and main has to wait 300 ms for it.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;The thread object was never started, so its state is still &lt;code&gt;NEW&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== run() is just a method call ===&quot;);
 EnemySpawner direct = new EnemySpawner(1);
 direct.run();                       // no new thread: runs inside main
 System.out.println(&quot;direct state: &quot; + direct.getState() + &quot; (it never started)&quot;);</pre><ul class="walk-notes"><li>The output says [main]: no new thread ran it.</li><li>The object stays NEW: it was never started.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Thread states" aria-label="Thread states" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Thread states" aria-label="Thread states" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>Thread states</h2><ul class="pts big-list"><li><code>NEW</code>: created, not started. <code>RUNNABLE</code>: running or ready to run.</li><li><code>TIMED_WAITING</code> / <code>WAITING</code> / <code>BLOCKED</code>: paused for a reason.</li><li><code>TERMINATED</code>: <code>run()</code> has finished.</li></ul>
 </div></section>
-<section class="slide " data-title="Thread states" aria-label="Thread states" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Seeing threads: jstack and VisualVM" aria-label="Seeing threads: jstack and VisualVM" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 5 of 6</p><h2>Seeing threads: jstack and VisualVM</h2><ul><li><code>jcmd</code> lists running Java programs; <code>jstack &lt;pid&gt;</code> prints every thread with its <b>state</b> (RUNNABLE, BLOCKED, WAITING, TIMED_WAITING) and its stack.</li><li>Give threads names (<code>new Thread(task, "spawner")</code>) so dumps are readable.</li><li>A thread stuck in TIMED_WAITING at <code>Thread.sleep</code> is sleeping; BLOCKED “waiting to lock &lt;0x…&gt;” is waiting for a monitor someone else holds.</li><li><b>VisualVM</b> and <b>JDK Mission Control</b> show the same live: a timeline of every thread’s state, CPU use and heap.</li><li>NetBeans’ debugger also has a Threads window: pause the program and inspect each thread’s stack.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Thread states" aria-label="Thread states" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · in the game</p><h2>Thread states</h2><div data-demo="g-states"></div>
 </div></section>
-<section class="slide " data-title="sleep() and join()" aria-label="sleep() and join()" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="sleep() and join()" aria-label="sleep() and join()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>sleep() and join()</h2><div class="g-codeside"><pre class="code small-code">Thread.sleep(300);        // pause this thread for 300 ms
                           // throws InterruptedException (checked)
 
 spawner.join();           // main waits here until the spawner ends
 regenThread.join();
 timer.join();
-System.out.println(spawner.getState());   // TERMINATED</pre><ul class="pts"><li><code>Thread.sleep(ms)</code> pauses the current thread.</li><li><code>t.join()</code> makes the current thread wait until <code>t</code> finishes.</li><li>Both can throw the checked <code>InterruptedException</code>.</li><li>sleep() gives other threads a turn and slows a job down.</li></ul></div>
+System.out.println(spawner.getState());   // TERMINATED</pre><ul class="pts"><li><code>Thread.sleep(ms)</code> pauses the current thread.</li><li><code>t.join()</code> makes the current thread wait until <code>t</code> finishes.</li><li>Both can throw the checked <code>InterruptedException</code>.</li><li data-lv="2">sleep() gives other threads a turn and slows a job down.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p><code>Thread.sleep(16)</code> is not exact: the OS scheduler may wake the thread a few milliseconds late, which is why games measure real elapsed time instead of trusting sleep. Both <code>sleep</code> and <code>join</code> throw <code>InterruptedException</code>: another thread called <code>interrupt()</code> to ask this one to stop. Don’t swallow it — end the loop, or restore the flag with <code>Thread.currentThread().interrupt()</code>.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Virtual threads (Java 21)" aria-label="Virtual threads (Java 21)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Virtual threads (Java 21)</h2><ul><li><code>Thread.ofVirtual().start(() -&gt; handleClient(socket));</code> creates a thread managed by the JVM, not the OS. Millions can exist at once.</li><li>When a virtual thread blocks (sleep, network, file), the JVM parks it and runs another one on the same OS <b>carrier</b> thread.</li><li><code>Executors.newVirtualThreadPerTaskExecutor()</code>: one cheap thread per task — simple blocking code that scales like asynchronous code.</li><li>They help programs that mostly <b>wait</b> (servers, many network calls); they do not make CPU-heavy work faster.</li><li>Game code with a few long-running loops (render, physics, music) is fine with platform threads.</li></ul>
 </div></section>
-<section class="slide " data-title="Starting and joining" aria-label="Starting and joining" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Starting and joining" aria-label="Starting and joining" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · our game program · 1 of 1 · <span class="walk-file">ThreadDemo.java</span></p><h2>Starting and joining</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;&lt;code&gt;start()&lt;/code&gt; makes a real new thread for each and calls its &lt;code&gt;run()&lt;/code&gt; there. Now four threads run at once: main and these three.&quot;},{&quot;l&quot;:[[2,4]],&quot;t&quot;:&quot;All three print their first line straight away. The order of those lines can change from run to run, because the threads race each other.&quot;},{&quot;l&quot;:[[5,6]],&quot;t&quot;:&quot;main sleeps 100 ms and then looks at the spawner. The spawner is inside its &lt;code&gt;sleep(300)&lt;/code&gt;, so its state is &lt;code&gt;TIMED_WAITING&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;&lt;code&gt;join()&lt;/code&gt; makes main wait until that thread has finished. The spawner ends after about 900 ms, the timer after about 1200 and the regen after about 1350.&quot;},{&quot;l&quot;:[[12,13]],&quot;t&quot;:&quot;Only when all three have ended does main go on: &lt;code&gt;[main] all threads finished&lt;/code&gt;. The spawner is now &lt;code&gt;TERMINATED&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;The regen thread has finished, so its result is safe to read: 25.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== start(): all three run at the same time ===&quot;);
 spawner.start();
 regenThread.start();
@@ -224,7 +240,7 @@ System.out.println(&quot;[main] all threads finished&quot;);
 System.out.println(&quot;spawner state after join(): &quot; + spawner.getState());
 System.out.println(&quot;ammo after regen: &quot; + regen.getAmmo());</pre><ul class="walk-notes"><li>After start(), all three run at once.</li><li>main sleeps 100 ms and peeks: the spawner is sleeping too.</li><li>join() waits; then the states are TERMINATED.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 3 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="EnemySpawner.java">// Way 1: extend Thread and override run()
 public class EnemySpawner extends Thread {
     private final int count;
@@ -319,7 +335,7 @@ public class AmmoRegen implements Runnable {
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java ThreadDemo</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner fit">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java ThreadDemo" data-steps="[{&quot;o&quot;:&quot;=== Creating three game threads ===&quot;,&quot;f&quot;:[[0,4]]},{&quot;o&quot;:&quot;spawner state before start(): NEW&quot;,&quot;f&quot;:[[0,22]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,24]]},{&quot;o&quot;:&quot;=== start(): all three run at the same time ===&quot;,&quot;f&quot;:[[0,24]]},{&quot;o&quot;:&quot;[Spawner] spawned Drone-1&quot;,&quot;f&quot;:[[1,14]]},{&quot;o&quot;:&quot;[AmmoRegen] +5 ammo -&gt; 15&quot;,&quot;f&quot;:[[2,14]]},{&quot;o&quot;:&quot;[Timer] 3...&quot;,&quot;f&quot;:[[0,12]]},{&quot;o&quot;:&quot;[main] spawner state while sleeping: TIMED_WAITING&quot;,&quot;f&quot;:[[0,29]]},{&quot;o&quot;:&quot;[Spawner] spawned Drone-2&quot;,&quot;f&quot;:[[1,14]]},{&quot;o&quot;:&quot;[Timer] 2...&quot;,&quot;f&quot;:[[0,12]]},{&quot;o&quot;:&quot;[AmmoRegen] +5 ammo -&gt; 20&quot;,&quot;f&quot;:[[2,14]]},{&quot;o&quot;:&quot;[Spawner] spawned Drone-3&quot;,&quot;f&quot;:[[1,14]]},{&quot;o&quot;:&quot;[Timer] 1...&quot;,&quot;f&quot;:[[0,12]]},{&quot;o&quot;:&quot;[AmmoRegen] +5 ammo -&gt; 25&quot;,&quot;f&quot;:[[2,14]]},{&quot;o&quot;:&quot;[Spawner] wave complete&quot;,&quot;f&quot;:[[1,22]]},{&quot;o&quot;:&quot;[Timer] GO!&quot;,&quot;f&quot;:[[0,19]]},{&quot;o&quot;:&quot;[AmmoRegen] clip full&quot;,&quot;f&quot;:[[2,21]]},{&quot;o&quot;:&quot;[main] all threads finished&quot;,&quot;f&quot;:[[0,35]]},{&quot;o&quot;:&quot;spawner state after join(): TERMINATED&quot;,&quot;f&quot;:[[0,36]]},{&quot;o&quot;:&quot;ammo after regen: 25&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,39]]},{&quot;o&quot;:&quot;=== run() is just a method call ===&quot;,&quot;f&quot;:[[0,39]]},{&quot;o&quot;:&quot;[main] spawned Drone-1&quot;,&quot;f&quot;:[[1,14],[0,41]]},{&quot;o&quot;:&quot;[main] wave complete&quot;,&quot;f&quot;:[[1,22],[0,41]]},{&quot;o&quot;:&quot;direct state: NEW (it never started)&quot;,&quot;f&quot;:[[0,42]]}]"><pre class="run-file" data-file="ThreadDemo.java" hidden>public class ThreadDemo {
     public static void main(String[] args) throws InterruptedException {
 
@@ -414,59 +430,59 @@ public class AmmoRegen implements Runnable {
     }
 }</pre></div><p class="note-line">The threads run at the same time, so lines that happen together (the first three after start(), for example) can come out in a different order on your machine.</p>
 </div></section>
-<section class="slide " data-title="Game task 1: A music thread" aria-label="Game task 1: A music thread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A music thread" aria-label="Game task 1: A music thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A music thread</h2><div class="ex task g-task"><div class="qq">Background music while the game runs.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g7t0r0" data-key="g7t0r0"><label for="g7t0r0">A Runnable <code>MusicPlayer</code> that prints "♪ beat 1" … "♪ beat 6", one every 250 ms</label></li><li><input type="checkbox" id="g7t0r1" data-key="g7t0r1"><label for="g7t0r1">Start it together with the other three threads</label></li><li><input type="checkbox" id="g7t0r2" data-key="g7t0r2"><label for="g7t0r2">join() it in main as well</label></li><li><input type="checkbox" id="g7t0r3" data-key="g7t0r3"><label for="g7t0r3">Print its state before start, while running and after join</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Print the state right after start() and again after a short <code>Thread.sleep</code> in main to catch it sleeping.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: Stop the spawner early" aria-label="Game task 2: Stop the spawner early" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: Stop the spawner early" aria-label="Game task 2: Stop the spawner early" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: Stop the spawner early</h2><div class="ex task g-task"><div class="qq">interrupt() a thread.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g7t1r0" data-key="g7t1r0"><label for="g7t1r0">Give the spawner 10 drones instead of 3</label></li><li><input type="checkbox" id="g7t1r1" data-key="g7t1r1"><label for="g7t1r1">In main, sleep 700 ms and then call <code>spawner.interrupt()</code></label></li><li><input type="checkbox" id="g7t1r2" data-key="g7t1r2"><label for="g7t1r2">Show that the spawner prints its "interrupted" message and stops</label></li><li><input type="checkbox" id="g7t1r3" data-key="g7t1r3"><label for="g7t1r3">Print how many drones it spawned</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">interrupt() wakes a sleeping thread with an InterruptedException, which EnemySpawner already catches.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: Priorities and names" aria-label="Game task 3: Priorities and names" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: Priorities and names" aria-label="Game task 3: Priorities and names" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: Priorities and names</h2><div class="ex task g-task"><div class="qq">Look at the threads from inside.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g7t2r0" data-key="g7t2r0"><label for="g7t2r0">Give each thread a clear name</label></li><li><input type="checkbox" id="g7t2r1" data-key="g7t2r1"><label for="g7t2r1">Set the timer’s priority with <code>setPriority(Thread.MAX_PRIORITY)</code></label></li><li><input type="checkbox" id="g7t2r2" data-key="g7t2r2"><label for="g7t2r2">Inside each run(), print the thread’s name and priority</label></li><li><input type="checkbox" id="g7t2r3" data-key="g7t2r3"><label for="g7t2r3">Explain in a comment why the output order still changes from run to run</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Priority is only a hint to the scheduler; it does not guarantee an order.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab07/Counter.java" download><code>Counter.java</code></a></li><li><a href="../starter/lab07/IncrementThread.java" download><code>IncrementThread.java</code></a></li><li><a href="../starter/lab07/DecrementRunnable.java" download><code>DecrementRunnable.java</code></a></li><li><a href="../starter/lab07/Lab7Demo.java" download><code>Lab7Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab7Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Implement a PrinterThread" aria-label="Lab task 1: Implement a PrinterThread" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Implement a PrinterThread" aria-label="Lab task 1: Implement a PrinterThread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Implement a PrinterThread</h2><div class="ex task"><div class="qq">A thread that prints 1 to 10.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l7t0r0" data-key="l7t0r0"><label for="l7t0r0">Extend <code>Thread</code></label></li><li><input type="checkbox" id="l7t0r1" data-key="l7t0r1"><label for="l7t0r1">Print 1–10, sleeping 200 ms after each number</label></li><li><input type="checkbox" id="l7t0r2" data-key="l7t0r2"><label for="l7t0r2">Create and start three PrinterThread objects</label></li><li><input type="checkbox" id="l7t0r3" data-key="l7t0r3"><label for="l7t0r3">Print <code>isAlive()</code> before and after <code>join()</code></label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Give each thread a name with <code>super(name)</code> so the interleaved output is readable.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Add reset() to Counter" aria-label="Lab task 2: Add reset() to Counter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Add reset() to Counter" aria-label="Lab task 2: Add reset() to Counter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Add reset() to Counter</h2><div class="ex task"><div class="qq">A synchronized reset that races with the workers.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l7t1r0" data-key="l7t1r0"><label for="l7t1r0">Add <code>public synchronized void reset()</code> that sets value to 0</label></li><li><input type="checkbox" id="l7t1r1" data-key="l7t1r1"><label for="l7t1r1">Start two increment threads and one decrement thread</label></li><li><input type="checkbox" id="l7t1r2" data-key="l7t1r2"><label for="l7t1r2">Another thread calls reset() after a short delay</label></li><li><input type="checkbox" id="l7t1r3" data-key="l7t1r3"><label for="l7t1r3">Print the final value</label></li><li><input type="checkbox" id="l7t1r4" data-key="l7t1r4"><label for="l7t1r4">Explain why reset() must be synchronized</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Without synchronized, reset could run between another thread’s read and write of value.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Demonstrate Thread.yield()" aria-label="Lab task 3: Demonstrate Thread.yield()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Demonstrate Thread.yield()" aria-label="Lab task 3: Demonstrate Thread.yield()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Demonstrate Thread.yield()</h2><div class="ex task"><div class="qq">Compare a thread that yields with one that does not.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l7t2r0" data-key="l7t2r0"><label for="l7t2r0">One thread calls <code>Thread.yield()</code> in every iteration</label></li><li><input type="checkbox" id="l7t2r1" data-key="l7t2r1"><label for="l7t2r1">Another thread does not</label></li><li><input type="checkbox" id="l7t2r2" data-key="l7t2r2"><label for="l7t2r2">Run both and observe the output</label></li><li><input type="checkbox" id="l7t2r3" data-key="l7t2r3"><label for="l7t2r3">Measure time with <code>System.currentTimeMillis()</code></label></li><li><input type="checkbox" id="l7t2r4" data-key="l7t2r4"><label for="l7t2r4">Explain whether yield() guarantees a switch</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">yield() is only a hint to the scheduler; the result can differ between machines and runs.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Countdown timer with cancellation</h2><div class="ex task report"><div class="qq">A countdown that runs in its own thread and can be cancelled.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l7e0r0" data-key="l7e0r0"><label for="l7e0r0">CountdownTimer: <code>secondsRemaining</code>, <code>running</code>; start(), cancel(), getTimeRemaining()</label></li><li><input type="checkbox" id="l7e0r1" data-key="l7e0r1"><label for="l7e0r1">TimerThread implements Runnable: decrease every second with <code>Thread.sleep(1000)</code> and print the time</label></li><li><input type="checkbox" id="l7e0r2" data-key="l7e0r2"><label for="l7e0r2">Stop at zero, or early when cancel() is called</label></li><li><input type="checkbox" id="l7e0r3" data-key="l7e0r3"><label for="l7e0r3">main waits 3 seconds, cancels, joins and prints the remaining time</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Producer-consumer with a bounded buffer</h2><div class="ex task report"><div class="qq">One producer and two consumers sharing a fixed-size buffer.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l7e1r0" data-key="l7e1r0"><label for="l7e1r0">BoundedBuffer: array, capacity, insert/remove positions, item count</label></li><li><input type="checkbox" id="l7e1r1" data-key="l7e1r1"><label for="l7e1r1">Synchronized <code>put(item)</code> and <code>take()</code></label></li><li><input type="checkbox" id="l7e1r2" data-key="l7e1r2"><label for="l7e1r2"><code>wait()</code> when full or empty; <code>notifyAll()</code> after each change</label></li><li><input type="checkbox" id="l7e1r3" data-key="l7e1r3"><label for="l7e1r3">Producer makes 1–20 (100 ms apart); consumers print items (150 ms apart)</label></li><li><input type="checkbox" id="l7e1r4" data-key="l7e1r4"><label for="l7e1r4">Start all threads, join them and print a completion message</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">What is the difference between <code>spawner.start()</code> and <code>spawner.run()</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">start() creates a new thread that then calls run(). run() alone is an ordinary method call on the current thread.</div></details></div><div class="ex"><div class="qq">Why is implementing Runnable often better than extending Thread?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A class can extend only one class. Implementing Runnable keeps the superclass free and separates the job from the thread.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">What state is the spawner in while it sleeps, and after join() returns?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">TIMED_WAITING while sleeping, TERMINATED after it has finished.</div></details></div><div class="ex"><div class="qq">Why can the first three lines after start() appear in a different order on each run?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">All three threads are runnable at the same moment, and the scheduler decides which goes first.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game7"></div><script type="application/json" class="quiz-json">[{"q": "Which method makes a new thread begin running?", "o": ["run()", "start()", "join()", "sleep()"], "a": 1, "w": "start() creates the thread, which then calls run()."}, {"q": "A thread is inside <code>Thread.sleep(300)<\/code>. Its state is\u2026", "o": ["RUNNABLE", "BLOCKED", "TIMED_WAITING", "TERMINATED"], "a": 2, "w": "Sleeping with a time limit is TIMED_WAITING."}, {"q": "<code>spawner.join()<\/code> in main\u2026", "o": ["stops the spawner", "makes main wait until the spawner ends", "restarts the spawner", "joins two threads into one"], "a": 1, "w": "join waits for another thread to finish."}, {"q": "Runnable is\u2026", "o": ["a class", "an interface with one method, run()", "a thread state", "an exception"], "a": 1, "w": "That is why a lambda can stand in for it."}, {"q": "Before start() is called, a Thread object is\u2026", "o": ["RUNNABLE", "NEW", "WAITING", "TERMINATED"], "a": 1, "w": "NEW until started."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>A thread is one path of execution; several can run at once and share the game’s objects.</li><li>Create one by extending Thread, implementing Runnable, or with a lambda.</li><li>start() makes a new thread; run() alone does not.</li><li>States: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED.</li><li>sleep() pauses a thread; join() waits for one to finish.</li><li>Next mission: threads that share things safely.</li></ul><div class="nextcard"><a class="btn pri" href="08-synchronization-deadlock.html">Next: Mission 8 · Sharing safely</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -477,6 +493,7 @@ public class AmmoRegen implements Runnable {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

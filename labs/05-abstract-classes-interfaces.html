@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,37 +54,37 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Abstract Classes &amp; Interfaces" aria-label="Abstract Classes &amp; Interfaces" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Abstract Classes &amp; Interfaces" aria-label="Abstract Classes &amp; Interfaces" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="5" aria-hidden="true"></div>
 <span class="badge big">5</span>
 <p class="kicker">Chapter 5 · Lab V · CSE 202</p>
 <h1>Abstract Classes & Interfaces</h1>
 <p class="g-mission">Mission 5 · Rules every object follows</p>
 <p class="lead">An abstract GameObject for everything on screen, and interfaces for abilities like Damageable.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 5 · Rules every object follows</p><h2>Your mission</h2><div class="hook"><p class="q">Someone asks: “Can I see a game object?” You point at a drone. “No, a plain game object.” There isn’t one — and that is the point.</p><p>“Game object” is only an idea, so make <code>GameObject</code> <b>abstract</b>: nobody can create one, and every real object must fill in <code>update()</code> and <code>symbol()</code>. <b>Interfaces</b> add abilities across the family tree, such as being Damageable.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 5 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Declare an abstract class with abstract and concrete methods</li><li>Explain why an abstract class cannot be instantiated</li><li>Define interfaces with constants and default methods</li><li>Implement several interfaces in one class</li><li>Choose between an abstract class and an interface</li><li>Use both as reference types for polymorphism</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapter 4: inheritance and overriding</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 5 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=28">Run the game</a></li><li><a href="#s=29">Game practice tasks</a></li><li><a href="#s=32">Lab tasks</a></li><li><a href="#s=37">Lab report exercises</a></li><li><a href="#s=40">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 5 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=31">Run the game</a></li><li><a href="#n=32">Game practice tasks</a></li><li><a href="#n=35">Lab tasks</a></li><li><a href="#n=40">Lab report exercises</a></li><li><a href="#n=43">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 5</p><h2>Today’s build</h2><ul class="pts"><li>Nine small files: the abstract <code>GameObject</code>, three interfaces, four concrete classes (<code>Bullet</code>, <code>Player</code>, <code>Drone</code>, <code>HealthPack</code>) and <code>World</code>, which prints a one-line text map of the game.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Create a player, a drone and a health pack</li><li>Store them in one GameObject[] and update them for three ticks, printing the map</li><li>Let every Shooter fire</li><li>Damage only the objects that are Damageable</li><li>Collect the health pack through a Collectible reference</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>GameObject.java</code> <span class="muted">(21 lines)</span></li><li><code>Damageable.java</code> <span class="muted">(5 lines)</span></li><li><code>Shooter.java</code> <span class="muted">(6 lines)</span></li><li><code>Collectible.java</code> <span class="muted">(9 lines)</span></li><li><code>Bullet.java</code> <span class="muted">(18 lines)</span></li><li><code>Player.java</code> <span class="muted">(43 lines)</span></li><li><code>Drone.java</code> <span class="muted">(33 lines)</span></li><li><code>HealthPack.java</code> <span class="muted">(29 lines)</span></li><li><code>World.java</code> <span class="muted">(59 lines)</span></li></ul><p class="muted">223 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="Abstract classes" aria-label="Abstract classes" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Abstract classes" aria-label="Abstract classes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 5</p><h2>Abstract classes</h2><div class="g-ingame"><div>In the game:</div><div>An abstract GameObject</div></div><ul class="pts big-list"><li>An <code>abstract</code> class is an idea, not a finished thing: you cannot <code>new</code> it.</li><li>It can hold fields, constructors and normal methods for its subclasses.</li><li>In the game there is no plain “GameObject”, only players, drones, bullets, …</li></ul>
 </div></section>
-<section class="slide " data-title="An abstract GameObject" aria-label="An abstract GameObject" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="An abstract GameObject" aria-label="An abstract GameObject" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 5 · in the game</p><h2>An abstract GameObject</h2><div data-demo="g-abstract"></div>
 </div></section>
-<section class="slide " data-title="GameObject: abstract and concrete methods" aria-label="GameObject: abstract and concrete methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="GameObject: abstract and concrete methods" aria-label="GameObject: abstract and concrete methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 5 · our game program · 1 of 1 · <span class="walk-file">GameObject.java</span></p><h2>GameObject: abstract and concrete methods</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;abstract class&lt;/code&gt;: a class that cannot be made with &lt;code&gt;new&lt;/code&gt;. It only exists to be extended.&quot;},{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Every object on the map has a name and a column &lt;code&gt;x&lt;/code&gt;, from 0 to 19.&quot;},{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;An abstract class can still have a constructor. It runs when a subclass calls &lt;code&gt;super(name, x)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,12]],&quot;t&quot;:&quot;Two &lt;b&gt;abstract&lt;/b&gt; methods: a header with no body, ending in &lt;code&gt;;&lt;/code&gt;. Every concrete subclass must write &lt;code&gt;update()&lt;/code&gt; (how it moves) and &lt;code&gt;symbol()&lt;/code&gt; (the character drawn on the map).&quot;},{&quot;l&quot;:[[15,20]],&quot;t&quot;:&quot;Concrete methods with bodies. Every subclass inherits them as they are.&quot;}]"><pre class="run-file" hidden>public abstract class GameObject {
     protected String name;
     protected int x;                        // column on the map, 0..19
@@ -106,7 +107,7 @@
     }
 }</pre><ul class="walk-notes"><li>Two abstract methods, three concrete ones.</li><li>The constructor runs when a subclass calls <code>super(…)</code>.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Abstract methods" aria-label="Abstract methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Abstract methods" aria-label="Abstract methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5</p><h2>Abstract methods</h2><div class="g-ingame"><div>In the game:</div><div>Abstract methods in code</div></div><div class="g-codeside"><pre class="code small-code">public abstract class GameObject {
     protected String name;
     protected int x;
@@ -122,9 +123,12 @@
 public class Bullet extends GameObject {
     @Override public void update() { x += 3 * direction; }
     @Override public char symbol() { return direction &gt; 0 ? &#x27;&gt;&#x27; : &#x27;&lt;&#x27;; }
-}</pre><ul class="pts"><li>An <b>abstract method</b> has no body, only a heading ending in <code>;</code>.</li><li>Every concrete subclass <b>must</b> override it, or be abstract itself.</li><li>The parent can still call it: each subclass fills it in its own way.</li><li>An abstract method ends with <code>;</code> instead of a body.</li></ul></div>
+}</pre><ul class="pts"><li>An <b>abstract method</b> has no body, only a heading ending in <code>;</code>.</li><li>Every concrete subclass <b>must</b> override it, or be abstract itself.</li><li>The parent can still call it: each subclass fills it in its own way.</li><li data-lv="2">An abstract method ends with <code>;</code> instead of a body.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Bullet" aria-label="Bullet" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="How the game loop uses abstraction" aria-label="How the game loop uses abstraction" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 2 of 5</p><h2>How the game loop uses abstraction</h2><ul><li><code>World</code> keeps one <code>List&lt;GameObject&gt;</code> and calls <code>update()</code> and <code>draw()</code> on every element — it never needs to know which subclass each one is.</li><li>Adding a new kind of object (a Mine) means writing one class; the World loop does not change. This is the <b>Open–Closed Principle</b>: open for extension, closed for modification.</li><li>Interfaces such as <code>Damageable</code> let the World find the objects that can be hit, wherever they sit in the class tree.</li><li>Removing objects while looping over the list throws <code>ConcurrentModificationException</code>: collect them first, or use <code>objects.removeIf(o -&gt; !o.isActive())</code> after the loop.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Bullet" aria-label="Bullet" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 1 of 5 · <span class="walk-file">Bullet.java</span></p><h2>Bullet</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;Bullet extends the abstract GameObject, so it must fill in both abstract methods, or it would not compile.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;Pass the name and position up to GameObject, then store the direction: +1 flies right, −1 flies left.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;Each tick a bullet moves 3 cells in its direction.&quot;},{&quot;l&quot;:[[15,17]],&quot;t&quot;:&quot;The &lt;code&gt;? :&lt;/code&gt; operator picks one of two values: &lt;code&gt;&amp;gt;&lt;/code&gt; if the bullet flies right, otherwise &lt;code&gt;&amp;lt;&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Bullet extends GameObject {
     private int direction;                  // +1 flies right, -1 flies left
 
@@ -144,7 +148,7 @@ public class Bullet extends GameObject {
     }
 }</pre><ul class="walk-notes"><li>The simplest concrete GameObject: it flies and has a symbol.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Drone: moving and drawing" aria-label="Drone: moving and drawing" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Drone: moving and drawing" aria-label="Drone: moving and drawing" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 2 of 5 · <span class="walk-file">Drone.java</span></p><h2>Drone: moving and drawing</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A Drone extends one class, GameObject, and also &lt;b&gt;implements&lt;/b&gt; two interfaces, Damageable and Shooter. Later slides show what those ask for.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;Every drone starts with 30 health.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;Its own &lt;code&gt;update()&lt;/code&gt;: one cell left each tick, towards the player. On the map it goes 15 → 14 → 13 → 12.&quot;},{&quot;l&quot;:[[14,16]],&quot;t&quot;:&quot;A live drone is drawn as &lt;code&gt;D&lt;/code&gt;, a destroyed one as &lt;code&gt;*&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Drone extends GameObject implements Damageable, Shooter {
     private int health = 30;
 
@@ -162,7 +166,7 @@ public class Bullet extends GameObject {
         return isDestroyed() ? &#x27;*&#x27; : &#x27;D&#x27;;
     }</pre><ul class="walk-notes"><li>The same abstract methods as the player, filled in differently: it flies left.</li></ul></div>
 </div></section>
-<section class="slide " data-title="HealthPack" aria-label="HealthPack" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="HealthPack" aria-label="HealthPack" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 3 of 5 · <span class="walk-file">HealthPack.java</span></p><h2>HealthPack</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A HealthPack is a GameObject that can be picked up: it implements Collectible, but not Damageable, so it cannot be shot.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;The name is always \&quot;HealthPack\&quot;; the position and the amount it heals come from the caller. &lt;code&gt;new HealthPack(4, 25)&lt;/code&gt; lies at x=4 and heals 25.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;A health pack does not move, so &lt;code&gt;update()&lt;/code&gt; has an empty body. That still counts as filling in the abstract method.&quot;},{&quot;l&quot;:[[15,17]],&quot;t&quot;:&quot;It is drawn as &lt;code&gt;+&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class HealthPack extends GameObject implements Collectible {
     private int amount;
 
@@ -181,7 +185,7 @@ public class Bullet extends GameObject {
         return &#x27;+&#x27;;
     }</pre><ul class="walk-notes"><li>An empty update() body is still an implementation.</li><li>It is Collectible but not Damageable.</li></ul></div>
 </div></section>
-<section class="slide " data-title="World: drawing the map" aria-label="World: drawing the map" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="World: drawing the map" aria-label="World: drawing the map" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 4 of 5 · <span class="walk-file">World.java</span></p><h2>World: drawing the map</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The parameter is an array of GameObject, so any mix of players, drones and packs can be passed in.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Start with a row of 20 dots, one per column.&quot;},{&quot;l&quot;:[[4,8]],&quot;t&quot;:&quot;For each object, if its x is on the map, put its symbol in that cell. Objects later in the array are drawn over earlier ones in the same cell.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;Print the label and the row between bars, for example &lt;code&gt;start   |.P..+..........D....|&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// Draws a one-line map, 20 cells wide, from any GameObjects
 static void drawMap(String label, GameObject[] objects) {
     char[] row = &quot;....................&quot;.toCharArray();
@@ -193,7 +197,7 @@ static void drawMap(String label, GameObject[] objects) {
     System.out.println(label + &quot;  |&quot; + new String(row) + &quot;|&quot;);
 }</pre><ul class="walk-notes"><li>It accepts any GameObject: it only needs getX() and symbol().</li></ul></div>
 </div></section>
-<section class="slide " data-title="World: one abstract type, many objects" aria-label="World: one abstract type, many objects" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="World: one abstract type, many objects" aria-label="World: one abstract type, many objects" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 5 of 5 · <span class="walk-file">World.java</span></p><h2>World: one abstract type, many objects</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;The player starts at x=1, the drone at x=15 and the health pack at x=4.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;This line is commented out because it would not compile: an abstract class cannot be made with &lt;code&gt;new&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;t&quot;:&quot;One GameObject array holds three different classes. The player comes last, so it is drawn on top.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;The starting map: &lt;code&gt;.P..+..........D....&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,13]],&quot;t&quot;:&quot;Three ticks. Each &lt;code&gt;o.update()&lt;/code&gt; runs the version of that object’s class: the player steps right, the drone flies left, the pack stays put.&quot;},{&quot;l&quot;:[[14,14]],&quot;t&quot;:&quot;After tick 3 the player has reached x=4 and is drawn over the pack, and the drone is at x=12.&quot;}]"><pre class="run-file" hidden>Player ranger = new Player(&quot;Ranger&quot;, 1);
 Drone drone = new Drone(&quot;Drone-1&quot;, 15);
 HealthPack pack = new HealthPack(4, 25);
@@ -210,23 +214,40 @@ for (int tick = 1; tick &lt;= 3; tick++) {
     drawMap(&quot;tick &quot; + tick, world);
 }</pre><ul class="walk-notes"><li>The commented line would not compile: GameObject is abstract.</li><li>One loop updates every kind of object.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Interfaces" aria-label="Interfaces" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Interfaces" aria-label="Interfaces" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5</p><h2>Interfaces</h2><div class="g-ingame"><div>In the game:</div><div>Interfaces: abilities</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">Damageable.java</div><div>·</div><div>Damageable</div></div><pre class="code small-code">public interface Damageable {
     void takeDamage(int amount);
     boolean isDestroyed();
-}</pre></div><ul class="pts"><li>An <code>interface</code> is a list of abilities: methods a class promises to have.</li><li>A class <code>implements</code> it and must write those methods.</li><li>One class can implement many interfaces.</li><li>Two promises: take damage, say whether it is destroyed.</li></ul></div>
+}</pre></div><ul class="pts"><li>An <code>interface</code> is a list of abilities: methods a class promises to have.</li><li>A class <code>implements</code> it and must write those methods.</li><li>One class can implement many interfaces.</li><li data-lv="2">Two promises: take damage, say whether it is destroyed.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Interfaces: abilities" aria-label="Interfaces: abilities" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="The Strategy pattern: behaviour as an interface" aria-label="The Strategy pattern: behaviour as an interface" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 5</p><h2>The Strategy pattern: behaviour as an interface</h2><div class="cols "><div><pre class="code small-code">interface MoveStrategy {
+    void move(GameObject o);
+}
+class ChasePlayer implements MoveStrategy { ... }
+class Patrol      implements MoveStrategy { ... }
+
+class Drone extends GameObject {
+    private MoveStrategy mover = new Patrol();
+    void setMover(MoveStrategy m) { mover = m; }
+    @Override void update() { mover.move(this); }
+}
+// when the drone sees the player:
+drone.setMover(new ChasePlayer());
+// or with a lambda:
+drone.setMover(o -&gt; o.moveBy(0, 1));</pre></div><div><ul><li>An interface with one method describes a behaviour that can be swapped at run time.</li><li>The drone does not care <i>how</i> it moves; the strategy object decides.</li><li>Because <code>MoveStrategy</code> has a single abstract method it is a <b>functional interface</b>: a lambda can implement it.</li><li>Strategy, Observer (listeners) and Command (an action object for undo) are the interface-based patterns you will meet most.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Interfaces: abilities" aria-label="Interfaces: abilities" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · in the game</p><h2>Interfaces: abilities</h2><div data-demo="g-badges"></div>
 </div></section>
-<section class="slide " data-title="Shooter" aria-label="Shooter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Shooter" aria-label="Shooter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 1 of 5 · <span class="walk-file">Shooter.java</span></p><h2>Shooter</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;An &lt;b&gt;interface&lt;/b&gt; is a list of abilities. A class that implements Shooter promises to have these methods.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A field in an interface is automatically &lt;code&gt;public static final&lt;/code&gt;: a constant shared by everyone, read as &lt;code&gt;Shooter.RANGE&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;One method with no body: whoever implements Shooter must write &lt;code&gt;shoot()&lt;/code&gt;, which returns a new Bullet.&quot;}]"><pre class="run-file" hidden>public interface Shooter {
     int RANGE = 8;                          // interface fields are public static final
 
     Bullet shoot();
 }</pre><ul class="walk-notes"><li>A constant and one method that returns a new Bullet.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Player: one superclass, two interfaces" aria-label="Player: one superclass, two interfaces" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Player: one superclass, two interfaces" aria-label="Player: one superclass, two interfaces" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 2 of 5 · <span class="walk-file">Player.java</span></p><h2>Player: one superclass, two interfaces</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A class can extend only one class, but it can implement several interfaces. The player is a GameObject, can be damaged and can shoot.&quot;},{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;The player’s own fields: 100 health and a count of shots fired.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;The name and position go up to GameObject’s constructor.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;Fills in GameObject’s abstract &lt;code&gt;update()&lt;/code&gt;: one step right each tick.&quot;},{&quot;l&quot;:[[15,17]],&quot;t&quot;:&quot;Fills in &lt;code&gt;symbol()&lt;/code&gt;: the player is drawn as &lt;code&gt;P&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Player extends GameObject implements Damageable, Shooter {
     private int health = 100;
     private int shots = 0;
@@ -245,7 +266,7 @@ for (int tick = 1; tick &lt;= 3; tick++) {
         return &#x27;P&#x27;;
     }</pre><ul class="walk-notes"><li><code>extends</code> one class, <code>implements</code> two interfaces.</li><li>update() and symbol() satisfy GameObject.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Player: keeping the interface promises" aria-label="Player: keeping the interface promises" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Player: keeping the interface promises" aria-label="Player: keeping the interface promises" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 3 of 5 · <span class="walk-file">Player.java</span></p><h2>Player: keeping the interface promises</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,5]],&quot;t&quot;:&quot;&lt;code&gt;takeDamage&lt;/code&gt; is required by Damageable: lose health, never below 0, and print the new value.&quot;},{&quot;l&quot;:[[7,10]],&quot;t&quot;:&quot;&lt;code&gt;isDestroyed&lt;/code&gt;, also from Damageable: true only at 0 health.&quot;},{&quot;l&quot;:[[13,16]],&quot;t&quot;:&quot;&lt;code&gt;shoot&lt;/code&gt;, required by Shooter. Count the shot, then return a new Bullet one cell to the right, flying right: &lt;code&gt;Ranger-bullet1&lt;/code&gt; from x=5.&quot;},{&quot;l&quot;:[[18,20]],&quot;t&quot;:&quot;&lt;code&gt;heal&lt;/code&gt; is not required by any interface. It is an ordinary extra method; &lt;code&gt;Math.min&lt;/code&gt; keeps health at 100 or below.&quot;}]"><pre class="run-file" hidden>@Override
 public void takeDamage(int amount) {
     health = Math.max(0, health - amount);
@@ -271,7 +292,7 @@ public int getHealth() {
     return health;
 }</pre><ul class="walk-notes"><li>takeDamage and isDestroyed for Damageable; shoot for Shooter.</li><li>heal() is an ordinary extra method.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Drone: Damageable and Shooter" aria-label="Drone: Damageable and Shooter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Drone: Damageable and Shooter" aria-label="Drone: Damageable and Shooter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 4 of 5 · <span class="walk-file">Drone.java</span></p><h2>Drone: Damageable and Shooter</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,5]],&quot;t&quot;:&quot;The drone’s &lt;code&gt;takeDamage&lt;/code&gt;: the same promise as the player’s, kept the same way.&quot;},{&quot;l&quot;:[[7,10]],&quot;t&quot;:&quot;Destroyed at 0 health. The map then shows &lt;code&gt;*&lt;/code&gt; instead of &lt;code&gt;D&lt;/code&gt;.&quot;},{&quot;l&quot;:[[13,15]],&quot;t&quot;:&quot;Its &lt;code&gt;shoot&lt;/code&gt; returns a laser one cell to its left, flying left. The drone is at x=12, so the laser starts at x=11.&quot;}]"><pre class="run-file" hidden>@Override
 public void takeDamage(int amount) {
     health = Math.max(0, health - amount);
@@ -288,7 +309,7 @@ public Bullet shoot() {
     return new Bullet(name + &quot;-laser&quot;, x - 1, -1);
 }</pre><ul class="walk-notes"><li>The same abilities as the player, with different behaviour.</li><li>A destroyed drone shows <code>*</code> on the map.</li></ul></div>
 </div></section>
-<section class="slide " data-title="HealthPack: being collected" aria-label="HealthPack: being collected" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="HealthPack: being collected" aria-label="HealthPack: being collected" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 5 of 5 · <span class="walk-file">HealthPack.java</span></p><h2>HealthPack: being collected</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;&lt;code&gt;collectBy&lt;/code&gt; is required by Collectible. It heals the player it is given by the pack’s amount (25).&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Print the result. &lt;code&gt;pickupMessage()&lt;/code&gt; gives the text in the middle.&quot;},{&quot;l&quot;:[[8,10]],&quot;t&quot;:&quot;Collectible already has a default &lt;code&gt;pickupMessage()&lt;/code&gt;; HealthPack replaces it with a more exact one: &lt;code&gt;grabs a health pack (+25)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>@Override
 public void collectBy(Player p) {
     p.heal(amount);
@@ -300,7 +321,7 @@ public String pickupMessage() {
     return &quot;grabs a health pack (+&quot; + amount + &quot;)&quot;;
 }</pre><ul class="walk-notes"><li>collectBy() heals the player it is given.</li><li>It overrides the interface’s default message.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Inside an interface" aria-label="Inside an interface" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inside an interface" aria-label="Inside an interface" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5</p><h2>Inside an interface</h2><div class="g-codeside"><pre class="code small-code">public interface Shooter {
     int RANGE = 8;                // public static final: a constant
     Bullet shoot();               // public and abstract
@@ -312,9 +333,9 @@ public interface Collectible {
     default String pickupMessage() {   // has a body
         return &quot;picked up&quot;;
     }
-}</pre><ul class="pts"><li>Methods are <code>public abstract</code> unless marked otherwise.</li><li>Fields are <code>public static final</code>: constants.</li><li>A <code>default</code> method has a body that implementing classes get for free.</li><li>Interface fields are constants: <code>Shooter.RANGE</code>.</li></ul></div>
-</div></section>
-<section class="slide " data-title="Collectible and a default method" aria-label="Collectible and a default method" tabindex="-1"><div class="slide-inner">
+}</pre><ul class="pts"><li>Methods are <code>public abstract</code> unless marked otherwise.</li><li>Fields are <code>public static final</code>: constants.</li><li>A <code>default</code> method has a body that implementing classes get for free.</li><li data-lv="2">Interface fields are constants: <code>Shooter.RANGE</code>.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Default methods made it possible to add <code>forEach</code>, <code>stream</code> and <code>removeIf</code> to <code>Collection</code> in Java 8 without breaking millions of existing classes. Conflict rules: a method in the class (or superclass) always wins; otherwise the more specific interface wins; if two unrelated interfaces both give a default, the class must override it and may call one with <code>Damageable.super.describe()</code>.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Collectible and a default method" aria-label="Collectible and a default method" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5 · our game program · 1 of 1 · <span class="walk-file">Collectible.java</span></p><h2>Collectible and a default method</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;An abstract method: each Collectible class must write its own &lt;code&gt;collectBy&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;A &lt;code&gt;default&lt;/code&gt; method has a body inside the interface. A class that does not write its own gets “picked up” for free; HealthPack overrides it.&quot;}]"><pre class="run-file" hidden>public interface Collectible {
     void collectBy(Player p);
 
@@ -324,10 +345,13 @@ public interface Collectible {
     }
 }</pre><ul class="walk-notes"><li>HealthPack keeps collectBy() abstract but overrides the default message.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Abstract class or interface?" aria-label="Abstract class or interface?" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5</p><h2>Abstract class or interface?</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead><tbody><tr><td>A class can…</td><td>extend one</td><td>implement many</td></tr><tr><td>Fields</td><td>any fields</td><td>constants only</td></tr><tr><td>Constructors</td><td>yes</td><td>no</td></tr><tr><td>Methods</td><td>abstract and normal</td><td>abstract, default and static</td></tr><tr><td>In the game</td><td>GameObject: what every object is</td><td>Damageable, Shooter, Collectible: what it can do</td></tr></tbody></table></div><ul class="pts"><li><b>Abstract class</b>: shared code and state for close relatives (“is a”). A class extends only one.</li><li><b>Interface</b>: an ability unrelated classes can share (“can do”). A class implements many.</li><li>Often both: <code>class Drone extends GameObject implements Damageable, Shooter</code>.</li><li>Use an abstract class for a shared base with shared code.</li></ul>
+<section data-lv="1" class="slide " data-title="Abstract class or interface?" aria-label="Abstract class or interface?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 5 of 5</p><h2>Abstract class or interface?</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Abstract class</th><th>Interface</th></tr></thead><tbody><tr><td>A class can…</td><td>extend one</td><td>implement many</td></tr><tr><td>Fields</td><td>any fields</td><td>constants only</td></tr><tr><td>Constructors</td><td>yes</td><td>no</td></tr><tr><td>Methods</td><td>abstract and normal</td><td>abstract, default and static</td></tr><tr><td>In the game</td><td>GameObject: what every object is</td><td>Damageable, Shooter, Collectible: what it can do</td></tr></tbody></table></div><ul class="pts"><li><b>Abstract class</b>: shared code and state for close relatives (“is a”). A class extends only one.</li><li><b>Interface</b>: an ability unrelated classes can share (“can do”). A class implements many.</li><li>Often both: <code>class Drone extends GameObject implements Damageable, Shooter</code>.</li><li data-lv="2">Use an abstract class for a shared base with shared code.</li></ul>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Since Java 8 the line has blurred: interfaces can have default, static and private methods, but still no instance fields and no constructors. A common modern design uses both: an interface for the type (<code>Damageable</code>) and an abstract <b>skeletal implementation</b> (<code>AbstractDamageable</code>) that implements the boring parts — the pattern behind <code>List</code> and <code>AbstractList</code>.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Sealed hierarchies (Java 17)" aria-label="Sealed hierarchies (Java 17)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 5 of 5</p><h2>Sealed hierarchies (Java 17)</h2><ul><li><code>public abstract sealed class GameObject permits Player, Drone, Bullet, HealthPack { … }</code> — only the listed classes may extend it.</li><li>Each permitted subclass must be <code>final</code>, <code>sealed</code> (with its own permits list) or <code>non-sealed</code> (open again).</li><li>Sealed interfaces work the same way: <code>sealed interface Collectible permits HealthPack, AmmoBox</code>.</li><li>Benefit: the compiler knows every possible subtype, so a <code>switch</code> over a GameObject needs no <code>default</code> — and adding a new type flags every switch that forgot it.</li><li>Use sealed types when the set of variants is part of your design (shapes, game messages, results); keep open types when others must be able to extend them (plug-ins).</li></ul>
 </div></section>
-<section class="slide " data-title="World: interfaces as types" aria-label="World: interfaces as types" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="World: interfaces as types" aria-label="World: interfaces as types" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5 · our game program · 1 of 2 · <span class="walk-file">World.java</span></p><h2>World: interfaces as types</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;An interface can be used as a type. A Shooter array can hold the player and the drone, because both implement Shooter. The health pack would not be allowed.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Call &lt;code&gt;shoot()&lt;/code&gt; on each. Each object runs its own version and returns a Bullet.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;The player’s bullet flies &lt;code&gt;&amp;gt;&lt;/code&gt; from x=5; the drone’s laser flies &lt;code&gt;&amp;lt;&lt;/code&gt; from x=11.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Read the constant through the interface name: 8.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Interfaces as types ===&quot;);
 Shooter[] shooters = { ranger, drone };
 for (Shooter s : shooters) {
@@ -336,7 +360,7 @@ for (Shooter s : shooters) {
 }
 System.out.println(&quot;Shooter.RANGE = &quot; + Shooter.RANGE);</pre><ul class="walk-notes"><li>A Shooter[] holds the player and the drone.</li><li>Each shoot() returns a new Bullet.</li></ul></div>
 </div></section>
-<section class="slide " data-title="World: Damageable and Collectible" aria-label="World: Damageable and Collectible" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="World: Damageable and Collectible" aria-label="World: Damageable and Collectible" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5 · our game program · 2 of 2 · <span class="walk-file">World.java</span></p><h2>World: Damageable and Collectible</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;Hit each directly: the drone goes from 30 to 20, the ranger from 100 to 70.&quot;},{&quot;l&quot;:[[4,6]],&quot;t&quot;:&quot;Go through the map. &lt;code&gt;instanceof Damageable&lt;/code&gt; asks whether the object can be damaged; if so, cast it to Damageable.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Hit it for 20: the drone 20 → 0, the ranger 70 → 50.&quot;},{&quot;l&quot;:[[8,10]],&quot;t&quot;:&quot;The health pack is not Damageable, so it is skipped and a message says so.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;The drone has 0 health: &lt;code&gt;Drone destroyed? true&lt;/code&gt;.&quot;},{&quot;l&quot;:[[15,16]],&quot;t&quot;:&quot;Hold the pack in a Collectible variable and collect it: the ranger heals from 50 to 75.&quot;},{&quot;l&quot;:[[19,19]],&quot;t&quot;:&quot;The final map shows the player at x=4 and a &lt;code&gt;*&lt;/code&gt; where the destroyed drone is.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Damage only what is Damageable ===&quot;);
 drone.takeDamage(10);
 ranger.takeDamage(30);
@@ -357,7 +381,7 @@ c.collectBy(ranger);
 System.out.println(&quot;\n=== Final map ===&quot;);
 drawMap(&quot;end   &quot;, world);</pre><ul class="walk-notes"><li><code>instanceof Damageable</code> skips the health pack.</li><li>The pack is collected through a Collectible reference.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner fit">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Build the game · 9 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="GameObject.java">public abstract class GameObject {
     protected String name;
     protected int x;                        // column on the map, 0..19
@@ -574,7 +598,7 @@ public interface Collectible {
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java World</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java World" data-steps="[{&quot;o&quot;:&quot;=== One abstract type, many objects ===&quot;,&quot;f&quot;:[[0,21]]},{&quot;o&quot;:&quot;start   |.P..+..........D....|&quot;,&quot;f&quot;:[[0,11],[0,23]]},{&quot;o&quot;:&quot;tick 1  |..P.+.........D.....|&quot;,&quot;f&quot;:[[0,11],[0,28]]},{&quot;o&quot;:&quot;tick 2  |...P+........D......|&quot;,&quot;f&quot;:[[0,11],[0,28]]},{&quot;o&quot;:&quot;tick 3  |....P.......D.......|&quot;,&quot;f&quot;:[[0,11],[0,28]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,31]]},{&quot;o&quot;:&quot;=== Interfaces as types ===&quot;,&quot;f&quot;:[[0,31]]},{&quot;o&quot;:&quot;Ranger-bullet1 fired, flying &#x27;&gt;&#x27; from x=5&quot;,&quot;f&quot;:[[0,35]]},{&quot;o&quot;:&quot;Drone-1-laser fired, flying &#x27;&lt;&#x27; from x=11&quot;,&quot;f&quot;:[[0,35]]},{&quot;o&quot;:&quot;Shooter.RANGE = 8&quot;,&quot;f&quot;:[[0,37]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,39]]},{&quot;o&quot;:&quot;=== Damage only what is Damageable ===&quot;,&quot;f&quot;:[[0,39]]},{&quot;o&quot;:&quot;  Drone-1 is hit: health 20&quot;,&quot;f&quot;:[[2,21],[0,40]]},{&quot;o&quot;:&quot;  Ranger is hit: health 70&quot;,&quot;f&quot;:[[1,22],[0,41]]},{&quot;o&quot;:&quot;  HealthPack is not Damageable: skipped&quot;,&quot;f&quot;:[[0,47]]},{&quot;o&quot;:&quot;  Drone-1 is hit: health 0&quot;,&quot;f&quot;:[[2,21],[0,45]]},{&quot;o&quot;:&quot;  Ranger is hit: health 50&quot;,&quot;f&quot;:[[1,22],[0,45]]},{&quot;o&quot;:&quot;Drone destroyed? true&quot;,&quot;f&quot;:[[0,50]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;=== Picking up a Collectible ===&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;  Ranger grabs a health pack (+25) -&gt; health 75&quot;,&quot;f&quot;:[[3,22],[0,54]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,56]]},{&quot;o&quot;:&quot;=== Final map ===&quot;,&quot;f&quot;:[[0,56]]},{&quot;o&quot;:&quot;end     |....P.......*.......|&quot;,&quot;f&quot;:[[0,11],[0,57]]}]"><pre class="run-file" data-file="World.java" hidden>public class World {
 
     // Draws a one-line map, 20 cells wide, from any GameObjects
@@ -737,59 +761,59 @@ public interface Collectible {
     }
 }</pre></div>
 </div></section>
-<section class="slide " data-title="Game task 1: A Mine" aria-label="Game task 1: A Mine" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A Mine" aria-label="Game task 1: A Mine" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A Mine</h2><div class="ex task g-task"><div class="qq">A new object with one ability.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g5t0r0" data-key="g5t0r0"><label for="g5t0r0"><code>Mine extends GameObject implements Damageable</code>; it never moves</label></li><li><input type="checkbox" id="g5t0r1" data-key="g5t0r1"><label for="g5t0r1">symbol() is <code>'x'</code>, or <code>'*'</code> once destroyed</label></li><li><input type="checkbox" id="g5t0r2" data-key="g5t0r2"><label for="g5t0r2">Add it to the world array and show it on the map</label></li><li><input type="checkbox" id="g5t0r3" data-key="g5t0r3"><label for="g5t0r3">Shoot it and show that the Damageable loop handles it with no change</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Copy Drone’s Damageable methods; update() can have an empty body, like HealthPack’s.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: An AmmoBox" aria-label="Game task 2: An AmmoBox" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: An AmmoBox" aria-label="Game task 2: An AmmoBox" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: An AmmoBox</h2><div class="ex task g-task"><div class="qq">A second Collectible.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g5t1r0" data-key="g5t1r0"><label for="g5t1r0"><code>AmmoBox extends GameObject implements Collectible</code></label></li><li><input type="checkbox" id="g5t1r1" data-key="g5t1r1"><label for="g5t1r1">Give Player an <code>ammo</code> field and an <code>addAmmo(int)</code> method</label></li><li><input type="checkbox" id="g5t1r2" data-key="g5t1r2"><label for="g5t1r2">Keep the default pickupMessage() (do not override it)</label></li><li><input type="checkbox" id="g5t1r3" data-key="g5t1r3"><label for="g5t1r3">Collect it through a Collectible reference</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">If you do not override pickupMessage(), the interface’s default version runs.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: Sort the world by ability" aria-label="Game task 3: Sort the world by ability" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: Sort the world by ability" aria-label="Game task 3: Sort the world by ability" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: Sort the world by ability</h2><div class="ex task g-task"><div class="qq">Who can do what?</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g5t2r0" data-key="g5t2r0"><label for="g5t2r0">Loop over the world array once</label></li><li><input type="checkbox" id="g5t2r1" data-key="g5t2r1"><label for="g5t2r1">Print every object’s name followed by the interfaces it implements</label></li><li><input type="checkbox" id="g5t2r2" data-key="g5t2r2"><label for="g5t2r2">Count how many are Damageable, Shooter and Collectible</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">One object can match several instanceof tests: use separate if statements, not else if.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab05/Animal.java" download><code>Animal.java</code></a></li><li><a href="../starter/lab05/Drawable.java" download><code>Drawable.java</code></a></li><li><a href="../starter/lab05/Eatable.java" download><code>Eatable.java</code></a></li><li><a href="../starter/lab05/Dog.java" download><code>Dog.java</code></a></li><li><a href="../starter/lab05/Bird.java" download><code>Bird.java</code></a></li><li><a href="../starter/lab05/Fish.java" download><code>Fish.java</code></a></li><li><a href="../starter/lab05/Lab5Demo.java" download><code>Lab5Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab5Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Add a Cat class" aria-label="Lab task 1: Add a Cat class" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Add a Cat class" aria-label="Lab task 1: Add a Cat class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Add a Cat class</h2><div class="ex task"><div class="qq">A concrete Animal that is also Drawable.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l5t0r0" data-key="l5t0r0"><label for="l5t0r0">Field <code>private String colour</code> with <code>getColour()</code></label></li><li><input type="checkbox" id="l5t0r1" data-key="l5t0r1"><label for="l5t0r1">Implement makeSound(), eat(), draw() and hide()</label></li><li><input type="checkbox" id="l5t0r2" data-key="l5t0r2"><label for="l5t0r2">Create a Cat in Lab5Demo</label></li><li><input type="checkbox" id="l5t0r3" data-key="l5t0r3"><label for="l5t0r3">Pass it to demonstratePolymorphism() and demonstrateDrawable()</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">If you forget one abstract or interface method, the compiler tells you exactly which.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Create a Trainable interface" aria-label="Lab task 2: Create a Trainable interface" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Create a Trainable interface" aria-label="Lab task 2: Create a Trainable interface" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Create a Trainable interface</h2><div class="ex task"><div class="qq">A capability shared by Dog and Cat.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l5t1r0" data-key="l5t1r0"><label for="l5t1r0"><code>void train(String command)</code> and <code>void obey(String command)</code></label></li><li><input type="checkbox" id="l5t1r1" data-key="l5t1r1"><label for="l5t1r1">Dog and Cat implement Trainable (Dog already implements Drawable: list both)</label></li><li><input type="checkbox" id="l5t1r2" data-key="l5t1r2"><label for="l5t1r2">Create a <code>Trainable[]</code> in main</label></li><li><input type="checkbox" id="l5t1r3" data-key="l5t1r3"><label for="l5t1r3">Call train() and obey() on each</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans"><code>class Dog extends Animal implements Drawable, Trainable</code></div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Interface-based parameters" aria-label="Lab task 3: Interface-based parameters" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Interface-based parameters" aria-label="Lab task 3: Interface-based parameters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Interface-based parameters</h2><div class="ex task"><div class="qq">Write <code>feedAnimal(Eatable eatable)</code>.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l5t2r0" data-key="l5t2r0"><label for="l5t2r0">Call it with a Fish</label></li><li><input type="checkbox" id="l5t2r1" data-key="l5t2r1"><label for="l5t2r1">Print whether the object is poisonous</label></li><li><input type="checkbox" id="l5t2r2" data-key="l5t2r2"><label for="l5t2r2">Print its nutrition value</label></li><li><input type="checkbox" id="l5t2r3" data-key="l5t2r3"><label for="l5t2r3">Explain in a comment why <code>feedAnimal(dog)</code> does not compile</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">The parameter type is the contract: only objects whose class implements Eatable can be passed.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Shape hierarchy with multiple interfaces</h2><div class="ex task report"><div class="qq">Abstract Shape with Resizable and Colorable interfaces.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l5e0r0" data-key="l5e0r0"><label for="l5e0r0">Resizable: <code>scale</code>, <code>getArea</code>, <code>getPerimeter</code>; Colorable: <code>setColor</code>, <code>getColor</code>, <code>describe</code></label></li><li><input type="checkbox" id="l5e0r1" data-key="l5e0r1"><label for="l5e0r1">Abstract Shape: name, color; abstract getArea, getPerimeter, display; getName</label></li><li><input type="checkbox" id="l5e0r2" data-key="l5e0r2"><label for="l5e0r2">Circle and Rectangle implement Resizable and Colorable; Triangle implements Resizable only</label></li><li><input type="checkbox" id="l5e0r3" data-key="l5e0r3"><label for="l5e0r3">≥2 of each; Shape[], Resizable[] and Colorable[] arrays</label></li><li><input type="checkbox" id="l5e0r4" data-key="l5e0r4"><label for="l5e0r4">Use instanceof to check Colorable</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Employee management with role interfaces</h2><div class="ex task report"><div class="qq">Abstract Employee with Payable and Evaluable.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l5e1r0" data-key="l5e1r0"><label for="l5e1r0">Payable: calculateSalary, getPaymentMethod; Evaluable: evaluate, getPerformanceRating</label></li><li><input type="checkbox" id="l5e1r1" data-key="l5e1r1"><label for="l5e1r1">Abstract Employee: id, name, baseSalary; abstract calculateSalary, getRole, display</label></li><li><input type="checkbox" id="l5e1r2" data-key="l5e1r2"><label for="l5e1r2">Manager and Developer implement Payable and Evaluable; Intern implements Payable</label></li><li><input type="checkbox" id="l5e1r3" data-key="l5e1r3"><label for="l5e1r3">Employee[] with polymorphic display() and calculateSalary()</label></li><li><input type="checkbox" id="l5e1r4" data-key="l5e1r4"><label for="l5e1r4">Total payroll through Payable references; evaluate Evaluable ones via instanceof</label></li><li><input type="checkbox" id="l5e1r5" data-key="l5e1r5"><label for="l5e1r5">Print a payroll summary table</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">Why can’t we write <code>new GameObject("x", 0)</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">GameObject is abstract: it has methods with no body, so a plain GameObject would not know how to update or draw itself.</div></details></div><div class="ex"><div class="qq">Player already extends GameObject. How can it also be a Damageable and a Shooter?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A class can extend only one class but implement any number of interfaces.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">What does the <code>default</code> keyword give an interface method?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A body. Implementing classes get it for free and may override it.</div></details></div><div class="ex"><div class="qq">Why did the Damageable loop need instanceof but the Shooter loop did not?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The Shooter loop ran over a Shooter[], so every element was a Shooter. The world array holds any GameObject, including the health pack.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game5"></div><script type="application/json" class="quiz-json">[{"q": "An abstract class\u2026", "o": ["can be instantiated with new", "cannot be instantiated", "cannot have constructors", "cannot have normal methods"], "a": 1, "w": "You create concrete subclasses instead."}, {"q": "A class can implement\u2026", "o": ["one interface", "any number of interfaces", "only abstract classes", "no interfaces if it extends a class"], "a": 1, "w": "One superclass, many interfaces."}, {"q": "A field declared in an interface is\u2026", "o": ["private", "public static final", "an instance field", "not allowed"], "a": 1, "w": "Interface fields are constants."}, {"q": "A concrete class extends an abstract class but does not override an abstract method. Then\u2026", "o": ["it still compiles", "it must be declared abstract too", "the method returns null", "Java writes the body"], "a": 1, "w": "Every abstract method must be implemented in a concrete class."}, {"q": "Which fits \u201canything that can be picked up\u201d best?", "o": ["an abstract class", "an interface", "a static method", "a final class"], "a": 1, "w": "An ability shared by unrelated classes is an interface."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>abstract classes give a shared base and force subclasses to fill in the gaps.</li><li>An abstract class cannot be created with new.</li><li>Interfaces describe abilities; a class can implement many.</li><li>Interface fields are constants; default methods have bodies.</li><li>Both abstract classes and interfaces work as reference types for polymorphism.</li><li>Next mission: what happens when things go wrong.</li></ul><div class="nextcard"><a class="btn pri" href="06-exception-handling.html">Next: Mission 6 · When things go wrong</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -800,6 +824,7 @@ public interface Collectible {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

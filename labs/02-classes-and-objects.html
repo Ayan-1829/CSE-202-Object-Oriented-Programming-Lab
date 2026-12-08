@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,31 +54,31 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Classes, Objects, Instances &amp; Methods" aria-label="Classes, Objects, Instances &amp; Methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Classes, Objects, Instances &amp; Methods" aria-label="Classes, Objects, Instances &amp; Methods" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="2" aria-hidden="true"></div>
 <span class="badge big">2</span>
 <p class="kicker">Chapter 2 · Lab II · CSE 202</p>
 <h1>Classes, Objects, Instances & Methods</h1>
 <p class="g-mission">Mission 2 · Build the characters</p>
 <p class="lead">One class is the blueprint; every drone built from it keeps its own health.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 2 · Build the characters</p><h2>Your mission</h2><div class="hook"><p class="q">Three drones attack at once. A beginner copies the drone code three times. Then the boss says: “Make it fifty.”</p><p>Write one <b>class</b>, <code>Enemy</code>, as a blueprint, and build as many <b>objects</b> as you like with <code>new</code>. Fifty drones, one class — and each object keeps its own health.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 2 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Explain class and object with the Enemy blueprint and its drones</li><li>Write fields, a constructor and methods for <code>Player</code> and <code>Enemy</code></li><li>Protect fields with <code>private</code> and a validating setter</li><li>Tell instance members from static members (<code>enemiesSpawned</code>)</li><li>Follow references from stack variables to heap objects</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapter 1: variables, if and loops</li><li>Compile and run a program with several files: <code>javac *.java</code></li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 2 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=23">Run the game</a></li><li><a href="#s=24">Game practice tasks</a></li><li><a href="#s=27">Lab tasks</a></li><li><a href="#s=32">Lab report exercises</a></li><li><a href="#s=35">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 2 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=26">Run the game</a></li><li><a href="#n=27">Game practice tasks</a></li><li><a href="#n=30">Lab tasks</a></li><li><a href="#n=35">Lab report exercises</a></li><li><a href="#n=38">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 2</p><h2>Today’s build</h2><ul class="pts"><li>Three files: <code>Player</code> and <code>Enemy</code> are the blueprints; <code>BattleDemo</code> builds the objects and runs a small fight.</li><li>Compile all three together: <code>javac *.java</code>, then <code>java BattleDemo</code>.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Create one Player and two Enemy objects</li><li>Show that each object keeps its own health</li><li>Let the objects fight by calling each other’s methods</li><li>Test the validating setter with 250 and -30</li><li>Make a second reference to the same drone</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>Player.java</code> <span class="muted">(68 lines)</span></li><li><code>Enemy.java</code> <span class="muted">(38 lines)</span></li><li><code>BattleDemo.java</code> <span class="muted">(39 lines)</span></li></ul><p class="muted">145 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="Class and object" aria-label="Class and object" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Class and object" aria-label="Class and object" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6</p><h2>Class and object</h2><div class="g-ingame"><div>In the game:</div><div>Class = blueprint, object = the real thing</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">BattleDemo.java</div><div>·</div><div>BattleDemo: creating objects</div></div><pre class="code small-code">System.out.println(&quot;=== Creating objects with new ===&quot;);
 Player ranger = new Player(&quot;Ranger&quot;, 100, 5);
 Enemy drone1 = new Enemy(&quot;Drone-1&quot;, 40, 50);
@@ -89,12 +90,12 @@ System.out.println(&quot;Enemies spawned: &quot; + Enemy.getEnemiesSpawned());
 System.out.println(&quot;\n=== Each object keeps its own state ===&quot;);
 ranger.shoot(drone1);
 System.out.println(&quot;drone1 health: &quot; + drone1.getHealth());
-System.out.println(&quot;drone2 health: &quot; + drone2.getHealth());</pre></div><ul class="pts"><li>A <b>class</b> is a blueprint: it lists what every object has and does.</li><li>An <b>object</b> is one real thing built from the class with <code>new</code>.</li><li>Each object keeps its own values.</li><li>Three <code>new</code>s: three objects.</li></ul></div>
+System.out.println(&quot;drone2 health: &quot; + drone2.getHealth());</pre></div><ul class="pts"><li>A <b>class</b> is a blueprint: it lists what every object has and does.</li><li>An <b>object</b> is one real thing built from the class with <code>new</code>.</li><li>Each object keeps its own values.</li><li data-lv="2">Three <code>new</code>s: three objects.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Class = blueprint, object = the real thing" aria-label="Class = blueprint, object = the real thing" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Class = blueprint, object = the real thing" aria-label="Class = blueprint, object = the real thing" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 6 · in the game</p><h2>Class = blueprint, object = the real thing</h2><div data-demo="g-blueprint"></div>
 </div></section>
-<section class="slide " data-title="Fields, constructor and this" aria-label="Fields, constructor and this" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Fields, constructor and this" aria-label="Fields, constructor and this" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>Fields, constructor and this</h2><div class="g-codeside"><pre class="code small-code">public class Enemy {
     private String type;
     private int health;
@@ -105,9 +106,9 @@ System.out.println(&quot;drone2 health: &quot; + drone2.getHealth());</pre></div
         this.health = health;
         this.points = points;
     }
-}</pre><ul class="pts"><li><b>Fields</b> are the variables inside an object.</li><li>A <b>constructor</b> has the class name and no return type; it fills the fields when <code>new</code> runs.</li><li><code>this.health</code> means “this object’s field” when a parameter has the same name.</li><li><b>Fields</b> hold each object’s state.</li></ul></div>
+}</pre><ul class="pts"><li><b>Fields</b> are the variables inside an object.</li><li>A <b>constructor</b> has the class name and no return type; it fills the fields when <code>new</code> runs.</li><li><code>this.health</code> means “this object’s field” when a parameter has the same name.</li><li data-lv="2"><b>Fields</b> hold each object’s state.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Player: fields and a static counter" aria-label="Player: fields and a static counter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Player: fields and a static counter" aria-label="Player: fields and a static counter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · our game program · 1 of 2 · <span class="walk-file">Player.java</span></p><h2>Player: fields and a static counter</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;class Player&lt;/code&gt; is the blueprint of a player. It is not a player yet: &lt;code&gt;new Player(...)&lt;/code&gt; makes one later.&quot;},{&quot;l&quot;:[[3,6]],&quot;t&quot;:&quot;Four &lt;b&gt;fields&lt;/b&gt;: the data every player carries. &lt;code&gt;private&lt;/code&gt; means only code inside this class can touch them.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;&lt;code&gt;static&lt;/code&gt; makes one counter for the whole class instead of one per player. It starts at 0.&quot;},{&quot;l&quot;:[[1,9]],&quot;t&quot;:&quot;Picture two Player objects: each has its own name, health, ammo and score, but both share the one &lt;code&gt;playersCreated&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Player {
     // Fields: every Player object gets its own copy
     private String name;
@@ -118,7 +119,7 @@ System.out.println(&quot;drone2 health: &quot; + drone2.getHealth());</pre></div
     // Static field: one copy shared by the whole class
     private static int playersCreated = 0;</pre><ul class="walk-notes"><li>Four private fields: every Player object gets its own.</li><li><code>playersCreated</code> is static: shared by all players.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The Player constructor" aria-label="The Player constructor" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The Player constructor" aria-label="The Player constructor" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · our game program · 2 of 2 · <span class="walk-file">Player.java</span></p><h2>The Player constructor</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;The &lt;b&gt;constructor&lt;/b&gt; has the class’s name and no return type. It runs once each time &lt;code&gt;new Player(\&quot;Ranger\&quot;, 100, 5)&lt;/code&gt; is written; the three values arrive here as &lt;code&gt;name&lt;/code&gt;, &lt;code&gt;health&lt;/code&gt; and &lt;code&gt;ammo&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;Two things are called &lt;code&gt;name&lt;/code&gt;: the parameter that just arrived and the field. &lt;code&gt;this.name&lt;/code&gt; means “the field of this object”, so the line copies the parameter into the field.&quot;},{&quot;l&quot;:[[4,4]],&quot;t&quot;:&quot;Health is not copied straight in: &lt;code&gt;setHealth&lt;/code&gt; checks it first (a later slide shows how).&quot;},{&quot;l&quot;:[[5,6]],&quot;t&quot;:&quot;Ammo is copied as given, and every new player starts with a score of 0.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Add 1 to the shared counter, so the class knows how many players have been made.&quot;}]"><pre class="run-file" hidden>// Constructor: runs once for each new Player
 public Player(String name, int health, int ammo) {
     this.name = name;
@@ -128,7 +129,7 @@ public Player(String name, int health, int ammo) {
     playersCreated++;
 }</pre><ul class="walk-notes"><li><code>this.name</code> is the field, <code>name</code> the parameter.</li><li>Health goes through <code>setHealth</code>, so even the constructor is checked.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Methods" aria-label="Methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Methods" aria-label="Methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Methods</h2><div class="g-ingame"><div>In the game:</div><div>Methods: what objects can do</div></div><div class="g-codeside"><pre class="code small-code">ranger.shoot(drone1);          // the player acts on a drone
 
 // inside Player.shoot(Enemy target):
@@ -136,9 +137,25 @@ ammo--;
 target.takeDamage(25);         // the drone changes its own health
 if (!target.isAlive()) {
     score += target.getPoints();
-}</pre><ul class="pts"><li>A <b>method</b> is something an object can do.</li><li>It may take parameters and may <code>return</code> a value (<code>void</code> returns nothing).</li><li>Call it on an object: <code>c.increment()</code>.</li><li>A method is called on an object: <code>ranger.shoot(…)</code>.</li></ul></div>
+}</pre><ul class="pts"><li>A <b>method</b> is something an object can do.</li><li>It may take parameters and may <code>return</code> a value (<code>void</code> returns nothing).</li><li>Call it on an object: <code>c.increment()</code>.</li><li data-lv="2">A method is called on an object: <code>ranger.shoot(…)</code>.</li></ul></div>
 </div></section>
-<section class="slide " data-title="shoot(): one object acts on another" aria-label="shoot(): one object acts on another" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="toString, equals and hashCode for game objects" aria-label="toString, equals and hashCode for game objects" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6</p><h2>toString, equals and hashCode for game objects</h2><div class="cols "><div><pre class="code small-code">public class Enemy {
+    private final String type;
+    private int health;
+    @Override public String toString() {
+        return type + "[" + health + " HP]";
+    }
+    @Override public boolean equals(Object o) {
+        return o instanceof Enemy e
+            &amp;&amp; type.equals(e.type) &amp;&amp; health == e.health;
+    }
+    @Override public int hashCode() {
+        return java.util.Objects.hash(type, health);
+    }
+}</pre></div><div><ul><li><code>toString()</code> decides what <code>System.out.println(drone)</code> prints — far better than <code>Enemy@1b6d3586</code>.</li><li>Override <code>equals</code> and <code>hashCode</code> together, or HashSet and HashMap will misbehave.</li><li>But ask first: are two drones with the same health <i>the same</i> drone? For game entities, identity (<code>==</code>, the default) is usually right; value equality suits small value objects such as a <code>Position</code>.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="shoot(): one object acts on another" aria-label="shoot(): one object acts on another" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 1 of 4 · <span class="walk-file">Player.java</span></p><h2>shoot(): one object acts on another</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;&lt;code&gt;shoot&lt;/code&gt; is given the enemy to shoot, called &lt;code&gt;target&lt;/code&gt; inside the method. &lt;code&gt;void&lt;/code&gt; means it gives nothing back.&quot;},{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;&lt;code&gt;!&lt;/code&gt; means “not”. If the target is already destroyed, print a message and &lt;code&gt;return&lt;/code&gt;: the method ends there, and nothing below it runs.&quot;},{&quot;l&quot;:[[6,9]],&quot;t&quot;:&quot;The same idea for an empty clip: print “click!” and stop.&quot;},{&quot;l&quot;:[[10,11]],&quot;t&quot;:&quot;Getting this far means the shot is fine: use one bullet (&lt;code&gt;ammo--&lt;/code&gt;), then call &lt;code&gt;takeDamage(25)&lt;/code&gt; on the &lt;b&gt;enemy&lt;/b&gt; object. The player’s own health does not change.&quot;},{&quot;l&quot;:[[12,12]],&quot;t&quot;:&quot;Ask the enemy for its type and its new health, and print them.&quot;},{&quot;l&quot;:[[13,16]],&quot;t&quot;:&quot;Did that shot destroy it? If so, add the enemy’s points to this player’s score (&lt;code&gt;score += …&lt;/code&gt; means &lt;code&gt;score = score + …&lt;/code&gt;).&quot;}]"><pre class="run-file" hidden>public void shoot(Enemy target) {
     if (!target.isAlive()) {
         System.out.println(name + &quot; holds fire: &quot; + target.getType() + &quot; is already destroyed&quot;);
@@ -157,7 +174,7 @@ if (!target.isAlive()) {
     }
 }</pre><ul class="walk-notes"><li>Two early <code>return</code>s: a destroyed target, an empty clip.</li><li><code>target.takeDamage(25)</code> changes the drone, not the player.</li><li>Points are added only when the shot destroys it.</li></ul></div>
 </div></section>
-<section class="slide " data-title="takeDamage(), isAlive() and showStatus()" aria-label="takeDamage(), isAlive() and showStatus()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="takeDamage(), isAlive() and showStatus()" aria-label="takeDamage(), isAlive() and showStatus()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 2 of 4 · <span class="walk-file">Player.java</span></p><h2>takeDamage(), isAlive() and showStatus()</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,3]],&quot;t&quot;:&quot;To lose health, the player calls its own setter with the lower value. The setter keeps health at 0 or above, so it can never go negative.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;&lt;code&gt;health &amp;gt; 0&lt;/code&gt; is either true or false, so the method returns a &lt;code&gt;boolean&lt;/code&gt;: alive or not.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;Print the player’s current data on one line. Each object prints its own values.&quot;}]"><pre class="run-file" hidden>public void takeDamage(int amount) {
     setHealth(health - amount);
 }
@@ -170,7 +187,7 @@ public void showStatus() {
     System.out.println(&quot;[&quot; + name + &quot;] health &quot; + health + &quot; | ammo &quot; + ammo + &quot; | score &quot; + score);
 }</pre><ul class="walk-notes"><li>takeDamage reuses the setter, so health never goes below 0.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Enemy: its methods" aria-label="Enemy: its methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Enemy: its methods" aria-label="Enemy: its methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 3 of 4 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: its methods</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,4]],&quot;t&quot;:&quot;Getters, as in Player.&quot;},{&quot;l&quot;:[[6,8]],&quot;t&quot;:&quot;An enemy is alive while its health is above 0.&quot;},{&quot;l&quot;:[[10,15]],&quot;t&quot;:&quot;Take the damage, then stop health from going below 0.&quot;},{&quot;l&quot;:[[17,22]],&quot;t&quot;:&quot;&lt;code&gt;attack&lt;/code&gt; is given a Player. If this enemy is still alive, it calls &lt;code&gt;takeDamage(10)&lt;/code&gt; on that player: one object changing another through its methods.&quot;}]"><pre class="run-file" hidden>public String getType() { return type; }
 public int getHealth()  { return health; }
 public int getPoints()  { return points; }
@@ -194,7 +211,7 @@ public void attack(Player target) {
     }
 }</pre><ul class="walk-notes"><li><code>attack</code> calls a method on the Player it is given.</li></ul></div>
 </div></section>
-<section class="slide " data-title="BattleDemo: the fight" aria-label="BattleDemo: the fight" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="BattleDemo: the fight" aria-label="BattleDemo: the fight" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · our game program · 4 of 4 · <span class="walk-file">BattleDemo.java</span></p><h2>BattleDemo: the fight</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;drone2 zaps the ranger: health 100 → 90.&quot;},{&quot;l&quot;:[[3,3]],&quot;t&quot;:&quot;The ranger shoots drone1 again. It had 15 left from the first shot, so it is destroyed and the ranger scores 50.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;drone2 zaps again (health 80), and the ranger shoots drone2 (40 → 15).&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;drone1 is already destroyed, so &lt;code&gt;shoot&lt;/code&gt; stops at its first &lt;code&gt;return&lt;/code&gt; and no bullet is used.&quot;},{&quot;l&quot;:[[7,8]],&quot;t&quot;:&quot;drone2 goes from 15 to 0: destroyed, +50. The next shot at it is refused, like line 6.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;The status line: health 80, ammo 1, score 100. Five bullets, four shots fired, two refused.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== The fight: objects calling each other&#x27;s methods ===&quot;);
 drone2.attack(ranger);
 ranger.shoot(drone1);
@@ -205,7 +222,7 @@ ranger.shoot(drone2);
 ranger.shoot(drone2);
 ranger.showStatus();</pre><ul class="walk-notes"><li>Objects take turns calling each other’s methods.</li><li>Shooting a destroyed drone is refused, so no ammo is wasted.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Encapsulation" aria-label="Encapsulation" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Encapsulation" aria-label="Encapsulation" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6</p><h2>Encapsulation</h2><div class="g-ingame"><div>In the game:</div><div>Encapsulation: private fields and a validating setter</div></div><div class="g-codeside"><pre class="code small-code">private int health;
 
 public int getHealth() { return health; }
@@ -218,9 +235,12 @@ public void setHealth(int health) {
         health = 100;
     }
     this.health = health;
-}</pre><ul class="pts"><li>Make fields <code>private</code>: only the class itself can touch them.</li><li>Give controlled access with public <b>getters</b> and <b>setters</b>.</li><li>A setter can refuse bad values.</li><li><code>private</code>: only code inside the class can touch the field.</li></ul></div>
+}</pre><ul class="pts"><li>Make fields <code>private</code>: only the class itself can touch them.</li><li>Give controlled access with public <b>getters</b> and <b>setters</b>.</li><li>A setter can refuse bad values.</li><li data-lv="2"><code>private</code>: only code inside the class can touch the field.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Getters and the validating setter" aria-label="Getters and the validating setter" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Designing classes: one responsibility each" aria-label="Designing classes: one responsibility each" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 4 of 6</p><h2>Designing classes: one responsibility each</h2><ul><li><b>Cohesion</b>: everything in a class should serve one purpose. <code>Player</code> handles the player’s state and actions — not drawing the HUD, not saving files.</li><li><b>Single Responsibility Principle</b>: a class should have one reason to change. If the save format changes, only <code>SaveManager</code> should change.</li><li><b>Tell, don’t ask</b>: instead of <code>if (p.getHealth() &gt; 0) p.setHealth(p.getHealth() - d);</code> outside the class, call <code>p.takeDamage(d)</code> and let Player enforce its own rules.</li><li>Getters and setters for every field are a smell: they leak the inside of the class. Add a method for each <i>behaviour</i> instead.</li><li>A good class name is a noun; good method names are verbs: <code>shoot</code>, <code>heal</code>, <code>isAlive</code>.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Getters and the validating setter" aria-label="Getters and the validating setter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · our game program · 1 of 1 · <span class="walk-file">Player.java</span></p><h2>Getters and the validating setter</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,5]],&quot;t&quot;:&quot;&lt;b&gt;Getters&lt;/b&gt;: the fields are private, so other classes ask for a value through these methods. They can read it, but not change it.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;A &lt;code&gt;static&lt;/code&gt; getter belongs to the class, so it is called as &lt;code&gt;Player.getPlayersCreated()&lt;/code&gt;, without any player object.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;The &lt;b&gt;setter&lt;/b&gt; is the only way to change health from outside the class.&quot;},{&quot;l&quot;:[[10,15]],&quot;t&quot;:&quot;It fixes a bad value first: below 0 becomes 0, above 100 becomes 100.&quot;},{&quot;l&quot;:[[16,16]],&quot;t&quot;:&quot;Only then is the value stored. So &lt;code&gt;setHealth(250)&lt;/code&gt; stores 100.&quot;}]"><pre class="run-file" hidden>// Getters: read-only access to private fields
 public String getName() { return name; }
 public int getHealth()  { return health; }
@@ -239,7 +259,7 @@ public void setHealth(int health) {
     this.health = health;
 }</pre><ul class="walk-notes"><li>Getters give read-only access.</li><li>The setter clamps health to 0..100.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Instance and static members" aria-label="Instance and static members" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Instance and static members" aria-label="Instance and static members" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6</p><h2>Instance and static members</h2><div class="g-ingame"><div>In the game:</div><div>Instance members and static members</div></div><div class="g-codeside"><pre class="code small-code">private int health;                      // one per object
 private static int enemiesSpawned = 0;   // one for the whole class
 
@@ -248,9 +268,9 @@ public Enemy(String type, int health, int points) {
     enemiesSpawned++;                    // counts every new Enemy
 }
 
-int n = Enemy.getEnemiesSpawned();       // called on the class</pre><ul class="pts"><li>An <b>instance</b> field: every object has its own copy (each drone’s health).</li><li>A <code>static</code> field: one copy shared by the whole class (how many enemies were spawned).</li><li>Use a static member through the class name: <code>Enemy.enemiesSpawned</code>.</li><li>An <b>instance</b> field belongs to each object.</li></ul></div>
-</div></section>
-<section class="slide " data-title="Enemy: fields, counter and constructor" aria-label="Enemy: fields, counter and constructor" tabindex="-1"><div class="slide-inner">
+int n = Enemy.getEnemiesSpawned();       // called on the class</pre><ul class="pts"><li>An <b>instance</b> field: every object has its own copy (each drone’s health).</li><li>A <code>static</code> field: one copy shared by the whole class (how many enemies were spawned).</li><li>Use a static member through the class name: <code>Enemy.enemiesSpawned</code>.</li><li data-lv="2">An <b>instance</b> field belongs to each object.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>A static field lives with the <b>class</b>, which is loaded once per class loader; it is created when the class is first used. Static counters like <code>enemiesSpawned</code> are shared by every thread, so <code>enemiesSpawned++</code> from two threads can lose updates (Lab 8). In bigger programs, prefer passing a <code>GameStats</code> object around instead of global static state — it is easier to test and reset.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Enemy: fields, counter and constructor" aria-label="Enemy: fields, counter and constructor" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · our game program · 1 of 1 · <span class="walk-file">Enemy.java</span></p><h2>Enemy: fields, counter and constructor</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,4]],&quot;t&quot;:&quot;Enemy follows the same plan as Player: private fields for its type, its health and the points it is worth.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;A static counter, shared by all enemies.&quot;},{&quot;l&quot;:[[9,14]],&quot;t&quot;:&quot;The constructor copies the three values into the fields and adds 1 to the counter. &lt;code&gt;new Enemy(\&quot;Drone-1\&quot;, 40, 50)&lt;/code&gt; makes a drone with 40 health, worth 50 points.&quot;}]"><pre class="run-file" hidden>public class Enemy {
     private String type;
     private int health;
@@ -266,7 +286,7 @@ int n = Enemy.getEnemiesSpawned();       // called on the class</pre><ul class="
         enemiesSpawned++;
     }</pre><ul class="walk-notes"><li>The same pattern as Player.</li><li><code>enemiesSpawned++</code> runs once per new Enemy.</li></ul></div>
 </div></section>
-<section class="slide " data-title="References" aria-label="References" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="References" aria-label="References" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6</p><h2>References</h2><div class="g-ingame"><div>In the game:</div><div>References: stack and heap</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">BattleDemo.java</div><div>·</div><div>BattleDemo: the setter and references</div></div><pre class="code small-code wide">System.out.println(&quot;\n=== Encapsulation: the setter validates ===&quot;);
 ranger.setHealth(250);
 System.out.println(&quot;setHealth(250) -&gt; health &quot; + ranger.getHealth());
@@ -277,12 +297,29 @@ System.out.println(&quot;\n=== References: two names, one object ===&quot;);
 Enemy target = drone1;
 System.out.println(&quot;target == drone1 ? &quot; + (target == drone1));
 System.out.println(&quot;target.getType(): &quot; + target.getType());
-System.out.println(&quot;Enemies spawned is still &quot; + Enemy.getEnemiesSpawned() + &quot; (no new object was made)&quot;);</pre></div><ul class="pts"><li>A class-type variable holds a <b>reference</b> (an arrow) to an object on the heap.</li><li><code>b2 = b1</code> copies the arrow, not the object: both point to the same box.</li><li><code>null</code> means the variable points to nothing.</li><li>250 is clamped to 100; -30 to 0.</li></ul></div>
+System.out.println(&quot;Enemies spawned is still &quot; + Enemy.getEnemiesSpawned() + &quot; (no new object was made)&quot;);</pre></div><ul class="pts"><li>A class-type variable holds a <b>reference</b> (an arrow) to an object on the heap.</li><li><code>b2 = b1</code> copies the arrow, not the object: both point to the same box.</li><li><code>null</code> means the variable points to nothing.</li><li data-lv="2">250 is clamped to 100; -30 to 0.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p><code>ranger == other</code> asks “same object?”, never “same values?”. Java has no pointers you can do arithmetic on and no way to free an object by hand: when the last reference to a Drone goes away, the garbage collector reclaims it. A <code>NullPointerException</code> means a method was called through a reference that points to nothing — since Java 14 the message names the null variable.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Unit testing your classes with JUnit" aria-label="Unit testing your classes with JUnit" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6</p><h2>Unit testing your classes with JUnit</h2><div class="cols "><div><pre class="code small-code">import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class PlayerTest {
+    @Test void healthIsClampedTo100() {
+        Player p = new Player("Ranger");
+        p.setHealth(250);
+        assertEquals(100, p.getHealth());
+    }
+    @Test void deadPlayerIsNotAlive() {
+        Player p = new Player("Ranger");
+        p.takeDamage(500);
+        assertFalse(p.isAlive());
+    }
+}</pre></div><div><ul><li>A <b>unit test</b> checks one small behaviour automatically. Run all tests after every change: if one fails, you know exactly what broke.</li><li>JUnit 5 is the standard: <code>@Test</code> methods, <code>assertEquals(expected, actual)</code>, <code>assertThrows</code>.</li><li>NetBeans: right-click a class ▸ Tools ▸ Create/Update Tests; run with Alt+F6.</li><li>Encapsulation makes testing easy: the setter is the only door, so testing the setter tests every way health can change.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="References: stack and heap" aria-label="References: stack and heap" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="References: stack and heap" aria-label="References: stack and heap" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · in the game</p><h2>References: stack and heap</h2><div data-demo="g-refs"></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 3 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="Player.java">public class Player {
     // Fields: every Player object gets its own copy
     private String name;
@@ -427,7 +464,7 @@ System.out.println(&quot;Enemies spawned is still &quot; + Enemy.getEnemiesSpawn
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java BattleDemo</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java BattleDemo" data-steps="[{&quot;o&quot;:&quot;=== Creating objects with new ===&quot;,&quot;f&quot;:[[0,4]]},{&quot;o&quot;:&quot;[Ranger] health 100 | ammo 5 | score 0&quot;,&quot;f&quot;:[[1,66],[0,8]]},{&quot;o&quot;:&quot;Players created: 1&quot;,&quot;f&quot;:[[0,9]]},{&quot;o&quot;:&quot;Enemies spawned: 2&quot;,&quot;f&quot;:[[0,10]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,12]]},{&quot;o&quot;:&quot;=== Each object keeps its own state ===&quot;,&quot;f&quot;:[[0,12]]},{&quot;o&quot;:&quot;Ranger shoots Drone-1 -&gt; its health 15&quot;,&quot;f&quot;:[[1,50],[0,13]]},{&quot;o&quot;:&quot;drone1 health: 15&quot;,&quot;f&quot;:[[0,14]]},{&quot;o&quot;:&quot;drone2 health: 40&quot;,&quot;f&quot;:[[0,15]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,17]]},{&quot;o&quot;:&quot;=== The fight: objects calling each other&#x27;s methods ===&quot;,&quot;f&quot;:[[0,17]]},{&quot;o&quot;:&quot;Drone-2 zaps Ranger -&gt; health 90&quot;,&quot;f&quot;:[[2,35],[0,18]]},{&quot;o&quot;:&quot;Ranger shoots Drone-1 -&gt; its health 0&quot;,&quot;f&quot;:[[1,50],[0,19]]},{&quot;o&quot;:&quot;Drone-1 destroyed! +50 points&quot;,&quot;f&quot;:[[1,53],[0,19]]},{&quot;o&quot;:&quot;Drone-2 zaps Ranger -&gt; health 80&quot;,&quot;f&quot;:[[2,35],[0,20]]},{&quot;o&quot;:&quot;Ranger shoots Drone-2 -&gt; its health 15&quot;,&quot;f&quot;:[[1,50],[0,21]]},{&quot;o&quot;:&quot;Ranger holds fire: Drone-1 is already destroyed&quot;,&quot;f&quot;:[[1,41],[0,22]]},{&quot;o&quot;:&quot;Ranger shoots Drone-2 -&gt; its health 0&quot;,&quot;f&quot;:[[1,50],[0,23]]},{&quot;o&quot;:&quot;Drone-2 destroyed! +50 points&quot;,&quot;f&quot;:[[1,53],[0,23]]},{&quot;o&quot;:&quot;Ranger holds fire: Drone-2 is already destroyed&quot;,&quot;f&quot;:[[1,41],[0,24]]},{&quot;o&quot;:&quot;[Ranger] health 80 | ammo 1 | score 100&quot;,&quot;f&quot;:[[1,66],[0,25]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,27]]},{&quot;o&quot;:&quot;=== Encapsulation: the setter validates ===&quot;,&quot;f&quot;:[[0,27]]},{&quot;o&quot;:&quot;setHealth(250) -&gt; health 100&quot;,&quot;f&quot;:[[0,29]]},{&quot;o&quot;:&quot;setHealth(-30) -&gt; health 0, alive? false&quot;,&quot;f&quot;:[[0,31]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,33]]},{&quot;o&quot;:&quot;=== References: two names, one object ===&quot;,&quot;f&quot;:[[0,33]]},{&quot;o&quot;:&quot;target == drone1 ? true&quot;,&quot;f&quot;:[[0,35]]},{&quot;o&quot;:&quot;target.getType(): Drone-1&quot;,&quot;f&quot;:[[0,36]]},{&quot;o&quot;:&quot;Enemies spawned is still 2 (no new object was made)&quot;,&quot;f&quot;:[[0,37]]}]"><pre class="run-file" data-file="BattleDemo.java" hidden>public class BattleDemo {
     public static void main(String[] args) {
 
@@ -572,59 +609,59 @@ System.out.println(&quot;Enemies spawned is still &quot; + Enemy.getEnemiesSpawn
     }
 }</pre></div>
 </div></section>
-<section class="slide " data-title="Game task 1: A Medkit class" aria-label="Game task 1: A Medkit class" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A Medkit class" aria-label="Game task 1: A Medkit class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A Medkit class</h2><div class="ex task g-task"><div class="qq">Pick-ups become objects too.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g2t0r0" data-key="g2t0r0"><label for="g2t0r0">Class <code>Medkit</code> with a private <code>int amount</code> and a constructor</label></li><li><input type="checkbox" id="g2t0r1" data-key="g2t0r1"><label for="g2t0r1">Method <code>use(Player p)</code> that heals the player through <code>setHealth</code></label></li><li><input type="checkbox" id="g2t0r2" data-key="g2t0r2"><label for="g2t0r2">A static counter of medkits used</label></li><li><input type="checkbox" id="g2t0r3" data-key="g2t0r3"><label for="g2t0r3">In main: hurt the player, use two medkits, print the status and the counter</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">use() gets the Player as a parameter: <code>p.setHealth(p.getHealth() + amount);</code> The setter already caps health at 100.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: Reload" aria-label="Game task 2: Reload" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: Reload" aria-label="Game task 2: Reload" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: Reload</h2><div class="ex task g-task"><div class="qq">Let players reload.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g2t1r0" data-key="g2t1r0"><label for="g2t1r0">A private field <code>maxAmmo</code>, set in the constructor</label></li><li><input type="checkbox" id="g2t1r1" data-key="g2t1r1"><label for="g2t1r1">Method <code>reload()</code> that fills ammo back up to maxAmmo</label></li><li><input type="checkbox" id="g2t1r2" data-key="g2t1r2"><label for="g2t1r2">It returns how many bullets were added</label></li><li><input type="checkbox" id="g2t1r3" data-key="g2t1r3"><label for="g2t1r3">Show shoot → reload → shoot in main</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Work out <code>int added = maxAmmo - ammo;</code> before you overwrite ammo.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: A second player" aria-label="Game task 3: A second player" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: A second player" aria-label="Game task 3: A second player" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: A second player</h2><div class="ex task g-task"><div class="qq">Two players, one game.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g2t2r0" data-key="g2t2r0"><label for="g2t2r0">Create two Player objects with different names</label></li><li><input type="checkbox" id="g2t2r1" data-key="g2t2r1"><label for="g2t2r1">Let the same drone attack both</label></li><li><input type="checkbox" id="g2t2r2" data-key="g2t2r2"><label for="g2t2r2">Print both statuses: each keeps its own health</label></li><li><input type="checkbox" id="g2t2r3" data-key="g2t2r3"><label for="g2t2r3">Print <code>Player.getPlayersCreated()</code></label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans"><code>playersCreated</code> is static, so it counts both players; health is not static.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab02/Car.java" download><code>Car.java</code></a></li><li><a href="../starter/lab02/Lab2Demo.java" download><code>Lab2Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab2Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Extend the Car class" aria-label="Lab task 1: Extend the Car class" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Extend the Car class" aria-label="Lab task 1: Extend the Car class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Extend the Car class</h2><div class="ex task"><div class="qq">Add an engine to the car: it may only accelerate while the engine is on.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l2t0r0" data-key="l2t0r0"><label for="l2t0r0">Add a private boolean field <code>engineOn</code>, false in the constructor</label></li><li><input type="checkbox" id="l2t0r1" data-key="l2t0r1"><label for="l2t0r1">Add <code>startEngine()</code> and <code>stopEngine()</code></label></li><li><input type="checkbox" id="l2t0r2" data-key="l2t0r2"><label for="l2t0r2">Make <code>accelerate()</code> work only when the engine is on</label></li><li><input type="checkbox" id="l2t0r3" data-key="l2t0r3"><label for="l2t0r3">Print a message when accelerating with the engine off</label></li><li><input type="checkbox" id="l2t0r4" data-key="l2t0r4"><label for="l2t0r4">Demonstrate it from <code>main</code></label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Wrap the existing body of <code>accelerate</code> in <code>if (engineOn) { … } else { System.out.println(…); }</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Design a BankAccount class" aria-label="Lab task 2: Design a BankAccount class" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Design a BankAccount class" aria-label="Lab task 2: Design a BankAccount class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Design a BankAccount class</h2><div class="ex task"><div class="qq">A simple account with an owner, a balance and a count of all accounts.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l2t1r0" data-key="l2t1r0"><label for="l2t1r0">Fields: <code>private String owner</code>, <code>private double balance</code>, <code>private static int totalAccounts</code></label></li><li><input type="checkbox" id="l2t1r1" data-key="l2t1r1"><label for="l2t1r1">Constructor, <code>deposit</code>, <code>withdraw</code>, <code>getBalance</code>, <code>display</code>, <code>static getTotalAccounts</code></label></li><li><input type="checkbox" id="l2t1r2" data-key="l2t1r2"><label for="l2t1r2">Reject negative deposits and withdrawals larger than the balance</label></li><li><input type="checkbox" id="l2t1r3" data-key="l2t1r3"><label for="l2t1r3">Create at least three accounts and print the total</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Increment <code>totalAccounts</code> in the constructor, exactly like <code>count</code> in Car.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Demonstrate reference sharing" aria-label="Lab task 3: Demonstrate reference sharing" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Demonstrate reference sharing" aria-label="Lab task 3: Demonstrate reference sharing" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Demonstrate reference sharing</h2><div class="ex task"><div class="qq">Show that two variables can refer to one BankAccount.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l2t2r0" data-key="l2t2r0"><label for="l2t2r0">Create <code>account1</code></label></li><li><input type="checkbox" id="l2t2r1" data-key="l2t2r1"><label for="l2t2r1">Assign it to <code>account2</code></label></li><li><input type="checkbox" id="l2t2r2" data-key="l2t2r2"><label for="l2t2r2">Deposit through <code>account2</code></label></li><li><input type="checkbox" id="l2t2r3" data-key="l2t2r3"><label for="l2t2r3">Print the balance through both</label></li><li><input type="checkbox" id="l2t2r4" data-key="l2t2r4"><label for="l2t2r4">Add a comment explaining why both balances are the same</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Draw the stack and heap first: two arrows, one object.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>University student registration</h2><div class="ex task report"><div class="qq">Classes <code>Student</code>, <code>Course</code> and <code>Enrollment</code> (a student enrolled in a course for a semester, with a grade).</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l2e0r0" data-key="l2e0r0"><label for="l2e0r0">Student: id, name, cgpa, department, static totalStudents; getters/setters, <code>display()</code>, <code>isHonours()</code> (cgpa ≥ 3.75)</label></li><li><input type="checkbox" id="l2e0r1" data-key="l2e0r1"><label for="l2e0r1">Course: code, title, credit hours, instructor; getters and <code>display()</code></label></li><li><input type="checkbox" id="l2e0r2" data-key="l2e0r2"><label for="l2e0r2">Enrollment: Student, Course, semester, grade; <code>display()</code></label></li><li><input type="checkbox" id="l2e0r3" data-key="l2e0r3"><label for="l2e0r3">Create ≥3 students, ≥2 courses and ≥4 enrollments</label></li><li><input type="checkbox" id="l2e0r4" data-key="l2e0r4"><label for="l2e0r4">Change a student with a setter and show that the enrollment reflects it</label></li><li><input type="checkbox" id="l2e0r5" data-key="l2e0r5"><label for="l2e0r5">Print the total number of students with the static method</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>Retail store inventory</h2><div class="ex task report"><div class="qq">Classes <code>Product</code> and <code>Inventory</code> (an array of products).</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l2e1r0" data-key="l2e1r0"><label for="l2e1r0">Product: id, name, price, stockQuantity, static productCount; validating setters</label></li><li><input type="checkbox" id="l2e1r1" data-key="l2e1r1"><label for="l2e1r1"><code>sell(qty)</code> and <code>restock(qty)</code> with the validation rules</label></li><li><input type="checkbox" id="l2e1r2" data-key="l2e1r2"><label for="l2e1r2">Inventory: <code>addProduct</code>, <code>findById</code>, <code>listAll</code>, <code>totalInventoryValue</code></label></li><li><input type="checkbox" id="l2e1r3" data-key="l2e1r3"><label for="l2e1r3">Create ≥6 products and perform ≥10 operations</label></li><li><input type="checkbox" id="l2e1r4" data-key="l2e1r4"><label for="l2e1r4">Print the total inventory value and product count</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">What is the difference between the class <code>Enemy</code> and the object <code>drone1</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Enemy is the blueprint (code). drone1 refers to one object built from it, with its own health.</div></details></div><div class="ex"><div class="qq">Why are the fields private?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">So no other class can set health to 250 directly; it must use setHealth, which checks the value.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">Why is <code>enemiesSpawned</code> static but <code>health</code> is not?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">There is one spawn count for the whole game, but every enemy has its own health.</div></details></div><div class="ex"><div class="qq">After <code>Enemy target = drone1;</code> how many Enemy objects exist?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Still two. target is a second reference to the object drone1 already refers to.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game2"></div><script type="application/json" class="quiz-json">[{"q": "Which keyword creates an object?", "o": ["class", "new", "this", "static"], "a": 1, "w": "new builds an object and runs its constructor."}, {"q": "Three Enemy objects exist. How many copies of the static field <code>enemiesSpawned<\/code> are there?", "o": ["three", "one", "none", "one per method"], "a": 1, "w": "static: one copy for the class."}, {"q": "In the constructor, <code>this.health = health;<\/code> means\u2026", "o": ["the parameter gets the field\u2019s value", "the field gets the parameter\u2019s value", "nothing at all", "a compile error"], "a": 1, "w": "this.health is the field."}, {"q": "<code>target == drone1<\/code> is true when\u2026", "o": ["both have the same health", "both refer to the same object", "both are Enemy objects", "always"], "a": 1, "w": "== compares references."}, {"q": "Why use a setter instead of a public field?", "o": ["it runs faster", "it can check the value first", "Java requires it", "it saves memory"], "a": 1, "w": "The setter keeps health in 0..100."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>A class is the blueprint; new builds objects (instances) from it.</li><li>Each object has its own fields; a static field is shared by the class.</li><li>Constructors fill the fields; this.x means the field.</li><li>private fields plus getters and checking setters protect the object’s state.</li><li>Variables hold references: = copies the arrow, never the object.</li><li>Next mission: give the commando an armory.</li></ul><div class="nextcard"><a class="btn pri" href="03-constructors-overloading.html">Next: Mission 3 · Arm up</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -635,6 +672,7 @@ System.out.println(&quot;Enemies spawned is still &quot; + Enemy.getEnemiesSpawn
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="../css/lab.css">
 <link rel="stylesheet" href="../css/game.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -53,43 +54,46 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Exception Handling &amp; Custom Exceptions" aria-label="Exception Handling &amp; Custom Exceptions" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Exception Handling &amp; Custom Exceptions" aria-label="Exception Handling &amp; Custom Exceptions" tabindex="-1"><div class="slide-inner">
 <div class="topic-art g-title-art" data-demo="g-title" data-ch="6" aria-hidden="true"></div>
 <span class="badge big">6</span>
 <p class="kicker">Chapter 6 · Lab VI · CSE 202</p>
 <h1>Exception Handling & Custom Exceptions</h1>
 <p class="g-mission">Mission 6 · When things go wrong</p>
 <p class="lead">When the gun runs dry or a level is missing, exceptions let the game recover and keep running.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start the mission</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
-<section class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Your mission" aria-label="Your mission" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission 6 · When things go wrong</p><h2>Your mission</h2><div class="hook"><p class="q">The player pulls the trigger on an empty gun. In a bad game, the whole screen freezes. In a good one, you hear “click” and the commando reloads.</p><p><code>fire()</code> <b>throws</b> an <code>OutOfAmmoException</code>, the game <b>catches</b> it, reloads and carries on, and a <code>finally</code> block makes sure the score is saved no matter what.</p></div>
 </div></section>
-<section class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Chapter at a glance" aria-label="Chapter at a glance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 6 of 10</p><h2>Chapter at a glance</h2><div class="cols wl"><div><h3>After this chapter you can</h3><ul class=""><li>Explain what an exception is and how it travels up the call stack</li><li>Read the exception hierarchy: Throwable, Exception, RuntimeException</li><li>Tell checked from unchecked exceptions</li><li>Use try, catch, finally, throw and throws</li><li>Write custom exceptions for the game, and wrap a lower-level cause</li></ul></div>
 <div><h3>Before you start</h3><ul class=""><li>Chapters 2–5: classes and inheritance (custom exceptions are classes)</li></ul></div></div>
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
-<section class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 6 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#s=5">Today’s build: the game program</a></li><li><a href="#s=6">The topics: the idea, then the game</a></li><li><a href="#s=23">Run the game</a></li><li><a href="#s=24">Game practice tasks</a></li><li><a href="#s=27">Lab tasks</a></li><li><a href="#s=32">Lab report exercises</a></li><li><a href="#s=35">Viva questions and quiz</a></li></ol>
+<section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Chapter 6 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=27">Run the game</a></li><li><a href="#n=28">Game practice tasks</a></li><li><a href="#n=31">Lab tasks</a></li><li><a href="#n=36">Lab report exercises</a></li><li><a href="#n=39">Viva questions and quiz</a></li></ol>
 </div></section>
-<section class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 6</p><h2>Today’s build</h2><ul class="pts"><li>Six files: three exception classes (<code>GameException</code> and two subclasses), <code>Gun</code>, <code>LevelLoader</code> and <code>ExceptionDemo</code>.</li></ul>
 <div class="cols wl"><div><h3>What the program does</h3><ol class="flow"><li>Catch an unchecked exception: lane 5 of 3</li><li>Fire until the clip is empty: catch, reload, and finally on every shot</li><li>throw an IllegalArgumentException for a bad reload</li><li>Load "3", "abc" and "42": a custom exception that wraps NumberFormatException</li><li>Catch an OutOfAmmoException through its parent GameException</li><li>Show that finally runs even after return</li></ol></div><div><h3>Files</h3><ul class="g-files"><li><code>GameException.java</code> <span class="muted">(10 lines)</span></li><li><code>OutOfAmmoException.java</code> <span class="muted">(12 lines)</span></li><li><code>InvalidLevelException.java</code> <span class="muted">(10 lines)</span></li><li><code>Gun.java</code> <span class="muted">(27 lines)</span></li><li><code>LevelLoader.java</code> <span class="muted">(17 lines)</span></li><li><code>ExceptionDemo.java</code> <span class="muted">(70 lines)</span></li></ul><p class="muted">146 lines in all. Each topic below shows the part of the program that uses it.</p></div></div>
 </div></section>
-<section class="slide " data-title="What is an exception?" aria-label="What is an exception?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="What is an exception?" aria-label="What is an exception?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 5</p><h2>What is an exception?</h2><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">ExceptionDemo.java</div><div>·</div><div>An unchecked exception</div></div><pre class="code small-code wide">System.out.println(&quot;=== An unchecked exception: a lane that does not exist ===&quot;);
 int[] laneY = { 100, 200, 300 };
 try {
     System.out.println(&quot;Lane 5 is at y=&quot; + laneY[5]);
 } catch (ArrayIndexOutOfBoundsException e) {
     System.out.println(&quot;Caught &quot; + e.getClass().getSimpleName() + &quot;: &quot; + e.getMessage());
-}</pre></div><ul class="pts"><li>An <b>exception</b> is a problem that happens while the program runs.</li><li>Java creates an exception object and stops the normal flow.</li><li>If nobody catches it, the program crashes with a message.</li><li>There is no lane 5, so Java throws.</li></ul></div>
+}</pre></div><ul class="pts"><li>An <b>exception</b> is a problem that happens while the program runs.</li><li>Java creates an exception object and stops the normal flow.</li><li>If nobody catches it, the program crashes with a message.</li><li data-lv="2">There is no lane 5, so Java throws.</li></ul></div>
 </div></section>
-<section class="slide " data-title="What is an exception?" aria-label="What is an exception?" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Exceptions versus return values" aria-label="Exceptions versus return values" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 1 of 5</p><h2>Exceptions versus return values</h2><ul><li>Exceptions are for <b>exceptional</b> situations. Creating one records the stack trace, which costs 100–1,000× a normal method call.</li><li>Don’t use them for normal control flow: catching <code>NumberFormatException</code> to test whether every keystroke is a digit is slow and hides real bugs.</li><li>Alternatives: check first (<code>if (ammo &gt; 0) fire();</code>), return a boolean (<code>boolean tryFire()</code>), or return <code>Optional&lt;Weapon&gt;</code> when “nothing” is a normal answer.</li><li><b>Fail fast</b>: validate arguments at the start of a method — <code>Objects.requireNonNull(target, "target")</code>, <code>if (dmg &lt; 0) throw new IllegalArgumentException(…)</code> — so errors show up where they are made.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="What is an exception?" aria-label="What is an exception?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 1 of 5 · in the game</p><h2>What is an exception?</h2><div data-demo="g-exception"></div>
 </div></section>
-<section class="slide " data-title="The exception hierarchy" aria-label="The exception hierarchy" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The exception hierarchy" aria-label="The exception hierarchy" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5</p><h2>The exception hierarchy</h2><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">GameException.java</div><div>·</div><div>GameException: the parent</div></div><pre class="code small-code">// The parent of every game problem: checked, so callers must handle it
 public class GameException extends Exception {
     public GameException(String message) {
@@ -99,12 +103,12 @@ public class GameException extends Exception {
     public GameException(String message, Throwable cause) {
         super(message, cause);
     }
-}</pre></div><ul class="pts"><li>Everything that can be thrown extends <code>Throwable</code>.</li><li><code>Error</code>: serious JVM problems. <code>Exception</code>: problems a program can handle.</li><li>A <code>catch</code> for a parent type also catches all its children.</li><li>Extends Exception, so it is checked.</li></ul></div>
+}</pre></div><ul class="pts"><li>Everything that can be thrown extends <code>Throwable</code>.</li><li><code>Error</code>: serious JVM problems. <code>Exception</code>: problems a program can handle.</li><li>A <code>catch</code> for a parent type also catches all its children.</li><li data-lv="2">Extends Exception, so it is checked.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The exception hierarchy" aria-label="The exception hierarchy" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The exception hierarchy" aria-label="The exception hierarchy" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · in the game</p><h2>The exception hierarchy</h2><div data-demo="g-extree"></div>
 </div></section>
-<section class="slide " data-title="Catching the parent type and finally" aria-label="Catching the parent type and finally" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Catching the parent type and finally" aria-label="Catching the parent type and finally" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 5 · our game program · 1 of 1 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Catching the parent type and finally</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A rocket launcher with 0 ammo, so &lt;code&gt;fire()&lt;/code&gt; will throw at once.&quot;},{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;Put the risky call inside &lt;code&gt;try&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;This &lt;code&gt;catch&lt;/code&gt; names the parent class, GameException. An OutOfAmmoException is a GameException, so this handler catches it too.&quot;},{&quot;l&quot;:[[6,6]],&quot;t&quot;:&quot;&lt;code&gt;getClass().getSimpleName()&lt;/code&gt; still gives the real class: &lt;code&gt;GameException handler caught OutOfAmmoException: Rocket is out of ammo&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Call &lt;code&gt;saveScore()&lt;/code&gt; and print what it returns. Its &lt;code&gt;finally&lt;/code&gt; line comes out first (next slides).&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== Catching by the parent type ===&quot;);
 Gun rocket = new Gun(&quot;Rocket&quot;, 0);
 try {
@@ -116,10 +120,13 @@ try {
 System.out.println(&quot;\n=== finally always runs ===&quot;);
 System.out.println(saveScore());</pre><ul class="walk-notes"><li>A GameException handler also catches every subclass.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Checked and unchecked exceptions" aria-label="Checked and unchecked exceptions" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5</p><h2>Checked and unchecked exceptions</h2><div class="g-ingame"><div>In the game:</div><div>Checked and unchecked</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Checked</th><th>Unchecked</th></tr></thead><tbody><tr><td>Extends</td><td>Exception (not RuntimeException)</td><td>RuntimeException</td></tr><tr><td>The compiler</td><td>forces you to catch or declare it</td><td>does not check</td></tr><tr><td>Usually means</td><td>something outside your control</td><td>a bug in the code</td></tr><tr><td>In the game</td><td><code>OutOfAmmoException</code>, <code>InvalidLevelException</code></td><td><code>ArrayIndexOutOfBoundsException</code>, <code>IllegalArgumentException</code></td></tr></tbody></table></div><ul class="pts"><li><b>Checked</b> (e.g. <code>IOException</code>, <code>InterruptedException</code>): the compiler forces you to catch or declare them.</li><li><b>Unchecked</b> (<code>RuntimeException</code> and its children): usually bugs; catching is optional.</li><li>In the game: <code>OutOfAmmoException</code> is checked; a bad reload amount is unchecked.</li><li>Running out of ammo is a normal game situation: make it checked.</li></ul>
+<section data-lv="1" class="slide " data-title="Checked and unchecked exceptions" aria-label="Checked and unchecked exceptions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 5</p><h2>Checked and unchecked exceptions</h2><div class="g-ingame"><div>In the game:</div><div>Checked and unchecked</div></div><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Checked</th><th>Unchecked</th></tr></thead><tbody><tr><td>Extends</td><td>Exception (not RuntimeException)</td><td>RuntimeException</td></tr><tr><td>The compiler</td><td>forces you to catch or declare it</td><td>does not check</td></tr><tr><td>Usually means</td><td>something outside your control</td><td>a bug in the code</td></tr><tr><td>In the game</td><td><code>OutOfAmmoException</code>, <code>InvalidLevelException</code></td><td><code>ArrayIndexOutOfBoundsException</code>, <code>IllegalArgumentException</code></td></tr></tbody></table></div><ul class="pts"><li><b>Checked</b> (e.g. <code>IOException</code>, <code>InterruptedException</code>): the compiler forces you to catch or declare them.</li><li><b>Unchecked</b> (<code>RuntimeException</code> and its children): usually bugs; catching is optional.</li><li>In the game: <code>OutOfAmmoException</code> is checked; a bad reload amount is unchecked.</li><li data-lv="2">Running out of ammo is a normal game situation: make it checked.</li></ul>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Checked and unchecked exceptions — in depth" aria-label="Checked and unchecked exceptions — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 5</p><h2>Checked and unchecked exceptions — in depth</h2><p>Checked exceptions are debated: C#, Kotlin and Scala dropped them, and lambdas fit badly with them (a <code>Function</code> cannot throw <code>IOException</code>). Modern advice: checked for conditions the caller can really recover from (save file missing → start a new game), unchecked for programming errors (null player, negative damage).</p>
 </div></section>
-<section class="slide " data-title="Gun: an unchecked exception" aria-label="Gun: an unchecked exception" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="2" class="slide " data-title="Gun: an unchecked exception" aria-label="Gun: an unchecked exception" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 1 of 2 · <span class="walk-file">Gun.java</span></p><h2>Gun: an unchecked exception</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;No &lt;code&gt;throws&lt;/code&gt; in the header: IllegalArgumentException is &lt;b&gt;unchecked&lt;/b&gt;, so callers are not forced to catch it.&quot;},{&quot;l&quot;:[[3,5]],&quot;t&quot;:&quot;A reload of 0 or less is a mistake in the calling code. &lt;code&gt;throw&lt;/code&gt; stops the method at once with an exception that explains the problem.&quot;},{&quot;l&quot;:[[6,7]],&quot;t&quot;:&quot;Only a good amount reaches these lines. &lt;code&gt;reload(6)&lt;/code&gt; on an empty pistol prints &lt;code&gt;reloaded 6 -&gt; Pistol has 6&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>// An unchecked exception for a programming mistake
 public void reload(int amount) {
     if (amount &lt;= 0) {
@@ -129,7 +136,7 @@ public void reload(int amount) {
     System.out.println(&quot;  reloaded &quot; + amount + &quot; -&gt; &quot; + name + &quot; has &quot; + ammo);
 }</pre><ul class="walk-notes"><li><code>reload()</code> throws an unchecked one and needs no throws clause.</li></ul></div>
 </div></section>
-<section class="slide " data-title="throw and custom exceptions" aria-label="throw and custom exceptions" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="throw and custom exceptions" aria-label="throw and custom exceptions" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 5 · our game program · 2 of 2 · <span class="walk-file">ExceptionDemo.java</span></p><h2>throw and custom exceptions</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,3]],&quot;t&quot;:&quot;&lt;code&gt;reload(-5)&lt;/code&gt; throws, so the rest of the try block would be skipped.&quot;},{&quot;l&quot;:[[4,5]],&quot;t&quot;:&quot;The catch prints the exception’s message: &lt;code&gt;Caught: reload amount must be positive, got -5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;Three pieces of typed text, tried one at a time.&quot;},{&quot;l&quot;:[[11,13]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;3\&quot;&lt;/code&gt; loads fine: &lt;code&gt;Loaded level 3&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,15]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; is not a number and &lt;code&gt;\&quot;42\&quot;&lt;/code&gt; is too high: each throws an InvalidLevelException, and its message is printed.&quot;},{&quot;l&quot;:[[16,18]],&quot;t&quot;:&quot;Only the &lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; exception carries a &lt;b&gt;cause&lt;/b&gt;, the NumberFormatException it replaced. &lt;code&gt;getCause()&lt;/code&gt; reaches it.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== throw for a bad argument ===&quot;);
 try {
     pistol.reload(-5);
@@ -151,7 +158,7 @@ for (String t : typed) {
     }
 }</pre><ul class="walk-notes"><li><code>getCause()</code> reaches the wrapped NumberFormatException.</li></ul></div>
 </div></section>
-<section class="slide " data-title="try, catch, finally, throw and throws" aria-label="try, catch, finally, throw and throws" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="try, catch, finally, throw and throws" aria-label="try, catch, finally, throw and throws" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5</p><h2>try, catch, finally, throw and throws</h2><div class="g-codeside"><pre class="code small-code">public void fire() throws OutOfAmmoException {   // throws: warns every caller
     if (ammo == 0) {
         throw new OutOfAmmoException(name);        // throw: report the problem
@@ -165,9 +172,19 @@ try {
     pistol.reload(6);                             // handle it
 } finally {
     System.out.println(&quot;(shot logged)&quot;);          // runs every time
-}</pre><ul class="pts"><li><code>try</code> holds risky code; <code>catch</code> handles one kind of exception.</li><li><code>finally</code> always runs, error or not.</li><li><code>throw</code> raises an exception; <code>throws</code> in a method heading warns callers.</li><li><code>throws</code> in the header, <code>throw</code> in the body.</li></ul></div>
+}</pre><ul class="pts"><li><code>try</code> holds risky code; <code>catch</code> handles one kind of exception.</li><li><code>finally</code> always runs, error or not.</li><li><code>throw</code> raises an exception; <code>throws</code> in a method heading warns callers.</li><li data-lv="2"><code>throws</code> in the header, <code>throw</code> in the body.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Gun: throw and throws" aria-label="Gun: throw and throws" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="try-with-resources and suppressed exceptions" aria-label="try-with-resources and suppressed exceptions" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 4 of 5</p><h2>try-with-resources and suppressed exceptions</h2><div class="cols "><div><pre class="code small-code">try (BufferedWriter out =
+         Files.newBufferedWriter(Path.of("score.txt"))) {
+    out.write("High score: " + score);
+} catch (IOException e) {
+    System.err.println("Could not save: " + e.getMessage());
+    for (Throwable s : e.getSuppressed())
+        System.err.println("  also: " + s);
+}</pre></div><div><ul><li>Any <code>AutoCloseable</code> declared in the parentheses is closed automatically when the block ends — normally or by an exception. Several resources close in reverse order.</li><li>If the body throws and <code>close()</code> throws too, the body’s exception wins and the close exception is attached as <b>suppressed</b>.</li><li>With old <code>try/finally</code>, an exception in <code>finally</code> replaced the original one and the real cause vanished.</li><li>Never <code>return</code> from <code>finally</code>: it silently discards any exception.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Gun: throw and throws" aria-label="Gun: throw and throws" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5 · our game program · 1 of 3 · <span class="walk-file">Gun.java</span></p><h2>Gun: throw and throws</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[5,8]],&quot;t&quot;:&quot;A gun has a name and some ammo: &lt;code&gt;new Gun(\&quot;Pistol\&quot;, 2)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;&lt;code&gt;throws OutOfAmmoException&lt;/code&gt; warns every caller that this method can fail. The exception is &lt;b&gt;checked&lt;/b&gt;, so a caller must catch it or pass it on, or the code will not compile.&quot;},{&quot;l&quot;:[[12,14]],&quot;t&quot;:&quot;With an empty clip, make a new exception and &lt;code&gt;throw&lt;/code&gt; it. The method ends right here.&quot;},{&quot;l&quot;:[[15,16]],&quot;t&quot;:&quot;Otherwise use a bullet and print: &lt;code&gt;BANG! Pistol has 1 left&lt;/code&gt;. The ammo is checked before it is changed, so a failed shot changes nothing.&quot;}]"><pre class="run-file" hidden>public class Gun {
     private String name;
     private int ammo;
@@ -186,7 +203,7 @@ try {
         System.out.println(&quot;  BANG! &quot; + name + &quot; has &quot; + ammo + &quot; left&quot;);
     }</pre><ul class="walk-notes"><li><code>fire()</code> declares the checked exception it can throw.</li><li>It throws before touching the ammo, so nothing is half done.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Firing until empty" aria-label="Firing until empty" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Firing until empty" aria-label="Firing until empty" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5 · our game program · 2 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>Firing until empty</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;A pistol with 2 bullets, so the third shot will fail.&quot;},{&quot;l&quot;:[[3,6]],&quot;t&quot;:&quot;Shot 1: &lt;code&gt;fire()&lt;/code&gt; works and the score goes up by 10. Shot 2 the same: 0 left, score 20.&quot;},{&quot;l&quot;:[[7,7]],&quot;t&quot;:&quot;Shot 3: &lt;code&gt;fire()&lt;/code&gt; throws. Java jumps straight to the matching &lt;code&gt;catch&lt;/code&gt;, so &lt;code&gt;score += 10&lt;/code&gt; is skipped.&quot;},{&quot;l&quot;:[[8,9]],&quot;t&quot;:&quot;Print the message and reload 6 bullets.&quot;},{&quot;l&quot;:[[10,12]],&quot;t&quot;:&quot;&lt;code&gt;finally&lt;/code&gt; runs after every shot, whether it worked or not: &lt;code&gt;(shot 3 logged, score 20)&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;\n=== try / catch / finally: firing until the clip is empty ===&quot;);
 Gun pistol = new Gun(&quot;Pistol&quot;, 2);
 for (int shot = 1; shot &lt;= 3; shot++) {
@@ -201,7 +218,7 @@ for (int shot = 1; shot &lt;= 3; shot++) {
     }
 }</pre><ul class="walk-notes"><li>Shots 1 and 2 work; shot 3 throws.</li><li><code>score += 10</code> is skipped when fire() throws.</li><li>finally runs after every shot.</li></ul></div>
 </div></section>
-<section class="slide " data-title="saveScore(): finally after return" aria-label="saveScore(): finally after return" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="saveScore(): finally after return" aria-label="saveScore(): finally after return" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5 · our game program · 3 of 3 · <span class="walk-file">ExceptionDemo.java</span></p><h2>saveScore(): finally after return</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[3,4]],&quot;t&quot;:&quot;The try block works out the text to return: &lt;code&gt;score 20 sent to the server&lt;/code&gt;.&quot;},{&quot;l&quot;:[[5,7]],&quot;t&quot;:&quot;Before the method actually returns, &lt;code&gt;finally&lt;/code&gt; runs and prints its line.&quot;},{&quot;l&quot;:[[2,8]],&quot;t&quot;:&quot;So the output shows &lt;code&gt;finally: score 20 written to save.dat&lt;/code&gt; first, and only then main prints the returned text.&quot;}]"><pre class="run-file" hidden>// finally runs even when the try block returns early
 static String saveScore() {
     try {
@@ -211,7 +228,7 @@ static String saveScore() {
     }
 }</pre><ul class="walk-notes"><li>finally runs before the method really returns.</li></ul></div>
 </div></section>
-<section class="slide " data-title="Custom exceptions" aria-label="Custom exceptions" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Custom exceptions" aria-label="Custom exceptions" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5</p><h2>Custom exceptions</h2><div class="g-ingame"><div>In the game:</div><div>Custom exceptions and wrapping</div></div><div class="g-codeside g-topic"><div><div class="kicker g-wk"><div class="walk-file">InvalidLevelException.java</div><div>·</div><div>InvalidLevelException</div></div><pre class="code small-code">public class InvalidLevelException extends GameException {
     public InvalidLevelException(String message) {
         super(message);
@@ -221,12 +238,23 @@ static String saveScore() {
     public InvalidLevelException(String message, Throwable cause) {
         super(message, cause);
     }
-}</pre></div><ul class="pts"><li>Make your own exception by extending <code>Exception</code> (checked) or <code>RuntimeException</code>.</li><li>Pass the message to <code>super(message)</code>.</li><li>A cause can be wrapped: <code>super(message, cause)</code>.</li><li>Two constructors: with and without a cause.</li></ul></div>
+}</pre></div><ul class="pts"><li>Make your own exception by extending <code>Exception</code> (checked) or <code>RuntimeException</code>.</li><li>Pass the message to <code>super(message)</code>.</li><li>A cause can be wrapped: <code>super(message, cause)</code>.</li><li data-lv="2">Two constructors: with and without a cause.</li></ul></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Always pass the cause when wrapping: <code>throw new SaveGameException("cannot save slot " + slot, e);</code>. The stack trace then shows “Caused by: java.io.IOException …”, so the real reason is not lost. Give custom exceptions useful fields (the slot, the weapon) and a message that says what to do, not only what went wrong.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Reading a stack trace and logging errors" aria-label="Reading a stack trace and logging errors" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 5 of 5</p><h2>Reading a stack trace and logging errors</h2><div class="cols "><div><pre class="code small-code">Exception in thread "main" SaveGameException: cannot save slot 2
+    at SaveManager.save(SaveManager.java:41)
+    at Game.quit(Game.java:88)
+    at Game.main(Game.java:12)
+Caused by: java.nio.file.AccessDeniedException: save2.dat
+    at ...UnixException.translateToIOException(...)
+    at java.base/java.nio.file.Files.newOutputStream(...)
+    at SaveManager.save(SaveManager.java:38)
+    ... 2 more</pre></div><div><ul><li>Read from the top: the exception type and message, then the frame that threw it (<code>SaveManager.java:41</code>), then who called it.</li><li>The <b>Caused by</b> section is usually the real problem — here, no permission to write the file.</li><li>In real applications, log instead of <code>printStackTrace()</code>: <code>logger.error("save failed", e)</code> with SLF4J/Logback or <code>java.util.logging</code> records the time, thread and full trace to a file.</li><li>Log an exception once, where it is handled — not at every level it passes through.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Custom exceptions and wrapping" aria-label="Custom exceptions and wrapping" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Custom exceptions and wrapping" aria-label="Custom exceptions and wrapping" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5 · in the game</p><h2>Custom exceptions and wrapping</h2><div data-demo="g-level"></div>
 </div></section>
-<section class="slide " data-title="OutOfAmmoException" aria-label="OutOfAmmoException" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="OutOfAmmoException" aria-label="OutOfAmmoException" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5 · our game program · 1 of 2 · <span class="walk-file">OutOfAmmoException.java</span></p><h2>OutOfAmmoException</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,1]],&quot;t&quot;:&quot;A custom exception extends GameException, which extends Exception. That makes it a checked exception.&quot;},{&quot;l&quot;:[[2,2]],&quot;t&quot;:&quot;An exception is an object, so it can carry data: here, the name of the weapon that ran dry.&quot;},{&quot;l&quot;:[[4,7]],&quot;t&quot;:&quot;&lt;code&gt;super(…)&lt;/code&gt; passes the message up the chain, so &lt;code&gt;getMessage()&lt;/code&gt; later returns &lt;code&gt;Pistol is out of ammo&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,11]],&quot;t&quot;:&quot;A getter for the weapon name, for a handler that needs it.&quot;}]"><pre class="run-file" hidden>public class OutOfAmmoException extends GameException {
     private final String weapon;
 
@@ -240,7 +268,7 @@ static String saveScore() {
     }
 }</pre><ul class="walk-notes"><li>An exception can carry data: which weapon ran dry.</li></ul></div>
 </div></section>
-<section class="slide " data-title="LevelLoader: wrapping a cause" aria-label="LevelLoader: wrapping a cause" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="LevelLoader: wrapping a cause" aria-label="LevelLoader: wrapping a cause" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 5 · our game program · 2 of 2 · <span class="walk-file">LevelLoader.java</span></p><h2>LevelLoader: wrapping a cause</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[5,5]],&quot;t&quot;:&quot;&lt;code&gt;load&lt;/code&gt; is static, so it is called as &lt;code&gt;LevelLoader.load(\&quot;3\&quot;)&lt;/code&gt;. It declares the one exception a caller has to handle.&quot;},{&quot;l&quot;:[[7,8]],&quot;t&quot;:&quot;&lt;code&gt;trim()&lt;/code&gt; removes spaces; &lt;code&gt;Integer.parseInt&lt;/code&gt; turns the text into an int. For &lt;code&gt;\&quot;abc\&quot;&lt;/code&gt; it throws a NumberFormatException.&quot;},{&quot;l&quot;:[[9,10]],&quot;t&quot;:&quot;Catch that and throw a game exception instead, with a clearer message. Passing &lt;code&gt;e&lt;/code&gt; along keeps the original as the cause.&quot;},{&quot;l&quot;:[[12,14]],&quot;t&quot;:&quot;&lt;code&gt;\&quot;42\&quot;&lt;/code&gt; is a number, but levels only go from 1 to 10, so this throws a different message.&quot;},{&quot;l&quot;:[[15,15]],&quot;t&quot;:&quot;A good level number is returned: 3.&quot;}]"><pre class="run-file" hidden>public class LevelLoader {
     public static final int MAX_LEVEL = 10;
 
@@ -259,7 +287,7 @@ static String saveScore() {
     }
 }</pre><ul class="walk-notes"><li>NumberFormatException is caught and replaced by a game exception.</li><li>Out-of-range numbers get their own message.</li></ul></div>
 </div></section>
-<section class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The complete game program" aria-label="The complete game program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · 6 files</p><h2>The complete game program</h2><div class="codeview"><pre class="code small-code" data-file="GameException.java">// The parent of every game problem: checked, so callers must handle it
 public class GameException extends Exception {
     public GameException(String message) {
@@ -402,7 +430,7 @@ public class GameException extends Exception {
     }
 }</pre></div><p class="muted">Save every file in one folder, then compile and run: <code>javac *.java</code> → <code>java ExceptionDemo</code></p>
 </div></section>
-<section class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Expected output" aria-label="Expected output" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Run the game</p><h2>Expected output</h2><div data-demo="g-run" data-cmd="java ExceptionDemo" data-steps="[{&quot;o&quot;:&quot;=== An unchecked exception: a lane that does not exist ===&quot;,&quot;f&quot;:[[0,16]]},{&quot;o&quot;:&quot;Caught ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 3&quot;,&quot;f&quot;:[[0,21]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,24]]},{&quot;o&quot;:&quot;=== try / catch / finally: firing until the clip is empty ===&quot;,&quot;f&quot;:[[0,24]]},{&quot;o&quot;:&quot;  BANG! Pistol has 1 left&quot;,&quot;f&quot;:[[1,16],[0,28]]},{&quot;o&quot;:&quot;  (shot 1 logged, score 10)&quot;,&quot;f&quot;:[[0,34]]},{&quot;o&quot;:&quot;  BANG! Pistol has 0 left&quot;,&quot;f&quot;:[[1,16],[0,28]]},{&quot;o&quot;:&quot;  (shot 2 logged, score 20)&quot;,&quot;f&quot;:[[0,34]]},{&quot;o&quot;:&quot;  Caught: Pistol is out of ammo -&gt; reloading&quot;,&quot;f&quot;:[[0,31]]},{&quot;o&quot;:&quot;  reloaded 6 -&gt; Pistol has 6&quot;,&quot;f&quot;:[[1,25],[0,32]]},{&quot;o&quot;:&quot;  (shot 3 logged, score 20)&quot;,&quot;f&quot;:[[0,34]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,38]]},{&quot;o&quot;:&quot;=== throw for a bad argument ===&quot;,&quot;f&quot;:[[0,38]]},{&quot;o&quot;:&quot;Caught: reload amount must be positive, got -5&quot;,&quot;f&quot;:[[0,42]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,45]]},{&quot;o&quot;:&quot;=== A custom exception that wraps another ===&quot;,&quot;f&quot;:[[0,45]]},{&quot;o&quot;:&quot;Loaded level 3&quot;,&quot;f&quot;:[[0,50]]},{&quot;o&quot;:&quot;Cannot load: \&quot;abc\&quot; is not a level number&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;  cause: NumberFormatException&quot;,&quot;f&quot;:[[0,54]]},{&quot;o&quot;:&quot;Cannot load: level 42 does not exist (1-10)&quot;,&quot;f&quot;:[[0,52]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,59]]},{&quot;o&quot;:&quot;=== Catching by the parent type ===&quot;,&quot;f&quot;:[[0,59]]},{&quot;o&quot;:&quot;GameException handler caught OutOfAmmoException: Rocket is out of ammo&quot;,&quot;f&quot;:[[0,64]]},{&quot;o&quot;:&quot;&quot;,&quot;f&quot;:[[0,67]]},{&quot;o&quot;:&quot;=== finally always runs ===&quot;,&quot;f&quot;:[[0,67]]},{&quot;o&quot;:&quot;  finally: score 20 written to save.dat&quot;,&quot;f&quot;:[[0,10],[0,68]]},{&quot;o&quot;:&quot;score 20 sent to the server&quot;,&quot;f&quot;:[[0,68]]}]"><pre class="run-file" data-file="ExceptionDemo.java" hidden>public class ExceptionDemo {
 
     static int score = 0;
@@ -500,59 +528,59 @@ public class GameException extends Exception {
     }
 }</pre></div>
 </div></section>
-<section class="slide " data-title="Game task 1: A WeaponJammedException" aria-label="Game task 1: A WeaponJammedException" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Game task 1: A WeaponJammedException" aria-label="Game task 1: A WeaponJammedException" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 1 of 3</p><h2>Game task 1: A WeaponJammedException</h2><div class="ex task g-task"><div class="qq">Sometimes the gun jams.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g6t0r0" data-key="g6t0r0"><label for="g6t0r0"><code>WeaponJammedException extends GameException</code></label></li><li><input type="checkbox" id="g6t0r1" data-key="g6t0r1"><label for="g6t0r1">fire() throws it on every 5th shot</label></li><li><input type="checkbox" id="g6t0r2" data-key="g6t0r2"><label for="g6t0r2">Catch the two exceptions in separate catch blocks with different messages</label></li><li><input type="checkbox" id="g6t0r3" data-key="g6t0r3"><label for="g6t0r3">Try catching GameException first: what does the compiler say?</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">A catch for the parent placed before a catch for the child makes the child’s block unreachable, which is a compile error.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 2: A safe main menu" aria-label="Game task 2: A safe main menu" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 2: A safe main menu" aria-label="Game task 2: A safe main menu" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 2 of 3</p><h2>Game task 2: A safe main menu</h2><div class="ex task g-task"><div class="qq">Typed input never crashes the game.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g6t1r0" data-key="g6t1r0"><label for="g6t1r0">Read a menu choice with <code>Scanner</code></label></li><li><input type="checkbox" id="g6t1r1" data-key="g6t1r1"><label for="g6t1r1">Catch <code>InputMismatchException</code> when the player types letters</label></li><li><input type="checkbox" id="g6t1r2" data-key="g6t1r2"><label for="g6t1r2">Ask again until the input is a number from 1 to 3</label></li><li><input type="checkbox" id="g6t1r3" data-key="g6t1r3"><label for="g6t1r3">Use finally to print "menu closed" once</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">After an InputMismatchException call <code>sc.next()</code> to throw away the bad token, or the loop never ends.</div></details></div>
 </div></section>
-<section class="slide " data-title="Game task 3: Save the high score" aria-label="Game task 3: Save the high score" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Game task 3: Save the high score" aria-label="Game task 3: Save the high score" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game practice · 3 of 3</p><h2>Game task 3: Save the high score</h2><div class="ex task g-task"><div class="qq">finally in action.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="g6t2r0" data-key="g6t2r0"><label for="g6t2r0">A method <code>saveHighScore(int score)</code> that throws <code>GameException</code> for negative scores</label></li><li><input type="checkbox" id="g6t2r1" data-key="g6t2r1"><label for="g6t2r1">Call it with 1200 and with -5</label></li><li><input type="checkbox" id="g6t2r2" data-key="g6t2r2"><label for="g6t2r2">A finally block that always prints "save attempt finished"</label></li><li><input type="checkbox" id="g6t2r3" data-key="g6t2r3"><label for="g6t2r3">Print the exception message in the catch</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">throw new GameException("score cannot be negative: " + score);</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab tasks" aria-label="Lab tasks" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice · lab tasks</p><h2>Lab tasks</h2>
 <p>These tasks come from the lab manual. They start from its program, not from the game: save these files in one folder, then make the changes each task asks for.</p>
 <ul class="g-files"><li><a href="../starter/lab06/InvalidAccountException.java" download><code>InvalidAccountException.java</code></a></li><li><a href="../starter/lab06/InsufficientFundsException.java" download><code>InsufficientFundsException.java</code></a></li><li><a href="../starter/lab06/TransactionException.java" download><code>TransactionException.java</code></a></li><li><a href="../starter/lab06/BankAccount.java" download><code>BankAccount.java</code></a></li><li><a href="../starter/lab06/Lab6Demo.java" download><code>Lab6Demo.java</code></a></li></ul><p class="muted">Compile and run: <code>javac *.java</code> → <code>java Lab6Demo</code></p>
 </div></section>
-<section class="slide " data-title="Lab task 1: Add a FrozenAccountException" aria-label="Lab task 1: Add a FrozenAccountException" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Lab task 1: Add a FrozenAccountException" aria-label="Lab task 1: Add a FrozenAccountException" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 1 of 3</p><h2>Lab task 1: Add a FrozenAccountException</h2><div class="ex task"><div class="qq">Accounts can be frozen; a frozen account rejects all money movement.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l6t0r0" data-key="l6t0r0"><label for="l6t0r0">Create the unchecked <code>FrozenAccountException</code></label></li><li><input type="checkbox" id="l6t0r1" data-key="l6t0r1"><label for="l6t0r1">Add <code>private boolean isFrozen</code> with <code>freeze()</code> and <code>unfreeze()</code></label></li><li><input type="checkbox" id="l6t0r2" data-key="l6t0r2"><label for="l6t0r2">deposit() and withdraw() throw it when the account is frozen</label></li><li><input type="checkbox" id="l6t0r3" data-key="l6t0r3"><label for="l6t0r3">Demonstrate that a frozen account rejects both operations</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Check the frozen flag first in each method, before validating the amount.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 2: Amount validation utility" aria-label="Lab task 2: Amount validation utility" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 2: Amount validation utility" aria-label="Lab task 2: Amount validation utility" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 2 of 3</p><h2>Lab task 2: Amount validation utility</h2><div class="ex task"><div class="qq">One static method validates every amount.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l6t1r0" data-key="l6t1r0"><label for="l6t1r0"><code>static void validateAmount(double amount)</code> throws InvalidAccountException</label></li><li><input type="checkbox" id="l6t1r1" data-key="l6t1r1"><label for="l6t1r1">Reject amounts ≤ 0 and amounts > 100000</label></li><li><input type="checkbox" id="l6t1r2" data-key="l6t1r2"><label for="l6t1r2">Use it in deposit() and withdraw()</label></li><li><input type="checkbox" id="l6t1r3" data-key="l6t1r3"><label for="l6t1r3">Test valid, zero, negative and too-large amounts</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Because it throws a checked exception, its header needs <code>throws InvalidAccountException</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Lab task 3: Transaction history" aria-label="Lab task 3: Transaction history" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Lab task 3: Transaction history" aria-label="Lab task 3: Transaction history" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab task 3 of 3</p><h2>Lab task 3: Transaction history</h2><div class="ex task"><div class="qq">Record what actually happened to an account.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l6t2r0" data-key="l6t2r0"><label for="l6t2r0">Add a history array or list</label></li><li><input type="checkbox" id="l6t2r1" data-key="l6t2r1"><label for="l6t2r1">Record successful deposits, withdrawals and transfers</label></li><li><input type="checkbox" id="l6t2r2" data-key="l6t2r2"><label for="l6t2r2">Do <b>not</b> record failed ones</label></li><li><input type="checkbox" id="l6t2r3" data-key="l6t2r3"><label for="l6t2r3">Implement <code>printTransactionHistory()</code></label></li><li><input type="checkbox" id="l6t2r4" data-key="l6t2r4"><label for="l6t2r4">Demonstrate after a mix of successful and failed operations</label></li></ul><details class="reveal"><summary>Show a hint</summary><div class="ans">Add the record as the last line of each method: if an exception is thrown earlier, that line never runs.</div></details></div>
 </div></section>
-<section class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Show your work" aria-label="Show your work" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab tasks</p><h2>Show your work during the lab</h2><p>For each task, show the instructor:</p><ul class="big-list"><li>the source code</li><li>a successful compilation</li><li>the running output</li><li>a short explanation of the logic you used</li></ul>
 </div></section>
-<section class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Report exercise 1" aria-label="Report exercise 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 1 of 2</p><h2>Robust CSV file processing</h2><div class="ex task report"><div class="qq">Read student records (ID,Name,GPA) from a CSV file with custom exceptions.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l6e0r0" data-key="l6e0r0"><label for="l6e0r0">FileAccessException (checked), DataFormatException (checked), InvalidLineException (unchecked)</label></li><li><input type="checkbox" id="l6e0r1" data-key="l6e0r1"><label for="l6e0r1">Student class: id, name, gpa</label></li><li><input type="checkbox" id="l6e0r2" data-key="l6e0r2"><label for="l6e0r2"><code>CSVReader.readStudents(String filename) throws FileAccessException, DataFormatException</code></label></li><li><input type="checkbox" id="l6e0r3" data-key="l6e0r3"><label for="l6e0r3">Fewer than three fields → DataFormatException; unparsable GPA → InvalidLineException</label></li><li><input type="checkbox" id="l6e0r4" data-key="l6e0r4"><label for="l6e0r4">Driver program tested with valid and invalid files</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Report exercise 2" aria-label="Report exercise 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report · exercise 2 of 2</p><h2>E-commerce order processing</h2><div class="ex task report"><div class="qq">Product, ShoppingCart and Order with exception chaining.</div>
 <div class="chk-head"><span>Requirements</span><span class="chk-count"></span></div><ul class="chk-list"><li><input type="checkbox" id="l6e1r0" data-key="l6e1r0"><label for="l6e1r0">OutOfStockException and InvalidPriceException (unchecked), OrderProcessingException (checked)</label></li><li><input type="checkbox" id="l6e1r1" data-key="l6e1r1"><label for="l6e1r1">Product: id, name, price, stockQuantity; <code>reduceStock(int)</code> throws OutOfStockException</label></li><li><input type="checkbox" id="l6e1r2" data-key="l6e1r2"><label for="l6e1r2"><code>Order.process() throws OrderProcessingException</code></label></li><li><input type="checkbox" id="l6e1r3" data-key="l6e1r3"><label for="l6e1r3">≥3 products with different stock; one successful and one failing order</label></li><li><input type="checkbox" id="l6e1r4" data-key="l6e1r4"><label for="l6e1r4">Wrap OutOfStockException inside OrderProcessingException</label></li><li><input type="checkbox" id="l6e1r5" data-key="l6e1r5"><label for="l6e1r5">Print a meaningful recovery message in the driver</label></li></ul></div>
 </div></section>
-<section class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Writing the lab report" aria-label="Writing the lab report" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Lab report</p><h2>Writing the lab report</h2><ul class="big-list"><li>Problem statement and your design (classes, fields, methods)</li><li>Complete source code, formatted and commented</li><li>Sample output or screenshots for normal <b>and</b> edge cases</li><li>A short discussion: what each OOP concept did in your program</li></ul><div class="integrity"><h3>Academic integrity</h3><p>Copying from the internet, classmates, seniors or any other unauthorized source is strictly prohibited. Full marks may be deducted if plagiarism, copied work or academic dishonesty is detected. Complete the tasks, implementation, output analysis and report yourself.</p></div>
 </div></section>
-<section class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Viva questions (1 of 2)" aria-label="Viva questions (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (1 of 2)</h2><div class="ex"><div class="qq">Why must <code>fire()</code> say <code>throws OutOfAmmoException</code> but <code>reload()</code> not mention IllegalArgumentException?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">OutOfAmmoException is checked, so the compiler insists. IllegalArgumentException is a RuntimeException: unchecked.</div></details></div><div class="ex"><div class="qq">On shot 3, the line <code>score += 10;</code> did not run. Why?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">fire() threw, so control jumped straight to the catch block, skipping the rest of the try.</div></details></div>
 </div></section>
-<section class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Viva questions (2 of 2)" aria-label="Viva questions (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Discussion</p><h2>Viva questions (2 of 2)</h2><div class="ex"><div class="qq">What does <code>e.getCause()</code> give for the input "abc"?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The original NumberFormatException that LevelLoader wrapped inside the InvalidLevelException.</div></details></div><div class="ex"><div class="qq">Does finally run when the try block contains <code>return</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Yes. saveScore() shows it: finally prints before the returned value is used.</div></details></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="game6"></div><script type="application/json" class="quiz-json">[{"q": "Which keyword starts an exception?", "o": ["throws", "throw", "catch", "try"], "a": 1, "w": "throw creates the report; throws only declares it."}, {"q": "OutOfAmmoException extends GameException, which extends Exception. It is\u2026", "o": ["unchecked", "checked", "an Error", "not an exception"], "a": 1, "w": "Not a RuntimeException, so checked."}, {"q": "When does finally run?", "o": ["only when an exception was thrown", "only when none was thrown", "always", "never after return"], "a": 2, "w": "finally always runs."}, {"q": "A <code>catch (GameException e)<\/code> block can catch\u2026", "o": ["only GameException itself", "GameException and its subclasses", "any Error", "only unchecked exceptions"], "a": 1, "w": "A catch matches the type and its subtypes."}, {"q": "Integer.parseInt(\"abc\") throws\u2026", "o": ["NullPointerException", "NumberFormatException", "ArithmeticException", "nothing"], "a": 1, "w": "The text is not a number."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Mission debrief</p><h2>Summary</h2><ul class="sumlist"><li>An exception is an object that reports a problem and travels up the call stack.</li><li>Checked exceptions must be caught or declared; unchecked ones signal bugs.</li><li>try / catch handles a problem; finally always runs.</li><li>throw starts an exception; throws declares that a method may throw one.</li><li>Custom exceptions speak the game’s language and can wrap a cause.</li><li>Next mission: make several things happen at once.</li></ul><div class="nextcard"><a class="btn pri" href="07-threads.html">Next: Mission 7 · Everything at once</a><a class="btn" href="../index.html">All chapters</a></div>
 </div></section>
 </main>
@@ -563,6 +591,7 @@ public class GameException extends Exception {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this chapter</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This chapter needs JavaScript for the slides, the game scenes and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>
