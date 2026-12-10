@@ -72,7 +72,7 @@
 <p class="note-line"><b>What is marked:</b> the 3 lab tasks (show them during the lab) and the 2 report exercises. The game tasks are practice.</p>
 </div></section>
 <section data-lv="1" class="slide " data-title="Contents" aria-label="Contents" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Chapter 7 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=25">Run the game</a></li><li><a href="#n=26">Game practice tasks</a></li><li><a href="#n=29">Lab tasks</a></li><li><a href="#n=34">Lab report exercises</a></li><li><a href="#n=37">Viva questions and quiz</a></li></ol>
+<p class="kicker">Chapter 7 of 10</p><h2>Contents</h2><p class="muted">Select a part to jump to it.</p><ol class="outline-list"><li><a href="#n=5">Today’s build: the game program</a></li><li><a href="#n=6">The topics: the idea, then the game</a></li><li><a href="#n=24">Run the game</a></li><li><a href="#n=25">Game practice tasks</a></li><li><a href="#n=28">Lab tasks</a></li><li><a href="#n=33">Lab report exercises</a></li><li><a href="#n=36">Viva questions and quiz</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Today’s build" aria-label="Today’s build" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Build the game · Chapter 7</p><h2>Today’s build</h2><ul class="pts"><li>Three files: <code>EnemySpawner</code> extends Thread, <code>AmmoRegen</code> implements Runnable, and <code>ThreadDemo</code> starts them, plus a third thread written as a lambda.</li></ul>
@@ -86,10 +86,9 @@
 </div></section>
 <section data-lv="1" class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6</p><h2>Process and thread</h2><ul class="pts big-list"><li>A <b>process</b> is a running program with its own memory (a browser, a music player).</li><li>A process holds one or more <b>threads</b> that share its memory.</li><li>Threads are cheaper to make than processes, but must share carefully.</li></ul>
+<div data-demo="g-threadmem"></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Process and thread" aria-label="Process and thread" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · in the game</p><h2>Process and thread</h2><div data-demo="g-threadmem"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Creating a thread" aria-label="Creating a thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6</p><h2>Creating a thread</h2><div class="g-ingame"><div>In the game:</div><div>Two ways to create a thread</div></div><div class="g-codeside"><pre class="code small-code">// 1. extend Thread
 public class EnemySpawner extends Thread {
