@@ -5,7 +5,7 @@
   window.COURSE_HELP = fill({
  "en": {
   "name": "CSE 202 · Object Oriented Programming Lab",
-  "intro": "Ten labs. Each topic is taught through Code Commando, an original browser game whose Java code you study, followed by the official lab program, its expected output and the in-lab tasks.",
+  "intro": "Ten labs. Each one first explains its ideas with short everyday programs. At the Intermediate and Expert levels the same ideas then build Code Commando, an original browser game whose Java code you study. The official in-lab tasks follow.",
   "sections": [
    {
     "h": "Inside a topic",
@@ -18,8 +18,18 @@
     ]
    },
    {
+    "h": "Easy examples",
+    "deck": true,
+    "items": [
+     "Press “Next ▶” to read the program a few lines at a time: the lines are marked on the left, what they print appears on the right.",
+     "The last step, “Your turn”, asks a small question. Answer it first, then open the answer.",
+     "“Copy program” copies the whole file, ready to run in NetBeans."
+    ]
+   },
+   {
     "h": "Playing Code Commando",
     "deck": true,
+    "lv": 2,
     "p": "Click the game first (or move to it with <kbd>Tab</kbd>): while it has focus, the keys control the game instead of the slides.",
     "keys": [
      [
@@ -51,6 +61,7 @@
    {
     "h": "Code and expected output",
     "deck": true,
+    "lv": 2,
     "items": [
      "On an “Expected output” slide, step through the run: the code is on the left with the printing line highlighted, the console on the right.",
      "Game-task slides show the Java class behind each part of the game; change the values in your own copy and predict what happens."
@@ -76,7 +87,7 @@
  },
  "bn": {
   "name": "CSE 202 · অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং ল্যাব",
-  "intro": "দশটি ল্যাব। প্রতিটি টপিক শেখানো হয় Code Commando দিয়ে — একটি মৌলিক ব্রাউজার গেম যার Java কোড আপনি পড়বেন — তারপর অফিসিয়াল ল্যাব প্রোগ্রাম, তার প্রত্যাশিত আউটপুট ও ল্যাবের কাজ।",
+  "intro": "দশটি ল্যাব। প্রতিটি ল্যাবে আগে দৈনন্দিন জীবনের ছোট ছোট প্রোগ্রাম দিয়ে ধারণাগুলো বোঝানো হয়। মধ্যম ও বিশেষজ্ঞ স্তরে তারপর একই ধারণা দিয়ে তৈরি হয় Code Commando, একটি মৌলিক ব্রাউজার গেম যার Java কোড আপনি পড়বেন। শেষে থাকে অফিসিয়াল ল্যাবের কাজ।",
   "sections": [
    {
     "h": "একটি টপিকের ভেতরে",
@@ -89,8 +100,18 @@
     ]
    },
    {
+    "h": "সহজ উদাহরণ",
+    "deck": true,
+    "items": [
+     "“পরের ▶” চাপলে প্রোগ্রামটি কয়েক লাইন করে পড়া যায়: বাঁয়ে লাইনগুলো চিহ্নিত হয়, ডানে দেখা যায় সেগুলো কী প্রিন্ট করে।",
+     "শেষ ধাপ “আপনার পালা”-তে একটি ছোট প্রশ্ন থাকে। আগে নিজে উত্তর দিন, তারপর উত্তর খুলুন।",
+     "“প্রোগ্রাম কপি” চাপলে পুরো ফাইলটি কপি হয়, NetBeans-এ চালানোর জন্য তৈরি।"
+    ]
+   },
+   {
     "h": "Code Commando খেলা",
     "deck": true,
+    "lv": 2,
     "p": "আগে গেমে ক্লিক করুন (বা <kbd>Tab</kbd> দিয়ে সেখানে যান): গেমে ফোকাস থাকলে কীগুলো স্লাইডের বদলে গেম নিয়ন্ত্রণ করে।",
     "keys": [
      [
@@ -122,6 +143,7 @@
    {
     "h": "কোড ও প্রত্যাশিত আউটপুট",
     "deck": true,
+    "lv": 2,
     "items": [
      "“Expected output” স্লাইডে রানটি ধাপে ধাপে দেখুন: বাঁয়ে কোড, যে লাইন প্রিন্ট করছে সেটি হাইলাইট করা, ডানে কনসোল।",
      "গেম-টাস্ক স্লাইড গেমের প্রতিটি অংশের পেছনের Java ক্লাস দেখায়; নিজের কপিতে মান বদলে কী হবে তা অনুমান করুন।"

@@ -86,7 +86,7 @@
     if (hasLang && deck) keys.push(L.lang);
     keys.push(L.q);
     h += `<h3>${L.keys}</h3>` + rows(keys) + (deck ? `<p class="muted">${L.touch}</p>` : '');
-    (C.sections || []).forEach((s) => {
+    (C.sections || []).filter((s) => !s.lv || !window.LV || window.LV.level >= s.lv).forEach((s) => {   // lv: a part that starts at a higher learning level
       if (s.deck === true && !deck) return;
       if (s.deck === false && deck) return;
       h += `<h3>${s.h}</h3>` + (s.p ? `<p>${s.p}</p>` : '') + (s.keys ? rows(s.keys) : '') + (s.items ? '<ul>' + s.items.map((x) => `<li>${x}</li>`).join('') + '</ul>' : '');

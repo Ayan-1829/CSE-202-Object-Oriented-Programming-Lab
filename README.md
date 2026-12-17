@@ -4,7 +4,7 @@
 
 # CSE 202 · Object Oriented Programming Lab
 
-**Learn Java OOP by building a game: ten interactive lab chapters around Code Commando.**
+**Learn Java OOP with easy everyday examples, then build a game: ten interactive lab chapters.**
 
 <a href="https://ayan-1829.github.io/CSE-202-Object-Oriented-Programming-Lab/"><img alt="Live site: open" src="https://img.shields.io/badge/Live_site-open-E07A1F?style=for-the-badge&logo=githubpages&logoColor=white"></a>
 <img alt="Chapters: 10" src="https://img.shields.io/badge/Chapters-10-555555?style=for-the-badge">
@@ -14,8 +14,12 @@
 
 ## 🎮 The idea
 
-Every chapter starts from a real problem in a small action game: a commando with a rifle fighting drones, tanks and snipers.
-The game grows with the course, and each Java topic is explained by the part of the game that needs it.
+Every chapter first teaches its ideas in plain words, each with short everyday programs: a student, a fan, a cup of tea.
+You read them line by line and see what each line prints.
+
+The site has three learning levels. Beginner stays with the easy programs and the lab tasks.
+At Intermediate and Expert the same ideas then appear in a bigger program, a small action game: a commando with a rifle fighting drones, tanks and snipers.
+The game grows with the course, from a few variables to a full Swing game.
 
 | # | Chapter | Mission | In the game |
 |:--:|---|---|---|
@@ -32,10 +36,11 @@ The game grows with the course, and each Java topic is explained by the part of 
 
 Each chapter has:
 
-- the ideas, shown with animated and interactive game scenes;
+- the ideas in plain words, with easy programs to step through, copy and run, and a quick check;
+- the same ideas in the game, shown with animated and interactive scenes;
 - the chapter's game program, walked through section by section, with its real output;
 - game practice tasks with hints;
-- the **in-lab tasks and report exercises**, unchanged from the lab manual (Code Commando is the only code example on the slides);
+- the **in-lab tasks and report exercises**, unchanged from the lab manual;
 - viva questions, a quiz and a summary.
 
 The Java sources of every chapter are in [`game/`](game/): each folder compiles on its own with `javac *.java`.

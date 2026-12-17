@@ -43,7 +43,7 @@ html[data-lang="bn"] a[data-lv-deck="3"] b::after,html[data-lang="bn"] a[data-lv
 .nd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E5322D;box-shadow:0 0 0 2px var(--sheet,#fff);
   vertical-align:middle;margin-left:6px;font-style:normal;pointer-events:none}
 .bk-sec-h>.nd-dot{vertical-align:1px}
-#bk-menu-btn>.nd-dot,.bk-bar-b>.nd-dot{position:absolute;top:3px;right:3px;margin:0}
+#bk-menu-btn>.nd-dot,.bk-bar-b>.nd-dot,.bk-seg-b>.nd-dot{position:absolute;top:3px;right:3px;margin:0}
 @media (prefers-reduced-motion:no-preference){#bk-menu-btn>.nd-dot{animation:nd-pulse 2s ease-out 1s 3}}
 @keyframes nd-pulse{0%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 2px rgba(229,50,45,.55)}100%{box-shadow:0 0 0 2px var(--sheet,#fff),0 0 0 9px rgba(229,50,45,0)}}
 

@@ -311,12 +311,14 @@
       if (cur) currentTopics(gl);
       else {
         var pre = chapNo(c, ci);
-        (c.g || []).forEach(function (g, gi) {
+        /* learning levels: topics and slides left out at this level are not listed (g[3], x[2] = the first level that sees them) */
+        var LVL = window.LV ? window.LV.level : 9;
+        (c.g || []).filter(function (g) { return (g[3] || 1) <= LVL; }).forEach(function (g, gi) {
           var no = num(pre, gi + 1);
           var label = g[1] === 'Introduction' || g[1] === 'Practice and review' ? lbl(g[1]) : h('span', null, g[1]);
           /* another chapter: its numbers are full-deck numbers, so with learning levels they go as #n= (levels.js maps them) */
           var HN = window.LV ? '#n=' : '#s=';
-          var subs = (g[2] || []).map(function (x, k) { return { no: num(no, k + 1), text: x[1], href: url(c.f) + HN + x[0] }; });
+          var subs = (g[2] || []).filter(function (x) { return (x[2] || 1) <= LVL; }).map(function (x, k) { return { no: num(no, k + 1), text: x[1], href: url(c.f) + HN + x[0] }; });
           gl.appendChild(topic(no, label, url(c.f) + HN + g[0], subs).li);
         });
       }

@@ -177,7 +177,7 @@
      counts as new; mark its place with data-new="<key>" (the Level switch is marked here). The ☰ button carries a dot
      while its menu holds an unseen feature; opening the menu and closing it again (or clicking the marked item) counts
      as seen, remembered per course in this browser. To announce a later update, add a key and put data-new on it. */
-  var NEWS = { levels: '2027-03-08' };
+  var NEWS = { levels: '2027-03-08', booknotes: '2027-03-15', gatewalk: '2027-03-15', counters: '2027-03-15', easycode: '2027-03-31' };
   var NK = 'course-new-seen:' + ROOTP;
   function seenList() { try { return JSON.parse(localStorage.getItem(NK) || '[]') || []; } catch (e) { return []; } }
   function isNew(k) {
@@ -211,6 +211,12 @@
     el.classList.toggle('nd-on', !!on);
   }
   function paintNew() {
+    /* chapters with book notes (.bk-more, apply.py): the dot sits on the Book button until the Book view has been opened */
+    var bb = document.querySelector('.bk-seg-b[data-view="book"]');
+    if (bb && document.querySelector('.bk-more')) {
+      bb.setAttribute('data-new', 'booknotes');
+      if (document.body.classList.contains('book-on')) markSeen(['booknotes']);
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-new]'), function (el) {
       var on = isNew(el.getAttribute('data-new'));
       /* in the ☰ menu the dot sits after the section's heading ("LEVEL ●") */
@@ -251,5 +257,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNew); else startNew();
 
-  window.LV = { level: lv, name: NAMES[lv], set: setLevel, control: control, toVis: toVis, label: L, paintNew: paintNew };
+  window.LV = { level: lv, name: NAMES[lv], set: setLevel, control: control, toVis: toVis, label: L, paintNew: paintNew, seen: function (k) { markSeen([k]); paintNew(); } };
 })();

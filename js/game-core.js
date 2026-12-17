@@ -619,7 +619,7 @@ DEMOS['g-explain'] = (root) => {
   if (notes) { notes.remove(); steps.push({ l: [], t: '', sum: notes }); }
   const v = codeView(src); v.el.classList.add('trace-code', 'g-ex-code');
   const lines = (st) => { const s = []; (st.l || []).forEach(([a, b]) => { for (let n = a; n <= b; n++) s.push(n); }); return s; };
-  const label = (st) => (st.l || []).map(([a, b]) => (a === b ? 'line ' + a : 'lines ' + a + '–' + b)).join(', ');
+  const label = (st) => { const l = st.l || []; return l.length ? (l.length === 1 && l[0][0] === l[0][1] ? 'line ' : 'lines ') + l.map(([a, b]) => (a === b ? a : a + '–' + b)).join(', ') : ''; };
   let cur = 0, all = false;
   const where = h('p', { class: 'g-ex-where' }), text = h('div', { class: 'g-ex-text', role: 'status', 'aria-live': 'polite' });
   const counter = h('span', { class: 'trace-count' });
