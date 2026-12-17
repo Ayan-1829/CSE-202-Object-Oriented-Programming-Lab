@@ -1,6 +1,6 @@
 /* ===================== easy.js : the everyday examples in the first part of every chapter =====================
    <div data-demo="g-easy" data-steps='[{"l": [[from, to], ...], "o": shown, "t": "html"}, ...]' data-win="name">
-     <pre class="run-file">  the code on the slide      <pre class="ez-full">  the whole program, for "Copy program"
+     <pre class="run-file">  the whole program: what the slide shows, and what "Copy program" copies
      <pre class="ez-out">    the real output            <p class="ez-note">    a remark under the output (optional)
      <div class="ez-ask">    a question and its hidden answer: the last step, "Your turn"
    The code is on the left; on the right are the buttons, the output so far and the explanation of this step.
@@ -67,23 +67,23 @@
   DEMOS['g-easy'] = (root) => {
     const take = (sel) => { const e = root.querySelector(sel); if (e) e.remove(); return e; };
     const pre = take('pre.run-file'); if (!pre) return;
-    const full = take('pre.ez-full'), outEl = take('pre.ez-out'), note = take('.ez-note'), ask = take('.ez-ask');
+    const outEl = take('pre.ez-out'), note = take('.ez-note'), ask = take('.ez-ask');
     const steps = JSON.parse(root.getAttribute('data-steps') || '[]');
-    const src = pre.textContent, name = full && (/public class (\w+)/.exec(full.textContent) || [])[1];
+    const src = pre.textContent, name = /public class (\w+)/.exec(src)[1];
     if (ask) steps.push({ l: [], o: null, ask });
-    const v = codeView(src); v.el.classList.add('trace-code', 'ez-code'); /* smaller letters for a long program or a long line, so that nothing wraps or scrolls at 1920x1080 */
-    if (src.split('\n').length > 19 || src.split('\n').some((l) => l.length > 52)) v.el.classList.add('ez-long');
+    const v = codeView(src); v.el.classList.add('trace-code', 'ez-code');
+    /* smaller letters for a long program or a long line, and lines closer together for a very long program: nothing wraps or scrolls at 1920x1080 */
+    const rowsOf = src.split('\n');
+    if (rowsOf.length > 19 || rowsOf.some((l) => l.length > 52)) v.el.classList.add('ez-long');
+    if (rowsOf.length > 23) v.el.classList.add('ez-tall');
 
     /* the file bar above the code */
-    let bar = null;
-    if (full) {
-      const copy = h('button', { type: 'button', class: 'btn sm', onclick: () => {
-        const say = (t) => { copy.textContent = t; clearTimeout(copy._t); copy._t = setTimeout(() => { copy.textContent = 'Copy program'; }, 1600); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full.textContent + '\n').then(() => say('Copied'), () => say('Copy not available'));
-        else say('Copy not available');
-      } }, 'Copy program');
-      bar = h('div', { class: 'ez-bar' }, h('span', { class: 'g-run-file', 'data-no-i18n': '' }, name + '.java'), copy);
-    }
+    const copy = h('button', { type: 'button', class: 'btn sm', onclick: () => {
+      const say = (t) => { copy.textContent = t; clearTimeout(copy._t); copy._t = setTimeout(() => { copy.textContent = 'Copy program'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(src + '\n').then(() => say('Copied'), () => say('Copy not available'));
+      else say('Copy not available');
+    } }, 'Copy program');
+    const bar = h('div', { class: 'ez-bar' }, h('span', { class: 'g-run-file', 'data-no-i18n': '' }, name + '.java'), copy);
 
     /* the output, or the window */
     const winName = root.getAttribute('data-win');

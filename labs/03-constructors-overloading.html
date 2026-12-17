@@ -79,22 +79,7 @@ Tea(int spoons)  // parameterised
 Tea(Tea other)   // copy</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: three ways to order tea" aria-label="Example: three ways to order tea" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: three ways to order tea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three constructors with the same name. They differ in what goes between the brackets.&quot;},{&quot;l&quot;:[[10,10],[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;Nothing is passed, so the &lt;b&gt;default&lt;/b&gt; constructor runs: one sugar.&quot;},{&quot;l&quot;:[[11,11],[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;A number is passed, so the &lt;b&gt;parameterised&lt;/b&gt; one runs: three sugars.&quot;},{&quot;l&quot;:[[12,12],[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;A whole Tea is passed, so the &lt;b&gt;copy&lt;/b&gt; constructor runs. It reads the sugar from that other cup.&quot;},{&quot;l&quot;:[[14,16]],&quot;o&quot;:3,&quot;t&quot;:&quot;Three cups of tea, made in three ways.&quot;}]"><pre class="run-file" hidden>class Tea {
-    int sugar;
-
-    Tea()           { sugar = 1; }
-    Tea(int spoons) { sugar = spoons; }
-    Tea(Tea other)  { sugar = other.sugar; }
-}
-
-// in main
-Tea usual = new Tea();
-Tea sweet = new Tea(3);
-Tea same  = new Tea(sweet);
-
-System.out.println(&quot;usual: &quot; + usual.sugar);
-System.out.println(&quot;sweet: &quot; + sweet.sugar);
-System.out.println(&quot;same:  &quot; + same.sugar);</pre><pre class="ez-full" hidden>class Tea {
+<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: three ways to order tea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three constructors with the same name. They differ in what goes between the brackets.&quot;},{&quot;l&quot;:[[11,11],[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;Nothing is passed, so the &lt;b&gt;default&lt;/b&gt; constructor runs: one sugar.&quot;},{&quot;l&quot;:[[12,12],[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;A number is passed, so the &lt;b&gt;parameterised&lt;/b&gt; one runs: three sugars.&quot;},{&quot;l&quot;:[[13,13],[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;A whole Tea is passed, so the &lt;b&gt;copy&lt;/b&gt; constructor runs. It reads the sugar from that other cup.&quot;},{&quot;l&quot;:[[15,17]],&quot;o&quot;:3,&quot;t&quot;:&quot;Three cups of tea, made in three ways.&quot;}]"><pre class="run-file" hidden>class Tea {
     int sugar;
 
     Tea()           { sugar = 1; }
@@ -125,25 +110,7 @@ Pizza(String size) {
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the usual pizza" aria-label="Example: the usual pizza" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the usual pizza</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[18,18]],&quot;o&quot;:0,&quot;t&quot;:&quot;We order a pizza and say nothing about it.&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The empty constructor does not fill anything in. It passes the order on, with the size &lt;code&gt;\&quot;Medium\&quot;&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;This one knows the size and adds the usual 8 slices.&quot;},{&quot;l&quot;:[[11,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;Only the last constructor writes the fields. If you ever change how a pizza is built, you change it here, once.&quot;},{&quot;l&quot;:[[19,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;The order passed through three constructors and came out complete.&quot;}]"><pre class="run-file" hidden>class Pizza {
-    String size;
-    int slices;
-
-    Pizza() {
-        this(&quot;Medium&quot;);
-    }
-    Pizza(String size) {
-        this(size, 8);
-    }
-    Pizza(String size, int slices) {
-        this.size = size;
-        this.slices = slices;
-    }
-}
-
-// in main
-Pizza p = new Pizza();
-System.out.println(p.size + &quot;, &quot; + p.slices);</pre><pre class="ez-full" hidden>class Pizza {
+<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the usual pizza</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[19,19]],&quot;o&quot;:0,&quot;t&quot;:&quot;We order a pizza and say nothing about it.&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The empty constructor does not fill anything in. It passes the order on, with the size &lt;code&gt;\&quot;Medium\&quot;&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;This one knows the size and adds the usual 8 slices.&quot;},{&quot;l&quot;:[[11,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;Only the last constructor writes the fields. If you ever change how a pizza is built, you change it here, once.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:1,&quot;t&quot;:&quot;The order passed through three constructors and came out complete.&quot;}]"><pre class="run-file" hidden>class Pizza {
     String size;
     int slices;
 
@@ -172,23 +139,7 @@ int add(int a, int b, int c)
 double add(double a, double b)</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: one name, three ways to add" aria-label="Example: one name, three ways to add" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: one name, three ways to add</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2],[5,5],[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three methods called &lt;code&gt;add&lt;/code&gt;. Look only at the brackets: two ints, three ints, two doubles.&quot;},{&quot;l&quot;:[[15,15],[2,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Two whole numbers: Java chooses the first &lt;code&gt;add&lt;/code&gt;.&quot;},{&quot;l&quot;:[[16,16],[5,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;Three whole numbers: the second one.&quot;},{&quot;l&quot;:[[17,17],[8,10]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two decimals: the third one, and the answer is a decimal, 4.0.&quot;}]"><pre class="run-file" hidden>class Calc {
-    int add(int a, int b) {
-        return a + b;
-    }
-    int add(int a, int b, int c) {
-        return a + b + c;
-    }
-    double add(double a, double b) {
-        return a + b;
-    }
-}
-
-// in main
-Calc c = new Calc();
-System.out.println(c.add(2, 3));
-System.out.println(c.add(2, 3, 4));
-System.out.println(c.add(2.5, 1.5));</pre><pre class="ez-full" hidden>class Calc {
+<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: one name, three ways to add</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2],[5,5],[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three methods called &lt;code&gt;add&lt;/code&gt;. Look only at the brackets: two ints, three ints, two doubles.&quot;},{&quot;l&quot;:[[16,16],[2,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Two whole numbers: Java chooses the first &lt;code&gt;add&lt;/code&gt;.&quot;},{&quot;l&quot;:[[17,17],[5,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;Three whole numbers: the second one.&quot;},{&quot;l&quot;:[[18,18],[8,10]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two decimals: the third one, and the answer is a decimal, 4.0.&quot;}]"><pre class="run-file" hidden>class Calc {
     int add(int a, int b) {
         return a + b;
     }
@@ -227,36 +178,11 @@ static void g(Room r) { r.chairs = 5; }  // changes the room</pre></div></div>
         change(marks);
         System.out.println(&quot;outside: &quot; + marks);
     }
-}</pre><pre class="ez-full" hidden>public class Main {
-    static void change(int n) {
-        n = 99;
-        System.out.println(&quot;inside:  &quot; + n);
-    }
-
-    public static void main(String[] args) {
-        int marks = 50;
-        change(marks);
-        System.out.println(&quot;outside: &quot; + marks);
-    }
 }</pre><pre class="ez-out" hidden>inside:  99
 outside: 50</pre><div class="ez-ask"><p class="qq">Rename the parameter <code>n</code> to <code>marks</code>. Does <code>main</code>’s value change now?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">No. Two boxes can have the same name in two methods, and they are still two boxes.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a room key (an object)" aria-label="Example: a room key (an object)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: a room key (an object)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;One room with 4 chairs. &lt;code&gt;lab&lt;/code&gt; is the key to it.&quot;},{&quot;l&quot;:[[12,12],[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The key is copied into &lt;code&gt;r&lt;/code&gt;. Two keys, but both open the same room.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Go into that room and add a chair.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;lab&lt;/code&gt; opens the same room, so it sees 5 chairs.&quot;}]"><pre class="run-file" hidden>class Room {
-    int chairs = 4;
-}
-
-public class Main {
-    static void addChair(Room r) {
-        r.chairs = r.chairs + 1;
-    }
-
-    public static void main(String[] args) {
-        Room lab = new Room();
-        addChair(lab);
-        System.out.println(lab.chairs);
-    }
-}</pre><pre class="ez-full" hidden>class Room {
     int chairs = 4;
 }
 
@@ -280,25 +206,7 @@ public class Main {
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: charge my phone" aria-label="Example: charge my phone" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: charge my phone</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[16,17]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two objects of two different classes: a phone at 20% and a charger.&quot;},{&quot;l&quot;:[[18,18],[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;The charger gets the phone. Inside, it is called &lt;code&gt;p&lt;/code&gt;, but it is the same phone.&quot;},{&quot;l&quot;:[[11,11],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The charger asks the phone to add 50, and the phone changes its own battery.&quot;},{&quot;l&quot;:[[19,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;The phone in &lt;code&gt;main&lt;/code&gt; is charged: 20 + 50 = 70.&quot;}]"><pre class="run-file" hidden>class Phone {
-    int battery = 20;
-
-    void addPower(int n) {
-        battery = battery + n;
-    }
-}
-
-class Charger {
-    void charge(Phone p) {
-        p.addPower(50);
-    }
-}
-
-// in main
-Phone mine = new Phone();
-Charger c = new Charger();
-c.charge(mine);
-System.out.println(&quot;Battery: &quot; + mine.battery);</pre><pre class="ez-full" hidden>class Phone {
+<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: charge my phone</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[17,18]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two objects of two different classes: a phone at 20% and a charger.&quot;},{&quot;l&quot;:[[19,19],[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;The charger gets the phone. Inside, it is called &lt;code&gt;p&lt;/code&gt;, but it is the same phone.&quot;},{&quot;l&quot;:[[11,11],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The charger asks the phone to add 50, and the phone changes its own battery.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:1,&quot;t&quot;:&quot;The phone in &lt;code&gt;main&lt;/code&gt; is charged: 20 + 50 = 70.&quot;}]"><pre class="run-file" hidden>class Phone {
     int battery = 20;
 
     void addPower(int n) {
@@ -558,14 +466,20 @@ System.out.println(&quot;Back in main: ranger.getHealth() = &quot; + ranger.getH
 <p class="kicker">The game · 4 of 5 · our program · 2 of 2 · <span class="walk-file">ArmoryDemo.java</span></p><h2>Immutable objects and defensive copies</h2><ul><li>An <b>immutable</b> object never changes after construction: all fields <code>private final</code>, no setters, and methods that “change” it return a new object — like <code>String</code>.</li><li><code>Weapon upgraded = rifle.withDamage(30);</code> leaves <code>rifle</code> as it was. Safe to share between players, threads and collections.</li><li>A copy constructor is a <b>defensive copy</b>: if a <code>Player</code> stores the <code>Weapon</code> it was given, the caller can still change that weapon later; storing <code>new Weapon(w)</code> prevents it.</li><li>Shallow vs deep copy: copying a Player copies the reference to its inventory list unless you also copy the list.</li><li>Records (<code>record Position(int x, int y) {}</code>) are the quickest way to write small immutable classes.</li></ul>
 </div></section>
 <section data-lv="2" class="slide " data-title="A medic heals through a reference" aria-label="A medic heals through a reference" tabindex="-1"><div class="slide-inner">
-<p class="kicker">The game · 5 of 5</p><h2>A medic heals through a reference</h2><div class="g-ingame"><div>The idea behind it:</div><div><a href="#n=14">Objects working on other objects</a></div></div><div class="g-codeside"><pre class="code small-code">public void heal(Player p, int amount) {
-    p.setHealth(p.getHealth() + amount);
+<p class="kicker">The game · 5 of 5</p><h2>A medic heals through a reference</h2><div class="g-ingame"><div>The idea behind it:</div><div><a href="#n=14">Objects working on other objects</a></div></div><div class="g-codeside"><pre class="code small-code">class Medic {
+    public void heal(Player p, int amount) {
+        p.setHealth(p.getHealth() + amount);
+    }
 }
 
-// in main
-ranger.takeDamage(40);        // health 60
-doc.heal(ranger, 30);         // p and ranger: the same Player
-ranger.getHealth();           // 90</pre><ul class="pts"><li><code>p</code> is a copy of the reference in <code>ranger</code>.</li><li><code>p.setHealth</code> changes that one Player object.</li><li>Back in main, the new health is there.</li></ul></div>
+public class ArmoryDemo {
+    public static void main(String[] args) {
+        Player ranger = new Player(&quot;Ranger&quot;);
+        Medic doc = new Medic();
+        ranger.takeDamage(40);      // health 60
+        doc.heal(ranger, 30);       // the same Player: 90
+    }
+}</pre><ul class="pts"><li><code>p</code> is a copy of the reference in <code>ranger</code>.</li><li><code>p.setHealth</code> changes that one Player object.</li><li>Back in main, the new health is there.</li></ul></div>
 </div></section>
 <section data-lv="2" class="slide " data-title="Medic" aria-label="Medic" tabindex="-1"><div class="slide-inner">
 <p class="kicker">The game · 5 of 5 · our program · 1 of 1 · <span class="walk-file">Medic.java</span></p><h2>Medic</h2><div data-demo="g-explain" data-steps="[{&quot;l&quot;:[[1,2]],&quot;t&quot;:&quot;A small class with one private field, the medic’s name.&quot;},{&quot;l&quot;:[[4,6]],&quot;t&quot;:&quot;The constructor stores the name: &lt;code&gt;new Medic(\&quot;Doc\&quot;)&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,9]],&quot;t&quot;:&quot;&lt;code&gt;heal&lt;/code&gt; is given a Player and an amount. &lt;code&gt;p&lt;/code&gt; is a copy of the caller’s reference, so it points at the caller’s Player object.&quot;},{&quot;l&quot;:[[10,10]],&quot;t&quot;:&quot;Read from the inside out: get the health (60), add the amount (30), and store 90 through the setter, which keeps it at 100 or below.&quot;},{&quot;l&quot;:[[11,11]],&quot;t&quot;:&quot;Print the result: &lt;code&gt;Doc heals Ranger -&gt; health 90&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Medic {

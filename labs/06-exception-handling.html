@@ -89,29 +89,12 @@
         System.out.println(sweets / guests);
         System.out.println(&quot;Enjoy!&quot;);
     }
-}</pre><pre class="ez-full" hidden>public class Main {
-    public static void main(String[] args) {
-        int sweets = 10;
-        int guests = 0;
-        System.out.println(&quot;Sharing the sweets&quot;);
-        System.out.println(sweets / guests);
-        System.out.println(&quot;Enjoy!&quot;);
-    }
 }</pre><pre class="ez-out" hidden>Sharing the sweets
 Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero
     at Main.main(Main.java:6)</pre><div class="ez-ask"><p class="qq">The message ends with <code>Main.java:12</code>. Where do you look first?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">At line 12 of the file <code>Main.java</code>.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: catch it and go on" aria-label="Example: catch it and go on" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: catch it and go on</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;try&lt;/code&gt; says: “This may go wrong. Try it.”&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;It does go wrong. Java leaves the &lt;code&gt;try&lt;/code&gt; block at once, so line 6 is skipped.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;The &lt;code&gt;catch&lt;/code&gt; for this kind of problem runs instead.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;No crash this time. The program simply continues.&quot;}]"><pre class="run-file" hidden>int sweets = 10;
-int guests = 0;
-
-try {
-    System.out.println(sweets / guests);
-    System.out.println(&quot;Shared&quot;);
-} catch (ArithmeticException e) {
-    System.out.println(&quot;No guests today&quot;);
-}
-System.out.println(&quot;The program goes on&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: catch it and go on</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;try&lt;/code&gt; says: “This may go wrong. Try it.”&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;It does go wrong. Java leaves the &lt;code&gt;try&lt;/code&gt; block at once, so line 8 is skipped.&quot;},{&quot;l&quot;:[[9,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;The &lt;code&gt;catch&lt;/code&gt; for this kind of problem runs instead.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;No crash this time. The program simply continues.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int sweets = 10;
         int guests = 0;
@@ -139,16 +122,7 @@ The program goes on</pre><div class="ez-ask"><p class="qq">Set <code>guests</cod
              └─ NumberFormatException</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: two boxes for problems" aria-label="Example: two boxes for problems" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: two boxes for problems</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1],[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;Integer.parseInt&lt;/code&gt; turns text into a number. “20” would work, “twenty” does not.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;Java looks at the catches from the top. This one fits, so it runs.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;RuntimeException&lt;/code&gt; is the parent. It would catch every other unchecked problem. Only one catch ever runs.&quot;}]"><pre class="run-file" hidden>String typed = &quot;twenty&quot;;
-
-try {
-    int age = Integer.parseInt(typed);
-    System.out.println(&quot;Age: &quot; + age);
-} catch (NumberFormatException e) {
-    System.out.println(&quot;Please type digits&quot;);
-} catch (RuntimeException e) {
-    System.out.println(&quot;Something else is wrong&quot;);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: two boxes for problems</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3],[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;Integer.parseInt&lt;/code&gt; turns text into a number. “20” would work, “twenty” does not.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;Java looks at the catches from the top. This one fits, so it runs.&quot;},{&quot;l&quot;:[[10,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;RuntimeException&lt;/code&gt; is the parent. It would catch every other unchecked problem. Only one catch ever runs.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         String typed = &quot;twenty&quot;;
 
@@ -171,18 +145,7 @@ new FileReader(&quot;notes.txt&quot;);
 int x = 10 / n;</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a file that may be missing" aria-label="Example: a file that may be missing" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: a file that may be missing</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The file may not be there, and the compiler knows it. Without &lt;code&gt;try&lt;/code&gt;, this line does not compile.&quot;},{&quot;l&quot;:[[7,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;There is no such file here, so the &lt;code&gt;catch&lt;/code&gt; runs. This is a &lt;b&gt;checked&lt;/b&gt; exception.&quot;},{&quot;l&quot;:[[11,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;marks[9]&lt;/code&gt; would crash here, but the compiler does not warn you. That would be an &lt;b&gt;unchecked&lt;/b&gt; exception.&quot;}]"><pre class="run-file" hidden>import java.io.*;
-
-// in main
-try {
-    FileReader file = new FileReader(&quot;notes.txt&quot;);
-    System.out.println(&quot;File opened&quot;);
-} catch (FileNotFoundException e) {
-    System.out.println(&quot;There is no notes.txt&quot;);
-}
-
-int[] marks = { 70, 85 };
-System.out.println(marks[1]);</pre><pre class="ez-full" hidden>import java.io.*;
+<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: a file that may be missing</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The file may not be there, and the compiler knows it. Without &lt;code&gt;try&lt;/code&gt;, this line does not compile.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;There is no such file here, so the &lt;code&gt;catch&lt;/code&gt; runs. This is a &lt;b&gt;checked&lt;/b&gt; exception.&quot;},{&quot;l&quot;:[[12,13]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;marks[9]&lt;/code&gt; would crash here, but the compiler does not warn you. That would be an &lt;b&gt;unchecked&lt;/b&gt; exception.&quot;}]"><pre class="run-file" hidden>import java.io.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -208,16 +171,7 @@ throw new Exception(&quot;why&quot;);      // raise a problem
 void f() throws Exception { … }  // warn the caller</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: always close the fridge (finally)" aria-label="Example: always close the fridge (finally)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: always close the fridge (finally)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;The fridge is open.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;There are only three eggs, numbered 0 to 2. &lt;code&gt;eggs[5]&lt;/code&gt; throws an exception.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;The &lt;code&gt;catch&lt;/code&gt; deals with it.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:3,&quot;t&quot;:&quot;&lt;code&gt;finally&lt;/code&gt; runs after that. It would also run if nothing had gone wrong.&quot;}]"><pre class="run-file" hidden>int[] eggs = { 1, 2, 3 };
-
-try {
-    System.out.println(&quot;Open the fridge&quot;);
-    System.out.println(&quot;Take egg &quot; + eggs[5]);
-} catch (ArrayIndexOutOfBoundsException e) {
-    System.out.println(&quot;No such egg&quot;);
-} finally {
-    System.out.println(&quot;Close the fridge&quot;);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: always close the fridge (finally)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;The fridge is open.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;There are only three eggs, numbered 0 to 2. &lt;code&gt;eggs[5]&lt;/code&gt; throws an exception.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;The &lt;code&gt;catch&lt;/code&gt; deals with it.&quot;},{&quot;l&quot;:[[10,11]],&quot;o&quot;:3,&quot;t&quot;:&quot;&lt;code&gt;finally&lt;/code&gt; runs after that. It would also run if nothing had gone wrong.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int[] eggs = { 1, 2, 3 };
 
@@ -251,22 +205,6 @@ Close the fridge</pre><div class="ez-ask"><p class="qq">Change <code>eggs[5]</co
             System.out.println(e.getMessage());
         }
     }
-}</pre><pre class="ez-full" hidden>public class Main {
-    static void vote(int age) throws Exception {
-        if (age &lt; 18) {
-            throw new Exception(&quot;Too young to vote&quot;);
-        }
-        System.out.println(&quot;Vote counted&quot;);
-    }
-
-    public static void main(String[] args) {
-        try {
-            vote(25);
-            vote(15);
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-    }
 }</pre><pre class="ez-out" hidden>Vote counted
 Too young to vote</pre><div class="ez-ask"><p class="qq">One letter of difference: what does <code>throw</code> do, and what does <code>throws</code> do?</p><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>throw</code> raises the problem now. <code>throws</code> only says in the heading that it may happen.</div></details></div></div>
 </div></section>
@@ -278,30 +216,7 @@ Too young to vote</pre><div class="ez-ask"><p class="qq">One letter of differenc
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the bus is full" aria-label="Example: the bus is full" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: the bus is full</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A new kind of problem with a clear name. It is an ordinary class that extends &lt;code&gt;Exception&lt;/code&gt;.&quot;},{&quot;l&quot;:[[20,20],[12,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;One seat is free, so Rahim sits down. Now there are 0 seats.&quot;},{&quot;l&quot;:[[21,21],[9,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;For Karima there is no seat. The bus throws our own exception.&quot;},{&quot;l&quot;:[[22,24]],&quot;o&quot;:2,&quot;t&quot;:&quot;The catch names exactly this problem, so other problems are not hidden by mistake.&quot;}]"><pre class="run-file" hidden>class BusFullException extends Exception {
-    BusFullException(String text) { super(text); }
-}
-
-class Bus {
-    int seats = 1;
-
-    void board(String name) throws BusFullException {
-        if (seats == 0) {
-            throw new BusFullException(&quot;No seat for &quot; + name);
-        }
-        seats = seats - 1;
-        System.out.println(name + &quot; sits down&quot;);
-    }
-}
-
-// in main
-Bus bus = new Bus();
-try {
-    bus.board(&quot;Rahim&quot;);
-    bus.board(&quot;Karima&quot;);
-} catch (BusFullException e) {
-    System.out.println(e.getMessage());
-}</pre><pre class="ez-full" hidden>class BusFullException extends Exception {
+<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: the bus is full</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A new kind of problem with a clear name. It is an ordinary class that extends &lt;code&gt;Exception&lt;/code&gt;.&quot;},{&quot;l&quot;:[[21,21],[12,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;One seat is free, so Rahim sits down. Now there are 0 seats.&quot;},{&quot;l&quot;:[[22,22],[9,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;For Karima there is no seat. The bus throws our own exception.&quot;},{&quot;l&quot;:[[23,25]],&quot;o&quot;:2,&quot;t&quot;:&quot;The catch names exactly this problem, so other problems are not hidden by mistake.&quot;}]"><pre class="run-file" hidden>class BusFullException extends Exception {
     BusFullException(String text) { super(text); }
 }
 
@@ -332,28 +247,6 @@ No seat for Karima</pre><div class="ez-ask"><p class="qq">Must <code>main</code>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: keep the real reason (a cause)" aria-label="Example: keep the real reason (a cause)" tabindex="-1"><div class="slide-inner fit">
 <p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: keep the real reason (a cause)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[17,17],[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;“abc” is not a number, so &lt;code&gt;parseInt&lt;/code&gt; throws a &lt;code&gt;NumberFormatException&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;We catch it and throw a clearer one. The old exception &lt;code&gt;e&lt;/code&gt; goes along as the &lt;b&gt;cause&lt;/b&gt;.&quot;},{&quot;l&quot;:[[2,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;super(text, cause)&lt;/code&gt; stores both.&quot;},{&quot;l&quot;:[[19,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;The message for the user.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:2,&quot;t&quot;:&quot;And the real reason, for the programmer.&quot;}]"><pre class="run-file" hidden>class FormException extends Exception {
-    FormException(String text, Exception cause) {
-        super(text, cause);
-    }
-}
-
-public class Main {
-    static int readAge(String typed) throws FormException {
-        try {
-            return Integer.parseInt(typed);
-        } catch (NumberFormatException e) {
-            throw new FormException(&quot;The age is wrong&quot;, e);
-        }
-    }
-    public static void main(String[] args) {
-        try {
-            readAge(&quot;abc&quot;);
-        } catch (FormException e) {
-            System.out.println(e.getMessage());
-            System.out.println(e.getCause().getMessage());
-        }
-    }
-}</pre><pre class="ez-full" hidden>class FormException extends Exception {
     FormException(String text, Exception cause) {
         super(text, cause);
     }

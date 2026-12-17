@@ -81,15 +81,7 @@ import java.awt.*;      // Color, Graphics, layouts</pre></div></div>
 <p class="kicker">Topic 1 of 6 · the idea</p><h2>AWT and Swing side by side</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>AWT (java.awt)</th><th>Swing (javax.swing)</th></tr></thead><tbody><tr><td>Components</td><td>Frame, Button, Label</td><td>JFrame, JButton, JLabel, JPanel</td></tr><tr><td>Drawn by</td><td>the operating system</td><td>Java itself</td></tr><tr><td>Look</td><td>changes per system</td><td>the same everywhere</td></tr><tr><td>Still used for</td><td>Graphics, Color, Font, events</td><td>every button, label and window in this course</td></tr></tbody></table></div><ul class="pts"><li>Swing is built on top of AWT: we use both.</li><li>Applets, the old way to run Java in a browser, no longer work in any browser.</li></ul>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: hello in a window" aria-label="Example: hello in a window" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: hello in a window</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;Tell Java that you will use Swing’s classes.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JFrame&lt;/code&gt; is a window. The text in the brackets is its title. You cannot see it yet.&quot;},{&quot;l&quot;:[[5,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JLabel&lt;/code&gt; shows text. &lt;code&gt;add&lt;/code&gt; puts it in the window.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;300 pixels wide and 150 high.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;Now show it. Without this line nothing appears.&quot;}]" data-win="hello"><pre class="run-file" hidden>import javax.swing.*;
-
-// in main
-JFrame f = new JFrame(&quot;Hello&quot;);
-JLabel text = new JLabel(&quot;Hello, GUB!&quot;);
-f.add(text);
-
-f.setSize(300, 150);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: hello in a window</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;Tell Java that you will use Swing’s classes.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JFrame&lt;/code&gt; is a window. The text in the brackets is its title. You cannot see it yet.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JLabel&lt;/code&gt; shows text. &lt;code&gt;add&lt;/code&gt; puts it in the window.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;300 pixels wide and 150 high.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;Now show it. Without this line nothing appears.&quot;}]" data-win="hello"><pre class="run-file" hidden>import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
@@ -109,11 +101,7 @@ f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 f.setVisible(true);    // last</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a window that closes properly" aria-label="Example: a window that closes properly" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a window that closes properly</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window with a title and a size.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;null&lt;/code&gt; means “relative to nothing”, so it goes to the middle of the screen.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;Without this line, the X closes the window, but the program keeps running in the background.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;Show it last, when everything is ready.&quot;}]" data-win="empty"><pre class="run-file" hidden>JFrame f = new JFrame(&quot;My first window&quot;);
-f.setSize(400, 250);
-f.setLocationRelativeTo(null);
-f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a window that closes properly</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window with a title and a size.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;null&lt;/code&gt; means “relative to nothing”, so it goes to the middle of the screen.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;Without this line, the X closes the window, but the program keeps running in the background.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;Show it last, when everything is ready.&quot;}]" data-win="empty"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 public class Main {
@@ -132,17 +120,7 @@ new FlowLayout()      // one after another, like words
 new GridLayout(3, 3)  // rows and columns</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a title on top, buttons below" aria-label="Example: a title on top, buttons below" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a title on top, buttons below</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window and a label.&quot;},{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JPanel&lt;/code&gt; is a small box for other components. &lt;code&gt;FlowLayout&lt;/code&gt; puts the buttons side by side.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;A &lt;code&gt;JFrame&lt;/code&gt; uses &lt;code&gt;BorderLayout&lt;/code&gt; by itself. NORTH is the top.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;SOUTH is the bottom. The whole panel goes there, with both buttons in it.&quot;}]" data-win="order"><pre class="run-file" hidden>JFrame f = new JFrame(&quot;Order&quot;);
-JLabel title = new JLabel(&quot;One cup of tea?&quot;);
-
-JPanel buttons = new JPanel(new FlowLayout());
-buttons.add(new JButton(&quot;Yes&quot;));
-buttons.add(new JButton(&quot;No&quot;));
-
-f.add(title, BorderLayout.NORTH);
-f.add(buttons, BorderLayout.SOUTH);
-f.setSize(300, 180);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a title on top, buttons below</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window and a label.&quot;},{&quot;l&quot;:[[9,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A &lt;code&gt;JPanel&lt;/code&gt; is a small box for other components. &lt;code&gt;FlowLayout&lt;/code&gt; puts the buttons side by side.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;A &lt;code&gt;JFrame&lt;/code&gt; uses &lt;code&gt;BorderLayout&lt;/code&gt; by itself. NORTH is the top.&quot;},{&quot;l&quot;:[[14,14]],&quot;o&quot;:2,&quot;t&quot;:&quot;SOUTH is the bottom. The whole panel goes there, with both buttons in it.&quot;}]" data-win="order"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 public class Main {
@@ -162,14 +140,7 @@ public class Main {
 }</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">Put both buttons straight into <code>f</code> at SOUTH, without a panel. What do you see?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Only the second button. Each place in a <code>BorderLayout</code> holds one component.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a number pad (GridLayout)" aria-label="Example: a number pad (GridLayout)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a number pad (GridLayout)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A grid with 3 rows and 3 columns. All cells have the same size.&quot;},{&quot;l&quot;:[[4,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;A loop makes nine buttons. The grid is filled row by row, from left to right.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;\&quot;\&quot; + i&lt;/code&gt; turns the number into text, because a button shows text.&quot;}]" data-win="pad"><pre class="run-file" hidden>JFrame f = new JFrame(&quot;Pad&quot;);
-f.setLayout(new GridLayout(3, 3));
-
-for (int i = 1; i &lt;= 9; i++) {
-    f.add(new JButton(&quot;&quot; + i));
-}
-f.setSize(240, 240);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a number pad (GridLayout)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;A grid with 3 rows and 3 columns. All cells have the same size.&quot;},{&quot;l&quot;:[[9,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;A loop makes nine buttons. The grid is filled row by row, from left to right.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;\&quot;\&quot; + i&lt;/code&gt; turns the number into text, because a button shows text.&quot;}]" data-win="pad"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 public class Main {
@@ -191,16 +162,7 @@ public class Main {
 });</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a polite button" aria-label="Example: a polite button" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a polite button</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window with one button. So far, clicking it does nothing.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;Give the button a listener. &lt;code&gt;e&lt;/code&gt; is the event: it knows what was clicked.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;This line does not run now. It runs later, when somebody clicks.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;The window is open, and the program waits for events. Try the button in the picture.&quot;}]" data-win="click"><pre class="run-file" hidden>JFrame f = new JFrame(&quot;Click&quot;);
-JButton b = new JButton(&quot;Click me&quot;);
-f.add(b);
-
-b.addActionListener(e -&gt; {
-    b.setText(&quot;Thank you!&quot;);
-});
-
-f.setSize(250, 130);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a polite button</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;A window with one button. So far, clicking it does nothing.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;Give the button a listener. &lt;code&gt;e&lt;/code&gt; is the event: it knows what was clicked.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;This line does not run now. It runs later, when somebody clicks.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:1,&quot;t&quot;:&quot;The window is open, and the program waits for events. Try the button in the picture.&quot;}]" data-win="click"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 public class Main {
@@ -219,18 +181,7 @@ public class Main {
 }</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">How often can the listener run?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Once for every click, as long as the window is open.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: which key was that?" aria-label="Example: which key was that?" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: which key was that?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;A key listener has three methods. &lt;code&gt;KeyAdapter&lt;/code&gt; writes all three as empty, so you only write the one you need.&quot;},{&quot;l&quot;:[[6,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;keyPressed&lt;/code&gt; runs each time a key goes down. The event &lt;code&gt;e&lt;/code&gt; knows which key.&quot;},{&quot;l&quot;:[[11,12]],&quot;o&quot;:1,&quot;t&quot;:&quot;Click the window in the picture, and then press a letter.&quot;}]" data-win="keys"><pre class="run-file" hidden>JFrame f = new JFrame(&quot;Keys&quot;);
-JLabel text = new JLabel(&quot;Press a key&quot;);
-f.add(text);
-
-f.addKeyListener(new KeyAdapter() {
-    public void keyPressed(KeyEvent e) {
-        char c = e.getKeyChar();
-        text.setText(&quot;You pressed &quot; + c);
-    }
-});
-f.setSize(250, 130);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: which key was that?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A key listener has three methods. &lt;code&gt;KeyAdapter&lt;/code&gt; writes all three as empty, so you only write the one you need.&quot;},{&quot;l&quot;:[[12,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;keyPressed&lt;/code&gt; runs each time a key goes down. The event &lt;code&gt;e&lt;/code&gt; knows which key.&quot;},{&quot;l&quot;:[[17,18]],&quot;o&quot;:1,&quot;t&quot;:&quot;Click the window in the picture, and then press a letter.&quot;}]" data-win="keys"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
@@ -259,24 +210,7 @@ g.drawLine(x1, y1, x2, y2);
 g.drawString(&quot;text&quot;, x, y);</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a smiling face" aria-label="Example: a smiling face" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: a smiling face</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A panel of your own. Swing calls &lt;code&gt;paintComponent&lt;/code&gt; when the panel must be drawn, and hands you the brush &lt;code&gt;g&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;First clean the paper.&quot;},{&quot;l&quot;:[[5,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;Yellow, then a circle: 50 from the left, 20 from the top, 120 wide and 120 high.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;Black for the two eyes. They are drawn later, so they lie on top of the face.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:3,&quot;t&quot;:&quot;An arc is a part of an oval. It starts at 200 degrees and goes 140 further: a smile.&quot;}]" data-win="face"><pre class="run-file" hidden>class Face extends JPanel {
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(Color.YELLOW);
-        g.fillOval(50, 20, 120, 120);
-        g.setColor(Color.BLACK);
-        g.fillOval(85, 60, 12, 12);
-        g.fillOval(123, 60, 12, 12);
-        g.drawArc(80, 65, 60, 50, 200, 140);
-    }
-}
-
-// in main
-JFrame f = new JFrame(&quot;Smile&quot;);
-f.add(new Face());
-f.setSize(240, 200);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: a smiling face</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;A panel of your own. Swing calls &lt;code&gt;paintComponent&lt;/code&gt; when the panel must be drawn, and hands you the brush &lt;code&gt;g&lt;/code&gt;.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;First clean the paper.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;Yellow, then a circle: 50 from the left, 20 from the top, 120 wide and 120 high.&quot;},{&quot;l&quot;:[[10,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;Black for the two eyes. They are drawn later, so they lie on top of the face.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:3,&quot;t&quot;:&quot;An arc is a part of an oval. It starts at 200 degrees and goes 140 further: a smile.&quot;}]" data-win="face"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 class Face extends JPanel {
@@ -299,7 +233,7 @@ public class Main {
         f.setSize(240, 200);
         f.setVisible(true);
     }
-}</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">What happens if lines 5 and 6 are moved below line 10?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The yellow circle covers the eyes and the smile.</div></details></div></div>
+}</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">What happens if lines 8 and 9 are moved below line 13?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The yellow circle covers the eyes and the smile.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="repaint() and the Event Dispatch Thread" aria-label="repaint() and the Event Dispatch Thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · the idea</p><h2>repaint() and the Event Dispatch Thread</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>A painter who works alone. You do not grab the brush. You say “please paint it again”, and the painter does it when it is the turn.</p></div><div class="ez-idea two"><ul class="pts"><li>Never call <code>paintComponent</code> yourself: call <code>repaint()</code> and Swing draws soon.</li><li>Swing work happens on one thread, the <b>Event Dispatch Thread</b> (EDT).</li><li>Start the GUI with <code>SwingUtilities.invokeLater(…)</code>.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">x = x + 20;     // 1. change the data
@@ -309,28 +243,8 @@ SwingUtilities.invokeLater(() -&gt; {
     // build the window here, on the EDT
 });</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: move the dot (repaint)" aria-label="Example: move the dot (repaint)" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: move the dot (repaint)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2],[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;The dot is drawn at the place that &lt;code&gt;x&lt;/code&gt; says. At the start that is 20.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:1,&quot;t&quot;:&quot;A click changes only a number. On the screen, nothing has moved yet.&quot;},{&quot;l&quot;:[[16,16]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;repaint()&lt;/code&gt; asks Swing for a new picture. Swing calls &lt;code&gt;paintComponent&lt;/code&gt;, which uses the new &lt;code&gt;x&lt;/code&gt;.&quot;},{&quot;l&quot;:[[18,21]],&quot;o&quot;:1,&quot;t&quot;:&quot;Try it: press the button in the picture.&quot;}]" data-win="dot"><pre class="run-file" hidden>class Dot extends JPanel {
-    int x = 20;
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(Color.BLUE);
-        g.fillOval(x, 30, 30, 30);
-    }
-}
-
-// in main
-JFrame f = new JFrame(&quot;Move&quot;);
-Dot dot = new Dot();
-JButton go = new JButton(&quot;Move&quot;);
-go.addActionListener(e -&gt; {
-    dot.x = dot.x + 20;
-    dot.repaint();
-});
-f.add(dot, BorderLayout.CENTER);
-f.add(go, BorderLayout.SOUTH);
-f.setSize(300, 160);
-f.setVisible(true);</pre><pre class="ez-full" hidden>import javax.swing.*;
+<section data-lv="1" class="slide " data-title="Example: move the dot (repaint)" aria-label="Example: move the dot (repaint)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: move the dot (repaint)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,5],[9,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;The dot is drawn at the place that &lt;code&gt;x&lt;/code&gt; says. At the start that is 20.&quot;},{&quot;l&quot;:[[18,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;A click changes only a number. On the screen, nothing has moved yet.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;repaint()&lt;/code&gt; asks Swing for a new picture. Swing calls &lt;code&gt;paintComponent&lt;/code&gt;, which uses the new &lt;code&gt;x&lt;/code&gt;.&quot;},{&quot;l&quot;:[[22,25]],&quot;o&quot;:1,&quot;t&quot;:&quot;Try it: press the button in the picture.&quot;}]" data-win="dot"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 class Dot extends JPanel {
@@ -356,19 +270,10 @@ public class Main {
         f.setSize(300, 160);
         f.setVisible(true);
     }
-}</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">Remove line 16. What do you see when you click?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Nothing moves, although <code>x</code> grows. The picture is old until something asks for a repaint.</div></details></div></div>
+}</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">Remove line 20. What do you see when you click?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Nothing moves, although <code>x</code> grows. The picture is old until something asks for a repaint.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: on which thread am I? (EDT)" aria-label="Example: on which thread am I? (EDT)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: on which thread am I? (EDT)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; is an ordinary thread, not the painter.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;invokeLater&lt;/code&gt; means: “Painter, please do this when you are free.”&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;This part runs on the EDT, where windows may be built and changed safely.&quot;}]"><pre class="run-file" hidden>import javax.swing.SwingUtilities;
-
-// in main
-boolean a = SwingUtilities.isEventDispatchThread();
-System.out.println(&quot;main is the EDT: &quot; + a);
-
-SwingUtilities.invokeLater(() -&gt; {
-    boolean b = SwingUtilities.isEventDispatchThread();
-    System.out.println(&quot;invokeLater is the EDT: &quot; + b);
-});</pre><pre class="ez-full" hidden>import javax.swing.SwingUtilities;
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: on which thread am I? (EDT)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; is an ordinary thread, not the painter.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;invokeLater&lt;/code&gt; means: “Painter, please do this when you are free.”&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;This part runs on the EDT, where windows may be built and changed safely.&quot;}]"><pre class="run-file" hidden>import javax.swing.SwingUtilities;
 
 public class Main {
     public static void main(String[] args) {

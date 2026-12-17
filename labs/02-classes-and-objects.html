@@ -81,23 +81,8 @@
 Student a = new Student();   // a real student
 a.name = &quot;Rahim&quot;;            // fill in a value</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: two students" aria-label="Example: two students" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: two students</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The class says: every student has a name and an id. There is no student yet, only the plan.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;new Student()&lt;/code&gt; builds one real student. From now on we call it &lt;code&gt;a&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;The dot means “of”. &lt;code&gt;a.name&lt;/code&gt; is the name of &lt;code&gt;a&lt;/code&gt;. Fill in both boxes.&quot;},{&quot;l&quot;:[[11,13]],&quot;o&quot;:0,&quot;t&quot;:&quot;A second &lt;code&gt;new&lt;/code&gt;, a second student, with its own name and id.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:2,&quot;t&quot;:&quot;Each object kept its own values.&quot;}]"><pre class="run-file" hidden>class Student {
-    String name;
-    int id;
-}
-
-// in main
-Student a = new Student();
-a.name = &quot;Rahim&quot;;
-a.id = 101;
-
-Student b = new Student();
-b.name = &quot;Karima&quot;;
-b.id = 102;
-
-System.out.println(a.name + &quot; &quot; + a.id);
-System.out.println(b.name + &quot; &quot; + b.id);</pre><pre class="ez-full" hidden>class Student {
+<section data-lv="1" class="slide " data-title="Example: two students" aria-label="Example: two students" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: two students</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The class says: every student has a name and an id. There is no student yet, only the plan.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The program itself starts here, in &lt;code&gt;main&lt;/code&gt;. It stands in a class of its own, called &lt;code&gt;Main&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;new Student()&lt;/code&gt; builds one real student. From now on we call it &lt;code&gt;a&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;The dot means “of”. &lt;code&gt;a.name&lt;/code&gt; is the name of &lt;code&gt;a&lt;/code&gt;. Fill in both boxes.&quot;},{&quot;l&quot;:[[12,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;A second &lt;code&gt;new&lt;/code&gt;, a second student, with its own name and id.&quot;},{&quot;l&quot;:[[16,17]],&quot;o&quot;:2,&quot;t&quot;:&quot;Each object kept its own values.&quot;}]"><pre class="run-file" hidden>class Student {
     String name;
     int id;
 }
@@ -116,7 +101,7 @@ public class Main {
         System.out.println(b.name + &quot; &quot; + b.id);
     }
 }</pre><pre class="ez-out" hidden>Rahim 101
-Karima 102</pre><div class="ez-ask"><p class="qq">Add <code>b.id = 200;</code> before line 15. What is <code>a.id</code> now?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Still 101. Changing <code>b</code> does not touch <code>a</code>.</div></details></div></div>
+Karima 102</pre><div class="ez-ask"><p class="qq">Add <code>b.id = 200;</code> before line 16. What is <code>a.id</code> now?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Still 101. Changing <code>b</code> does not touch <code>a</code>.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Fields, constructor and this" aria-label="Fields, constructor and this" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 2 of 6 · the idea</p><h2>Fields, constructor and this</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>An admission form. Nobody joins the university with an empty form: the details are filled in on the first day.</p></div><div class="ez-idea"><ul class="pts"><li><b>Fields</b> are the variables inside an object.</li><li>A <b>constructor</b> has the class name and no return type; it fills the fields when <code>new</code> runs.</li><li><code>this.title</code> is the field of this object; plain <code>title</code> is the value that just arrived.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">class Book {
@@ -128,20 +113,7 @@ Karima 102</pre><div class="ez-ask"><p class="qq">Add <code>b.id = 200;</code> b
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a book that is ready at once" aria-label="Example: a book that is ready at once" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a book that is ready at once</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[12,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;Start reading here. &lt;code&gt;new Book(…)&lt;/code&gt; sends two values to the constructor.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The constructor has the same name as the class and no return type. The values arrive as &lt;code&gt;title&lt;/code&gt; and &lt;code&gt;price&lt;/code&gt;.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two things are called &lt;code&gt;title&lt;/code&gt;. &lt;code&gt;this.title&lt;/code&gt; is the book’s own field, so the arriving title is copied into the book.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The same for the price.&quot;},{&quot;l&quot;:[[13,14]],&quot;o&quot;:2,&quot;t&quot;:&quot;The book was complete from its first moment.&quot;}]"><pre class="run-file" hidden>class Book {
-    String title;
-    double price;
-
-    Book(String title, double price) {
-        this.title = title;
-        this.price = price;
-    }
-}
-
-// in main
-Book b = new Book(&quot;Java Basics&quot;, 450.0);
-System.out.println(b.title);
-System.out.println(b.price + &quot; Tk&quot;);</pre><pre class="ez-full" hidden>class Book {
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a book that is ready at once</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[13,13]],&quot;o&quot;:0,&quot;t&quot;:&quot;Start reading here. &lt;code&gt;new Book(…)&lt;/code&gt; sends two values to the constructor.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The constructor has the same name as the class and no return type. The values arrive as &lt;code&gt;title&lt;/code&gt; and &lt;code&gt;price&lt;/code&gt;.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two things are called &lt;code&gt;title&lt;/code&gt;. &lt;code&gt;this.title&lt;/code&gt; is the book’s own field, so the arriving title is copied into the book.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The same for the price.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:2,&quot;t&quot;:&quot;The book was complete from its first moment.&quot;}]"><pre class="run-file" hidden>class Book {
     String title;
     double price;
 
@@ -169,22 +141,7 @@ int getSteps() {        // gives a number back
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a step counter" aria-label="Example: a step counter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a step counter</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[13,13]],&quot;o&quot;:0,&quot;t&quot;:&quot;One step counter, starting at 0.&quot;},{&quot;l&quot;:[[14,14],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Calling &lt;code&gt;s.walk(500)&lt;/code&gt; jumps into &lt;code&gt;walk&lt;/code&gt; with &lt;code&gt;n&lt;/code&gt; = 500. Now &lt;code&gt;steps&lt;/code&gt; is 500.&quot;},{&quot;l&quot;:[[15,15],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The same method with another number: 500 + 200 = 700.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;getSteps&lt;/code&gt; changes nothing. It &lt;code&gt;return&lt;/code&gt;s the number to whoever asked.&quot;},{&quot;l&quot;:[[16,16]],&quot;o&quot;:1,&quot;t&quot;:&quot;The returned 700 takes the place of &lt;code&gt;s.getSteps()&lt;/code&gt; and is printed.&quot;}]"><pre class="run-file" hidden>class StepCounter {
-    int steps = 0;
-
-    void walk(int n) {
-        steps = steps + n;
-    }
-    int getSteps() {
-        return steps;
-    }
-}
-
-// in main
-StepCounter s = new StepCounter();
-s.walk(500);
-s.walk(200);
-System.out.println(&quot;Steps: &quot; + s.getSteps());</pre><pre class="ez-full" hidden>class StepCounter {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a step counter</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[14,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;One step counter, starting at 0.&quot;},{&quot;l&quot;:[[15,15],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Calling &lt;code&gt;s.walk(500)&lt;/code&gt; jumps into &lt;code&gt;walk&lt;/code&gt; with &lt;code&gt;n&lt;/code&gt; = 500. Now &lt;code&gt;steps&lt;/code&gt; is 500.&quot;},{&quot;l&quot;:[[16,16],[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The same method with another number: 500 + 200 = 700.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;getSteps&lt;/code&gt; changes nothing. It &lt;code&gt;return&lt;/code&gt;s the number to whoever asked.&quot;},{&quot;l&quot;:[[17,17]],&quot;o&quot;:1,&quot;t&quot;:&quot;The returned 700 takes the place of &lt;code&gt;s.getSteps()&lt;/code&gt; and is printed.&quot;}]"><pre class="run-file" hidden>class StepCounter {
     int steps = 0;
 
     void walk(int n) {
@@ -215,24 +172,7 @@ public void setSpeed(int s) {   // setter: check, then change
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a fan with five speeds" aria-label="Example: a fan with five speeds" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a fan with five speeds</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;private&lt;/code&gt;: nobody outside this class can write &lt;code&gt;f.speed = 99&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The only way in is &lt;code&gt;setSpeed&lt;/code&gt;, and it checks: from 0 to 5 is fine, anything else is refused.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:1,&quot;t&quot;:&quot;3 passes the check, so the speed is 3.&quot;},{&quot;l&quot;:[[17,17]],&quot;o&quot;:2,&quot;t&quot;:&quot;99 does not pass. The fan says no.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:3,&quot;t&quot;:&quot;The speed is still 3. The object protected itself.&quot;}]"><pre class="run-file" hidden>class Fan {
-    private int speed = 0;
-
-    public void setSpeed(int s) {
-        if (s &gt;= 0 &amp;&amp; s &lt;= 5) speed = s;
-        else System.out.println(&quot;No speed &quot; + s);
-    }
-    public int getSpeed() {
-        return speed;
-    }
-}
-
-// in main
-Fan f = new Fan();
-f.setSpeed(3);
-System.out.println(&quot;Speed: &quot; + f.getSpeed());
-f.setSpeed(99);
-System.out.println(&quot;Speed: &quot; + f.getSpeed());</pre><pre class="ez-full" hidden>class Fan {
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a fan with five speeds</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;private&lt;/code&gt;: nobody outside this class can write &lt;code&gt;f.speed = 99&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The only way in is &lt;code&gt;setSpeed&lt;/code&gt;, and it checks: from 0 to 5 is fine, anything else is refused.&quot;},{&quot;l&quot;:[[16,17]],&quot;o&quot;:1,&quot;t&quot;:&quot;3 passes the check, so the speed is 3.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:2,&quot;t&quot;:&quot;99 does not pass. The fan says no.&quot;},{&quot;l&quot;:[[19,19]],&quot;o&quot;:3,&quot;t&quot;:&quot;The speed is still 3. The object protected itself.&quot;}]"><pre class="run-file" hidden>class Fan {
     private int speed = 0;
 
     public void setSpeed(int s) {
@@ -263,23 +203,8 @@ static int sold = 0;    // static: one for the class
 t.seat                  // ask an object
 Ticket.sold             // ask the class</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: counting tickets" aria-label="Example: counting tickets" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: counting tickets</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;static&lt;/code&gt;: there is one &lt;code&gt;sold&lt;/code&gt; number, however many tickets there are.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;No &lt;code&gt;static&lt;/code&gt;: every ticket has its own seat.&quot;},{&quot;l&quot;:[[12,12],[5,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;The first ticket gets seat 7, and &lt;code&gt;sold&lt;/code&gt; goes from 0 to 1.&quot;},{&quot;l&quot;:[[13,13],[5,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;The second gets seat 12. It uses the same counter, which is now 2.&quot;},{&quot;l&quot;:[[14,16]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two different seats, one shared count.&quot;}]"><pre class="run-file" hidden>class Ticket {
-    static int sold = 0;   // one for the class
-    int seat;              // one per ticket
-
-    Ticket(int seat) {
-        this.seat = seat;
-        sold = sold + 1;
-    }
-}
-
-// in main
-Ticket a = new Ticket(7);
-Ticket b = new Ticket(12);
-System.out.println(&quot;Seat &quot; + a.seat);
-System.out.println(&quot;Seat &quot; + b.seat);
-System.out.println(&quot;Sold: &quot; + Ticket.sold);</pre><pre class="ez-full" hidden>class Ticket {
+<section data-lv="1" class="slide " data-title="Example: counting tickets" aria-label="Example: counting tickets" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: counting tickets</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;static&lt;/code&gt;: there is one &lt;code&gt;sold&lt;/code&gt; number, however many tickets there are.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;No &lt;code&gt;static&lt;/code&gt;: every ticket has its own seat.&quot;},{&quot;l&quot;:[[13,13],[5,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;The first ticket gets seat 7, and &lt;code&gt;sold&lt;/code&gt; goes from 0 to 1.&quot;},{&quot;l&quot;:[[14,14],[5,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;The second gets seat 12. It uses the same counter, which is now 2.&quot;},{&quot;l&quot;:[[15,17]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two different seats, one shared count.&quot;}]"><pre class="run-file" hidden>class Ticket {
     static int sold = 0;   // one for the class
     int seat;              // one per ticket
 
@@ -307,17 +232,7 @@ House h2 = h1;            // same house, second name
 House h3 = null;          // no house</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: one house, two names" aria-label="Example: one house, two names" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: one house, two names</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;One &lt;code&gt;new&lt;/code&gt;, so one house. &lt;code&gt;h1&lt;/code&gt; holds its address.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;There is no &lt;code&gt;new&lt;/code&gt; here. Only the address is copied into &lt;code&gt;h2&lt;/code&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Go to the address in &lt;code&gt;h2&lt;/code&gt; and paint that house blue.&quot;},{&quot;l&quot;:[[10,11]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;h1&lt;/code&gt; leads to the same house, so it is blue too.&quot;}]"><pre class="run-file" hidden>class House {
-    String color = &quot;white&quot;;
-}
-
-// in main
-House h1 = new House();
-House h2 = h1;
-h2.color = &quot;blue&quot;;
-
-System.out.println(h1.color);
-System.out.println(h2.color);</pre><pre class="ez-full" hidden>class House {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: one house, two names</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;One &lt;code&gt;new&lt;/code&gt;, so one house. &lt;code&gt;h1&lt;/code&gt; holds its address.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;There is no &lt;code&gt;new&lt;/code&gt; here. Only the address is copied into &lt;code&gt;h2&lt;/code&gt;.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;Go to the address in &lt;code&gt;h2&lt;/code&gt; and paint that house blue.&quot;},{&quot;l&quot;:[[11,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;h1&lt;/code&gt; leads to the same house, so it is blue too.&quot;}]"><pre class="run-file" hidden>class House {
     String color = &quot;white&quot;;
 }
 
@@ -331,20 +246,10 @@ public class Main {
         System.out.println(h2.color);
     }
 }</pre><pre class="ez-out" hidden>blue
-blue</pre><div class="ez-ask"><p class="qq">Change line 7 to <code>House h2 = new House();</code>. What is printed?</p><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>white</code>, then <code>blue</code>. Now there are two houses, and only the second is painted.</div></details></div></div>
+blue</pre><div class="ez-ask"><p class="qq">Change line 8 to <code>House h2 = new House();</code>. What is printed?</p><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>white</code>, then <code>blue</code>. Now there are two houses, and only the second is painted.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the same object, or just alike?" aria-label="Example: the same object, or just alike?" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: the same object, or just alike?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two &lt;code&gt;new&lt;/code&gt;s, two houses. Both are white, so they look alike.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;c&lt;/code&gt; is a copy of the address in &lt;code&gt;a&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;==&lt;/code&gt; asks “is it the same house?”, not “do they look the same?”. &lt;code&gt;a&lt;/code&gt; and &lt;code&gt;b&lt;/code&gt; are two houses: false.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;a&lt;/code&gt; and &lt;code&gt;c&lt;/code&gt; lead to one house: true.&quot;}]"><pre class="run-file" hidden>class House {
-    String color = &quot;white&quot;;
-}
-
-// in main
-House a = new House();
-House b = new House();
-House c = a;
-
-System.out.println(a == b);
-System.out.println(a == c);</pre><pre class="ez-full" hidden>class House {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: the same object, or just alike?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[7,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two &lt;code&gt;new&lt;/code&gt;s, two houses. Both are white, so they look alike.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;c&lt;/code&gt; is a copy of the address in &lt;code&gt;a&lt;/code&gt;.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;==&lt;/code&gt; asks “is it the same house?”, not “do they look the same?”. &lt;code&gt;a&lt;/code&gt; and &lt;code&gt;b&lt;/code&gt; are two houses: false.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;a&lt;/code&gt; and &lt;code&gt;c&lt;/code&gt; lead to one house: true.&quot;}]"><pre class="run-file" hidden>class House {
     String color = &quot;white&quot;;
 }
 

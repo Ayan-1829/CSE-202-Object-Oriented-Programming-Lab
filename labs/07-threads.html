@@ -78,11 +78,7 @@
 t.getName();                       // its name</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: you already have one" aria-label="Example: you already have one" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: you already have one</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;Ask Java: which thread is running this line?&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;Its name is &lt;code&gt;main&lt;/code&gt;. Every program you have written so far ran on it.&quot;},{&quot;l&quot;:[[4,5]],&quot;o&quot;:3,&quot;t&quot;:&quot;One thread does one thing at a time: first the rice, and only then the plates.&quot;}]"><pre class="run-file" hidden>Thread t = Thread.currentThread();
-System.out.println(&quot;Running on: &quot; + t.getName());
-
-System.out.println(&quot;Cook the rice&quot;);
-System.out.println(&quot;Wash the plates&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: you already have one</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;Ask Java: which thread is running this line?&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Its name is &lt;code&gt;main&lt;/code&gt;. Every program you have written so far ran on it.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:3,&quot;t&quot;:&quot;One thread does one thing at a time: first the rice, and only then the plates.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         Thread t = Thread.currentThread();
         System.out.println(&quot;Running on: &quot; + t.getName());
@@ -101,20 +97,16 @@ Wash the plates</pre><div class="ez-ask"><p class="qq">With only one thread, can
  └─ shared memory (the objects)</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the number of your program" aria-label="Example: the number of your program" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: the number of your program</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;The computer gives every running program a number. You can find the same number in the Task Manager.&quot;},{&quot;l&quot;:[[4,5]],&quot;o&quot;:2,&quot;t&quot;:&quot;Inside that process there is one thread at the start: &lt;code&gt;main&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>long id = ProcessHandle.current().pid();
-System.out.println(&quot;Process number: &quot; + id);
-
-Thread t = Thread.currentThread();
-System.out.println(&quot;Its first thread: &quot; + t.getName());</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: the number of your program</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;The computer gives every running program a number. You can find the same number in the Task Manager.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;Inside that process there is one thread at the start: &lt;code&gt;main&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         long id = ProcessHandle.current().pid();
         System.out.println(&quot;Process number: &quot; + id);
 
         Thread t = Thread.currentThread();
-        System.out.println(&quot;Its first thread: &quot; + t.getName());
+        System.out.println(&quot;First thread: &quot; + t.getName());
     }
 }</pre><pre class="ez-out" hidden>Process number: 4821
-Its first thread: main</pre><p class="ez-note">The number is different on every run.</p><div class="ez-ask"><p class="qq">Run the program twice. Which line changes?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The first. Every run is a new process with a new number, but its first thread is always <code>main</code>.</div></details></div></div>
+First thread: main</pre><p class="ez-note">The number is different on every run.</p><div class="ez-ask"><p class="qq">Run the program twice. Which line of the output changes?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The first. Every run is a new process with a new number, but its first thread is always <code>main</code>.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Creating a thread" aria-label="Creating a thread" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 3 of 6 · the idea</p><h2>Creating a thread</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>Hiring a helper. You write down the job (<code>run</code>), and then you say “start!”.</p></div><div class="ez-idea two code"><ul class="pts"><li><b>Way 1</b>: extend <code>Thread</code> and override <code>run()</code>.</li><li><b>Way 2</b>: implement <code>Runnable</code> and pass it to <code>new Thread(…)</code>.</li><li>Way 2 leaves your class free to extend something else.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">class Job extends Thread {          // way 1
@@ -128,16 +120,7 @@ class Job implements Runnable {     // way 2
 new Thread(new Job()).start();</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: rice in the background (extends Thread)" aria-label="Example: rice in the background (extends Thread)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: rice in the background (extends Thread)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;Write the job inside &lt;code&gt;run&lt;/code&gt;. Nothing happens yet.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Make the helper. He is ready, but he has not started.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;start()&lt;/code&gt; sends him off. From here on, two threads are running.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; does not wait for him. It goes on at once.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:2,&quot;t&quot;:&quot;Meanwhile the new thread does its own work.&quot;}]"><pre class="run-file" hidden>class Rice extends Thread {
-    public void run() {
-        System.out.println(&quot;The rice is cooking&quot;);
-    }
-}
-
-// in main
-Rice rice = new Rice();
-rice.start();
-System.out.println(&quot;I am cutting onions&quot;);</pre><pre class="ez-full" hidden>class Rice extends Thread {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: rice in the background (extends Thread)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;Write the job inside &lt;code&gt;run&lt;/code&gt;. Nothing happens yet.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;Make the helper. He is ready, but he has not started.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;start()&lt;/code&gt; sends him off. From here on, two threads are running.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; does not wait for him. It goes on at once.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:2,&quot;t&quot;:&quot;Meanwhile the new thread does its own work.&quot;}]"><pre class="run-file" hidden>class Rice extends Thread {
     public void run() {
         System.out.println(&quot;The rice is cooking&quot;);
     }
@@ -153,16 +136,7 @@ public class Main {
 The rice is cooking</pre><p class="ez-note">Two threads run at once, so on your computer the order of the lines can be different.</p><div class="ez-ask"><p class="qq">Can “The rice is cooking” be printed first?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Yes. Both threads run at once, and nobody promises an order.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the job and the helper (implements Runnable)" aria-label="Example: the job and the helper (implements Runnable)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the job and the helper (implements Runnable)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;Runnable&lt;/code&gt; is an interface with one method, &lt;code&gt;run&lt;/code&gt;. Curry is only the job, not a thread.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;So we need two things: the job, and a thread to do it.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;The thread starts and runs the job it was given.&quot;}]"><pre class="run-file" hidden>class Curry implements Runnable {
-    public void run() {
-        System.out.println(&quot;The curry is cooking&quot;);
-    }
-}
-
-// in main
-Curry job = new Curry();
-Thread helper = new Thread(job);
-helper.start();</pre><pre class="ez-full" hidden>class Curry implements Runnable {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the job and the helper (implements Runnable)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;Runnable&lt;/code&gt; is an interface with one method, &lt;code&gt;run&lt;/code&gt;. Curry is only the job, not a thread.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;So we need two things: the job, and a thread to do it.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;The thread starts and runs the job it was given.&quot;}]"><pre class="run-file" hidden>class Curry implements Runnable {
     public void run() {
         System.out.println(&quot;The curry is cooking&quot;);
     }
@@ -177,34 +151,21 @@ public class Main {
 }</pre><pre class="ez-out" hidden>The curry is cooking</pre><div class="ez-ask"><p class="qq">Curry must also extend a class <code>Food</code>. Which way do you use, and why?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Way 2. A class can extend only one class, and <code>implements Runnable</code> leaves that place free.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a very short job (lambda)" aria-label="Example: a very short job (lambda)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a very short job (lambda)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;() -&amp;gt; { … }&lt;/code&gt; is a &lt;b&gt;lambda&lt;/b&gt;: a short way to write a Runnable when the job is small. Read it as “do this”.&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;These lines are the body of &lt;code&gt;run&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Start it like any other thread.&quot;}]"><pre class="run-file" hidden>Thread tea = new Thread(() -&gt; {
-    System.out.println(&quot;The tea is ready&quot;);
-});
-tea.start();</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a very short job (lambda)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;() -&amp;gt; { … }&lt;/code&gt; is a &lt;b&gt;lambda&lt;/b&gt;: a short way to write a Runnable when the job is small. Read it as “do this”.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;These lines are the body of &lt;code&gt;run&lt;/code&gt;.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;Start it like any other thread.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         Thread tea = new Thread(() -&gt; {
             System.out.println(&quot;The tea is ready&quot;);
         });
         tea.start();
     }
-}</pre><pre class="ez-out" hidden>The tea is ready</pre><div class="ez-ask"><p class="qq">What would be printed without line 4?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Nothing. The job is written, but nobody started it.</div></details></div></div>
+}</pre><pre class="ez-out" hidden>The tea is ready</pre><div class="ez-ask"><p class="qq">What would be printed without line 6?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Nothing. The job is written, but nobody started it.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="start() or run()?" aria-label="start() or run()?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 4 of 6 · the idea</p><h2>start() or run()?</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>You have a note that says “wash the car”. <code>start()</code>: give the note to a helper. <code>run()</code>: read the note and wash the car yourself.</p></div><div class="ez-idea"><ul class="pts"><li><code>start()</code> creates a new thread, which then calls <code>run()</code>.</li><li>Calling <code>run()</code> yourself is a normal method call on the same thread.</li><li>A thread can be started only once.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">t.start();   // a new thread does the job
 t.run();     // no new thread: you do it yourself</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: who is doing the work?" aria-label="Example: who is doing the work?" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: who is doing the work?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The job prints the name of the thread that does it.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;A plain method call. &lt;code&gt;main&lt;/code&gt; does the work itself.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:2,&quot;t&quot;:&quot;Now a new thread is made. Java calls it &lt;code&gt;Thread-0&lt;/code&gt;, and it does the work.&quot;}]"><pre class="run-file" hidden>class Wash extends Thread {
-    public void run() {
-        Thread me = Thread.currentThread();
-        System.out.println(&quot;Done by &quot; + me.getName());
-    }
-}
-
-// in main
-Wash w = new Wash();
-w.run();
-w.start();</pre><pre class="ez-full" hidden>class Wash extends Thread {
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: who is doing the work?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The job prints the name of the thread that does it.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;A plain method call. &lt;code&gt;main&lt;/code&gt; does the work itself.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:2,&quot;t&quot;:&quot;Now a new thread is made. Java calls it &lt;code&gt;Thread-0&lt;/code&gt;, and it does the work.&quot;}]"><pre class="run-file" hidden>class Wash extends Thread {
     public void run() {
         Thread me = Thread.currentThread();
         System.out.println(&quot;Done by &quot; + me.getName());
@@ -232,24 +193,7 @@ t.getState()       // ask a thread for its state</pre></div></div>
 <p class="kicker">Topic 5 of 6 · the idea</p><h2>The six thread states</h2><div class="scrollx"><table class="doc"><thead><tr><th>State</th><th>What it means</th><th>Like a student who…</th></tr></thead><tbody><tr><td>NEW</td><td>created, not started yet</td><td>has enrolled, but classes have not begun</td></tr><tr><td>RUNNABLE</td><td>running, or ready and waiting for its turn</td><td>is studying</td></tr><tr><td>BLOCKED</td><td>waiting for a lock that another thread holds</td><td>waits outside a locked lab</td></tr><tr><td>WAITING</td><td>waiting for another thread, with no time limit</td><td>waits for a friend to call</td></tr><tr><td>TIMED_WAITING</td><td>waiting for a set time, as in sleep()</td><td>naps with an alarm set</td></tr><tr><td>TERMINATED</td><td>run() has finished</td><td>has graduated</td></tr></tbody></table></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: watch a thread take a nap" aria-label="Example: watch a thread take a nap" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: watch a thread take a nap</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[10,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;Created but not started: &lt;code&gt;NEW&lt;/code&gt;.&quot;},{&quot;l&quot;:[[13,14]],&quot;o&quot;:1,&quot;t&quot;:&quot;Start it, and give it a moment to fall asleep.&quot;},{&quot;l&quot;:[[15,15],[4,4]],&quot;o&quot;:2,&quot;t&quot;:&quot;It is inside &lt;code&gt;sleep(500)&lt;/code&gt;, waiting for a known time: &lt;code&gt;TIMED_WAITING&lt;/code&gt;.&quot;},{&quot;l&quot;:[[17,18]],&quot;o&quot;:3,&quot;t&quot;:&quot;&lt;code&gt;join()&lt;/code&gt; waits until it is finished. Now it is &lt;code&gt;TERMINATED&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>class Nap extends Thread {
-    public void run() {
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) { }
-    }
-}
-
-// in main
-Nap n = new Nap();
-System.out.println(n.getState());
-
-n.start();
-Thread.sleep(100);
-System.out.println(n.getState());
-
-n.join();
-System.out.println(n.getState());</pre><pre class="ez-full" hidden>class Nap extends Thread {
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: watch a thread take a nap</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[11,12]],&quot;o&quot;:1,&quot;t&quot;:&quot;Created but not started: &lt;code&gt;NEW&lt;/code&gt;.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:1,&quot;t&quot;:&quot;Start it, and give it a moment to fall asleep.&quot;},{&quot;l&quot;:[[16,16],[4,4]],&quot;o&quot;:2,&quot;t&quot;:&quot;It is inside &lt;code&gt;sleep(500)&lt;/code&gt;, waiting for a known time: &lt;code&gt;TIMED_WAITING&lt;/code&gt;.&quot;},{&quot;l&quot;:[[18,19]],&quot;o&quot;:3,&quot;t&quot;:&quot;&lt;code&gt;join()&lt;/code&gt; waits until it is finished. Now it is &lt;code&gt;TERMINATED&lt;/code&gt;.&quot;}]"><pre class="run-file" hidden>class Nap extends Thread {
     public void run() {
         try {
             Thread.sleep(500);
@@ -278,9 +222,7 @@ TERMINATED</pre><div class="ez-ask"><p class="qq">A thread is <code>TERMINATED</
 t.join();             // wait here until t is finished</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a traffic light (sleep)" aria-label="Example: a traffic light (sleep)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: a traffic light (sleep)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:1,&quot;t&quot;:&quot;The first line is printed.&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;The thread that runs this line, &lt;code&gt;main&lt;/code&gt;, rests for 2000 milliseconds. That is 2 seconds.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:2,&quot;t&quot;:&quot;Then it wakes up and goes on.&quot;}]"><pre class="run-file" hidden>System.out.println(&quot;Red: stop&quot;);
-Thread.sleep(2000);
-System.out.println(&quot;Green: go&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: a traffic light (sleep)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:1,&quot;t&quot;:&quot;The first message is printed.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;The thread that runs this line, &lt;code&gt;main&lt;/code&gt;, rests for 2000 milliseconds. That is 2 seconds.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:2,&quot;t&quot;:&quot;Then it wakes up and goes on.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) throws Exception {
         System.out.println(&quot;Red: stop&quot;);
         Thread.sleep(2000);
@@ -290,18 +232,7 @@ System.out.println(&quot;Green: go&quot;);</pre><pre class="ez-full" hidden>publ
 Green: go</pre><div class="ez-ask"><p class="qq">How do you wait half a second?</p><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>Thread.sleep(500);</code></div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: dinner after cooking (join)" aria-label="Example: dinner after cooking (join)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: dinner after cooking (join)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[9,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;The cook starts working in his own thread.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; stops here and waits until the cook’s &lt;code&gt;run()&lt;/code&gt; is over.&quot;},{&quot;l&quot;:[[3,4]],&quot;o&quot;:2,&quot;t&quot;:&quot;The cook finishes both steps.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:3,&quot;t&quot;:&quot;Only now does &lt;code&gt;main&lt;/code&gt; go on. Dinner always comes last.&quot;}]"><pre class="run-file" hidden>class Cook extends Thread {
-    public void run() {
-        System.out.println(&quot;Cooking...&quot;);
-        System.out.println(&quot;Cooking is done&quot;);
-    }
-}
-
-// in main
-Cook cook = new Cook();
-cook.start();
-cook.join();
-System.out.println(&quot;Dinner time!&quot;);</pre><pre class="ez-full" hidden>class Cook extends Thread {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: dinner after cooking (join)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[10,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;The cook starts working in his own thread.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; stops here and waits until the cook’s &lt;code&gt;run()&lt;/code&gt; is over.&quot;},{&quot;l&quot;:[[3,4]],&quot;o&quot;:2,&quot;t&quot;:&quot;The cook finishes both steps.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:3,&quot;t&quot;:&quot;Only now does &lt;code&gt;main&lt;/code&gt; go on. Dinner always comes last.&quot;}]"><pre class="run-file" hidden>class Cook extends Thread {
     public void run() {
         System.out.println(&quot;Cooking...&quot;);
         System.out.println(&quot;Cooking is done&quot;);
@@ -317,7 +248,7 @@ public class Main {
     }
 }</pre><pre class="ez-out" hidden>Cooking...
 Cooking is done
-Dinner time!</pre><div class="ez-ask"><p class="qq">Remove line 11. What could go wrong?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">“Dinner time!” may be printed before the cooking is done.</div></details></div></div>
+Dinner time!</pre><div class="ez-ask"><p class="qq">Remove line 12. What could go wrong?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">“Dinner time!” may be printed before the cooking is done.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Quick check" aria-label="Quick check" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Chapter 7 of 10</p><h2>Quick check</h2><p class="muted">Easy questions on everything so far. Answer first, then open the answer.</p><div class="ez-check"><div class="ex"><div class="qq">Which method holds the work of a thread, and which one sets it going?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>run()</code> holds the work, <code>start()</code> sets it going.</div></details></div><div class="ex"><div class="qq">Two threads print one line each. Which line comes first?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">You cannot know. The order can change on every run.</div></details></div><div class="ex"><div class="qq">What is the state of a thread before <code>start()</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>NEW</code>.</div></details></div><div class="ex"><div class="qq"><code>main</code> must use a result that thread <code>t</code> works out. What does it call first?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>t.join()</code>, so that the result is ready.</div></details></div></div>

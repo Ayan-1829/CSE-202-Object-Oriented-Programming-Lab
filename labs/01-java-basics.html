@@ -98,11 +98,6 @@
         System.out.println(&quot;Hello, Java!&quot;);
         System.out.println(&quot;I study at GUB.&quot;);
     }
-}</pre><pre class="ez-full" hidden>public class Hello {
-    public static void main(String[] args) {
-        System.out.println(&quot;Hello, Java!&quot;);
-        System.out.println(&quot;I study at GUB.&quot;);
-    }
 }</pre><pre class="ez-out" hidden>Hello, Java!
 I study at GUB.</pre><div class="ez-ask"><p class="qq">Add a third line that prints your own name. How does that line end?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">With a semicolon: <code>System.out.println("Rahim");</code></div></details></div></div>
 </div></section>
@@ -130,13 +125,7 @@ String name = &quot;Rahim&quot;;   // text</pre></div></div>
 <p class="kicker">Topic 2 of 6 · the idea</p><h2>The eight primitive types</h2><div class="scrollx"><table class="doc"><thead><tr><th>Type</th><th>Holds</th><th>Example</th></tr></thead><tbody><tr><td>byte</td><td>very small whole numbers, up to 127</td><td><code>byte floor = 5;</code></td></tr><tr><td>short</td><td>small whole numbers, up to 32 767</td><td><code>short year = 2026;</code></td></tr><tr><td>int</td><td>whole numbers, the usual choice</td><td><code>int age = 20;</code></td></tr><tr><td>long</td><td>very big whole numbers, with an L at the end</td><td><code>long people = 8000000000L;</code></td></tr><tr><td>float</td><td>decimals, less exact, with an f at the end</td><td><code>float height = 5.6f;</code></td></tr><tr><td>double</td><td>decimals, the usual choice</td><td><code>double cgpa = 3.75;</code></td></tr><tr><td>char</td><td>one character</td><td><code>char section = 'A';</code></td></tr><tr><td>boolean</td><td>true or false</td><td><code>boolean present = true;</code></td></tr></tbody></table></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a student’s details" aria-label="Example: a student’s details" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a student’s details</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;Make a box called &lt;code&gt;name&lt;/code&gt; that holds text, and put &lt;code&gt;\&quot;Rahim\&quot;&lt;/code&gt; in it.&quot;},{&quot;l&quot;:[[2,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;age&lt;/code&gt; holds a whole number, &lt;code&gt;cgpa&lt;/code&gt; a number with a decimal point.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;No quotes around &lt;code&gt;name&lt;/code&gt;: Java prints what is &lt;b&gt;in&lt;/b&gt; the box, not the word “name”.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;+&lt;/code&gt; joins text and values into one line.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:3,&quot;t&quot;:&quot;Text in quotes is printed as it is; &lt;code&gt;cgpa&lt;/code&gt; is replaced by its value.&quot;}]"><pre class="run-file" hidden>String name = &quot;Rahim&quot;;
-int age = 20;
-double cgpa = 3.75;
-
-System.out.println(name);
-System.out.println(name + &quot; is &quot; + age);
-System.out.println(&quot;CGPA: &quot; + cgpa);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a student’s details</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;Every program in this chapter begins like this: a class, and &lt;code&gt;main&lt;/code&gt; inside it. Your own code goes between the braces of &lt;code&gt;main&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;Make a box called &lt;code&gt;name&lt;/code&gt; that holds text, and put &lt;code&gt;\&quot;Rahim\&quot;&lt;/code&gt; in it.&quot;},{&quot;l&quot;:[[4,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;age&lt;/code&gt; holds a whole number, &lt;code&gt;cgpa&lt;/code&gt; a number with a decimal point.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;No quotes around &lt;code&gt;name&lt;/code&gt;: Java prints what is &lt;b&gt;in&lt;/b&gt; the box, not the word “name”.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;+&lt;/code&gt; joins text and values into one line.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:3,&quot;t&quot;:&quot;Text in quotes is printed as it is; &lt;code&gt;cgpa&lt;/code&gt; is replaced by its value.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         String name = &quot;Rahim&quot;;
         int age = 20;
@@ -148,17 +137,10 @@ System.out.println(&quot;CGPA: &quot; + cgpa);</pre><pre class="ez-full" hidden>
     }
 }</pre><pre class="ez-out" hidden>Rahim
 Rahim is 20
-CGPA: 3.75</pre><div class="ez-ask"><p class="qq">What does <code>System.out.println("age");</code> print?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The word <code>age</code>. With quotes it is text, not the variable.</div></details></div></div><p class="note-line">The small program uses only the lines shown. “Copy program” gives you the whole file, ready to run.</p>
+CGPA: 3.75</pre><div class="ez-ask"><p class="qq">What does <code>System.out.println("age");</code> print?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The word <code>age</code>. With quotes it is text, not the variable.</div></details></div></div><p class="note-line">This is a whole program. “Copy program” copies all of it, ready to run.</p>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a value can change" aria-label="Example: a value can change" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a value can change</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;You start the day with 100 Tk.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Read it from right to left. First work out &lt;code&gt;money - 30&lt;/code&gt;, which is 70. Then put 70 back in the same box.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:2,&quot;t&quot;:&quot;The old 100 is gone. The box holds 70 now.&quot;},{&quot;l&quot;:[[7,8]],&quot;o&quot;:3,&quot;t&quot;:&quot;70 + 50 is 120. There is no &lt;code&gt;int&lt;/code&gt; in front this time: the box already exists.&quot;}]"><pre class="run-file" hidden>int money = 100;
-System.out.println(money);
-
-money = money - 30;      // bus fare
-System.out.println(money);
-
-money = money + 50;      // a friend pays you back
-System.out.println(money);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: a value can change</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;You start the day with 100 Tk.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;Read it from right to left. First work out &lt;code&gt;money - 30&lt;/code&gt;, which is 70. Then put 70 back in the same box.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;The old 100 is gone. The box holds 70 now.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:3,&quot;t&quot;:&quot;70 + 50 is 120. There is no &lt;code&gt;int&lt;/code&gt; in front this time: the box already exists.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int money = 100;
         System.out.println(money);
@@ -178,13 +160,7 @@ System.out.println(money);</pre><pre class="ez-full" hidden>public class Main {
 int i = (int) 9.8;     // 9, the .8 is cut off</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a price without the paisa" aria-label="Example: a price without the paisa" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a price without the paisa</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;price&lt;/code&gt; is a &lt;code&gt;double&lt;/code&gt;, so it can keep the .75.&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;An &lt;code&gt;int&lt;/code&gt; has no room for a fraction. &lt;code&gt;(int)&lt;/code&gt; tells Java: “I know, cut it off.” This is &lt;b&gt;narrowing&lt;/b&gt;.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:1,&quot;t&quot;:&quot;It prints 99, not 100. A cast cuts, it does not round.&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;The other way needs no cast: 87 fits in a &lt;code&gt;double&lt;/code&gt; and becomes 87.0. This is &lt;b&gt;widening&lt;/b&gt;.&quot;}]"><pre class="run-file" hidden>double price = 99.75;
-int taka = (int) price;
-System.out.println(taka);
-
-int marks = 87;
-double m = marks;
-System.out.println(m);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: a price without the paisa</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;price&lt;/code&gt; is a &lt;code&gt;double&lt;/code&gt;, so it can keep the .75.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;An &lt;code&gt;int&lt;/code&gt; has no room for a fraction. &lt;code&gt;(int)&lt;/code&gt; tells Java: “I know, cut it off.” This is &lt;b&gt;narrowing&lt;/b&gt;.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;It prints 99, not 100. A cast cuts, it does not round.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;The other way needs no cast: 87 fits in a &lt;code&gt;double&lt;/code&gt; and becomes 87.0. This is &lt;b&gt;widening&lt;/b&gt;.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         double price = 99.75;
         int taka = (int) price;
@@ -195,14 +171,10 @@ System.out.println(m);</pre><pre class="ez-full" hidden>public class Main {
         System.out.println(m);
     }
 }</pre><pre class="ez-out" hidden>99
-87.0</pre><div class="ez-ask"><p class="qq">Remove <code>(int)</code> from line 2. What happens?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The program does not compile. Java will not throw away part of a number unless you ask for it.</div></details></div></div>
+87.0</pre><div class="ez-ask"><p class="qq">Remove <code>(int)</code> from line 4. What happens?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">The program does not compile. Java will not throw away part of a number unless you ask for it.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the average that goes wrong" aria-label="Example: the average that goes wrong" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the average that goes wrong</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two whole numbers. The average should be 3.5.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;An &lt;code&gt;int&lt;/code&gt; divided by an &lt;code&gt;int&lt;/code&gt; gives an &lt;code&gt;int&lt;/code&gt;, so the .5 is lost and 3 is printed.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;(double) total&lt;/code&gt; is 7.0. Now one side is a decimal, so the answer is a decimal: 3.5.&quot;}]"><pre class="run-file" hidden>int total = 7;
-int subjects = 2;
-
-System.out.println(total / subjects);
-System.out.println((double) total / subjects);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the average that goes wrong</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two whole numbers. The average should be 3.5.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;An &lt;code&gt;int&lt;/code&gt; divided by an &lt;code&gt;int&lt;/code&gt; gives an &lt;code&gt;int&lt;/code&gt;, so the .5 is lost and 3 is printed.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;code&gt;(double) total&lt;/code&gt; is 7.0. Now one side is a decimal, so the answer is a decimal: 3.5.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int total = 7;
         int subjects = 2;
@@ -221,14 +193,7 @@ System.out.println((double) total / subjects);</pre><pre class="ez-full" hidden>
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: pass or fail" aria-label="Example: pass or fail" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: pass or fail</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;The student got 35.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;&amp;gt;=&lt;/code&gt; means “at least”. Is 35 at least 40? No, so the condition is &lt;code&gt;false&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;This line is skipped.&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;The &lt;code&gt;else&lt;/code&gt; part runs instead, and prints Fail.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;This line is after the braces, so it runs every time, pass or fail.&quot;}]"><pre class="run-file" hidden>int marks = 35;
-
-if (marks &gt;= 40) {
-    System.out.println(&quot;Pass&quot;);
-} else {
-    System.out.println(&quot;Fail&quot;);
-}
-System.out.println(&quot;Done&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: pass or fail</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;The student got 35.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;&amp;gt;=&lt;/code&gt; means “at least”. Is 35 at least 40? No, so the condition is &lt;code&gt;false&lt;/code&gt;.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;This line is skipped.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;The &lt;code&gt;else&lt;/code&gt; part runs instead, and prints Fail.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;This line is after the braces, so it runs every time, pass or fail.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int marks = 35;
 
@@ -243,17 +208,7 @@ System.out.println(&quot;Done&quot;);</pre><pre class="ez-full" hidden>public cl
 Done</pre><div class="ez-ask"><p class="qq">Change <code>marks</code> to 40. What is printed?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Pass, then Done. 40 is “at least 40”, so the condition is true.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a grade from marks" aria-label="Example: a grade from marks" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a grade from marks</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;Java asks from the top. Is 72 at least 80? No. Go to the next question.&quot;},{&quot;l&quot;:[[5,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;Is 72 at least 70? Yes, so it prints Grade A.&quot;},{&quot;l&quot;:[[7,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;72 is also at least 60, but Java has already found its branch, so the rest is skipped.&quot;}]"><pre class="run-file" hidden>int marks = 72;
-
-if (marks &gt;= 80) {
-    System.out.println(&quot;Grade A+&quot;);
-} else if (marks &gt;= 70) {
-    System.out.println(&quot;Grade A&quot;);
-} else if (marks &gt;= 60) {
-    System.out.println(&quot;Grade A-&quot;);
-} else {
-    System.out.println(&quot;Keep trying&quot;);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: a grade from marks</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;Java asks from the top. Is 72 at least 80? No. Go to the next question.&quot;},{&quot;l&quot;:[[7,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;Is 72 at least 70? Yes, so it prints Grade A.&quot;},{&quot;l&quot;:[[9,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;72 is also at least 60, but Java has already found its branch, so the rest is skipped.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int marks = 72;
 
@@ -281,22 +236,8 @@ if (marks &gt;= 80) {
         // runs for anything else
 }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: the day of the week" aria-label="Example: the day of the week" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: the day of the week</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1],[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;switch&lt;/code&gt; looks at the value of &lt;code&gt;day&lt;/code&gt;, which is 2.&quot;},{&quot;l&quot;:[[7,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;It jumps straight to &lt;code&gt;case 2&lt;/code&gt; and prints Sunday. The lines of &lt;code&gt;case 1&lt;/code&gt; are skipped.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;break&lt;/code&gt; means “finished”: leave the switch.&quot;},{&quot;l&quot;:[[13,14]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;default&lt;/code&gt; is for every value that has no case, such as 9.&quot;}]"><pre class="run-file" hidden>int day = 2;
-
-switch (day) {
-    case 1:
-        System.out.println(&quot;Saturday&quot;);
-        break;
-    case 2:
-        System.out.println(&quot;Sunday&quot;);
-        break;
-    case 3:
-        System.out.println(&quot;Monday&quot;);
-        break;
-    default:
-        System.out.println(&quot;Another day&quot;);
-}</pre><pre class="ez-full" hidden>public class Main {
+<section data-lv="1" class="slide " data-title="Example: the day of the week" aria-label="Example: the day of the week" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: the day of the week</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3],[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;switch&lt;/code&gt; looks at the value of &lt;code&gt;day&lt;/code&gt;, which is 2.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;It jumps straight to &lt;code&gt;case 2&lt;/code&gt; and prints Sunday. The lines of &lt;code&gt;case 1&lt;/code&gt; are skipped.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;break&lt;/code&gt; means “finished”: leave the switch.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;default&lt;/code&gt; is for every value that has no case, such as 9.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int day = 2;
 
@@ -317,17 +258,7 @@ switch (day) {
 }</pre><pre class="ez-out" hidden>Sunday</pre><div class="ez-ask"><p class="qq">What is printed when <code>day</code> is 7?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Another day. There is no <code>case 7</code>, so <code>default</code> runs.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a forgotten break" aria-label="Example: a forgotten break" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: a forgotten break</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;floor&lt;/code&gt; is 1, so it jumps to &lt;code&gt;case 1&lt;/code&gt; and prints Library.&quot;},{&quot;l&quot;:[[6,7]],&quot;o&quot;:2,&quot;t&quot;:&quot;There is no &lt;code&gt;break&lt;/code&gt;, so Java keeps going into &lt;code&gt;case 2&lt;/code&gt; and prints Lab as well. This is &lt;b&gt;fall-through&lt;/b&gt;.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;Here is a &lt;code&gt;break&lt;/code&gt; at last, so Roof is not printed.&quot;}]"><pre class="run-file" hidden>int floor = 1;
-
-switch (floor) {
-    case 1:
-        System.out.println(&quot;Library&quot;);
-    case 2:
-        System.out.println(&quot;Lab&quot;);
-        break;
-    default:
-        System.out.println(&quot;Roof&quot;);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: a forgotten break</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;floor&lt;/code&gt; is 1, so it jumps to &lt;code&gt;case 1&lt;/code&gt; and prints Library.&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;There is no &lt;code&gt;break&lt;/code&gt;, so Java keeps going into &lt;code&gt;case 2&lt;/code&gt; and prints Lab as well. This is &lt;b&gt;fall-through&lt;/b&gt;.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;Here is a &lt;code&gt;break&lt;/code&gt; at last, so Roof is not printed.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int floor = 1;
 
@@ -342,7 +273,7 @@ switch (floor) {
         }
     }
 }</pre><pre class="ez-out" hidden>Library
-Lab</pre><div class="ez-ask"><p class="qq">Where do you put a <code>break</code> so that floor 1 prints only Library?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">On a new line after line 5, at the end of <code>case 1</code>.</div></details></div></div>
+Lab</pre><div class="ez-ask"><p class="qq">Where do you put a <code>break</code> so that floor 1 prints only Library?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">On a new line after line 7, at the end of <code>case 1</code>.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Loops" aria-label="Loops" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 6 of 6 · the idea</p><h2>Loops</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>Climbing stairs: the same step, again and again, until you are at the top.</p></div><div class="ez-idea two"><ul class="pts"><li><code>for</code>: use it when you know how many times.</li><li><code>while</code>: repeat as long as a condition is true. It tests first.</li><li><code>do-while</code>: the same, but it tests after, so it runs at least once.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">for (int i = 1; i &lt;= 5; i++) {
@@ -356,10 +287,7 @@ do {
 } while (condition);</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the 5 times table (for)" aria-label="Example: the 5 times table (for)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: the 5 times table (for)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three parts, split by semicolons. Start: &lt;code&gt;i&lt;/code&gt; is 1. Test: go on while &lt;code&gt;i&lt;/code&gt; is at most 5. Update: &lt;code&gt;i++&lt;/code&gt; adds 1 after each round.&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;Round 1: &lt;code&gt;i&lt;/code&gt; is 1, so it prints &lt;code&gt;5 x 1 = 5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[1,3]],&quot;o&quot;:5,&quot;t&quot;:&quot;Then &lt;code&gt;i&lt;/code&gt; becomes 2, 3, 4 and 5, and the same line prints a new row each time.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:6,&quot;t&quot;:&quot;Now &lt;code&gt;i&lt;/code&gt; is 6. The test fails, the loop ends, and the program goes on.&quot;}]"><pre class="run-file" hidden>for (int i = 1; i &lt;= 5; i++) {
-    System.out.println(&quot;5 x &quot; + i + &quot; = &quot; + 5 * i);
-}
-System.out.println(&quot;The end&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: the 5 times table (for)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;Three parts, split by semicolons. Start: &lt;code&gt;i&lt;/code&gt; is 1. Test: go on while &lt;code&gt;i&lt;/code&gt; is at most 5. Update: &lt;code&gt;i++&lt;/code&gt; adds 1 after each round.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;Round 1: &lt;code&gt;i&lt;/code&gt; is 1, so it prints &lt;code&gt;5 x 1 = 5&lt;/code&gt;.&quot;},{&quot;l&quot;:[[3,5]],&quot;o&quot;:5,&quot;t&quot;:&quot;Then &lt;code&gt;i&lt;/code&gt; becomes 2, 3, 4 and 5, and the same line prints a new row each time.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:6,&quot;t&quot;:&quot;Now &lt;code&gt;i&lt;/code&gt; is 6. The test fails, the loop ends, and the program goes on.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         for (int i = 1; i &lt;= 5; i++) {
             System.out.println(&quot;5 x &quot; + i + &quot; = &quot; + 5 * i);
@@ -374,15 +302,7 @@ System.out.println(&quot;The end&quot;);</pre><pre class="ez-full" hidden>public
 The end</pre><div class="ez-ask"><p class="qq">How do you print ten rows instead of five?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Change the test to <code>i &lt;= 10</code>.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: how many bus rides? (while)" aria-label="Example: how many bus rides? (while)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: how many bus rides? (while)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;You have 100 Tk, and one ride costs 30. We do not know how many rides that gives, so we use &lt;code&gt;while&lt;/code&gt;.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;Before every round, Java asks: is there enough money for one more ride?&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;Yes. Pay 30, count the ride, and print: 70 is left.&quot;},{&quot;l&quot;:[[4,8]],&quot;o&quot;:3,&quot;t&quot;:&quot;Again with 70, and again with 40. Now 10 is left, 10 is less than 30, and the loop stops.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:4,&quot;t&quot;:&quot;After the loop, the program goes on.&quot;}]"><pre class="run-file" hidden>int money = 100;
-int rides = 0;
-
-while (money &gt;= 30) {
-    money = money - 30;
-    rides = rides + 1;
-    System.out.println(&quot;Ride &quot; + rides + &quot;, left &quot; + money);
-}
-System.out.println(&quot;Walk home&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: how many bus rides? (while)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;You have 100 Tk, and one ride costs 30. We do not know how many rides that gives, so we use &lt;code&gt;while&lt;/code&gt;.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Before every round, Java asks: is there enough money for one more ride?&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;Yes. Pay 30, count the ride, and print: 70 is left.&quot;},{&quot;l&quot;:[[6,10]],&quot;o&quot;:3,&quot;t&quot;:&quot;Again with 70, and again with 40. Now 10 is left, 10 is less than 30, and the loop stops.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:4,&quot;t&quot;:&quot;After the loop, the program goes on and prints the answer: 3 rides.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int money = 100;
         int rides = 0;
@@ -390,24 +310,17 @@ System.out.println(&quot;Walk home&quot;);</pre><pre class="ez-full" hidden>publ
         while (money &gt;= 30) {
             money = money - 30;
             rides = rides + 1;
-            System.out.println(&quot;Ride &quot; + rides + &quot;, left &quot; + money);
+            System.out.println(&quot;Money left: &quot; + money);
         }
-        System.out.println(&quot;Walk home&quot;);
+        System.out.println(&quot;Rides: &quot; + rides);
     }
-}</pre><pre class="ez-out" hidden>Ride 1, left 70
-Ride 2, left 40
-Ride 3, left 10
-Walk home</pre><div class="ez-ask"><p class="qq">What is printed if you start with 20 Tk?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Only <code>Walk home</code>. <code>while</code> tests first, so the body never runs.</div></details></div></div>
+}</pre><pre class="ez-out" hidden>Money left: 70
+Money left: 40
+Money left: 10
+Rides: 3</pre><div class="ez-ask"><p class="qq">What is printed if you start with 20 Tk?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Only <code>Rides: 0</code>. <code>while</code> tests first, so the body never runs.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: taste it at least once (do-while)" aria-label="Example: taste it at least once (do-while)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: taste it at least once (do-while)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;do&lt;/code&gt; runs the body first, with no question asked: one spoon of sugar.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;Only now is the test done: is 1 less than 3? Yes, so go round again.&quot;},{&quot;l&quot;:[[3,6]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two more rounds. 3 is not less than 3, so the loop ends.&quot;},{&quot;l&quot;:[[6,6],[8,8]],&quot;o&quot;:4,&quot;t&quot;:&quot;After the loop the program goes on. Look at the semicolon at the end of line 6: a &lt;code&gt;do-while&lt;/code&gt; needs it.&quot;}]"><pre class="run-file" hidden>int spoons = 0;
-
-do {
-    spoons = spoons + 1;
-    System.out.println(&quot;Sugar: &quot; + spoons);
-} while (spoons &lt; 3);
-
-System.out.println(&quot;Sweet enough&quot;);</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: taste it at least once (do-while)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;do&lt;/code&gt; runs the body first, with no question asked: one spoon of sugar.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;Only now is the test done: is 1 less than 3? Yes, so go round again.&quot;},{&quot;l&quot;:[[5,8]],&quot;o&quot;:3,&quot;t&quot;:&quot;Two more rounds. 3 is not less than 3, so the loop ends.&quot;},{&quot;l&quot;:[[8,8],[10,10]],&quot;o&quot;:4,&quot;t&quot;:&quot;After the loop the program goes on. Look at the semicolon at the end of line 8: a &lt;code&gt;do-while&lt;/code&gt; needs it.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         int spoons = 0;
 
@@ -424,15 +337,7 @@ Sugar: 3
 Sweet enough</pre><div class="ez-ask"><p class="qq">Start with <code>spoons = 10</code>. How many times does the body run?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Once. It prints <code>Sugar: 11</code>, and only then tests.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: skip one, stop early (continue and break)" aria-label="Example: skip one, stop early (continue and break)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: skip one, stop early (continue and break)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1],[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;On days 1 and 2 nothing special happens, so both are printed.&quot;},{&quot;l&quot;:[[2,4]],&quot;o&quot;:2,&quot;t&quot;:&quot;Day 3 is a holiday. &lt;code&gt;continue&lt;/code&gt; skips the rest of this round and goes to day 4.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:4,&quot;t&quot;:&quot;Days 4 and 5 are printed.&quot;},{&quot;l&quot;:[[5,7]],&quot;o&quot;:4,&quot;t&quot;:&quot;On day 6, &lt;code&gt;break&lt;/code&gt; leaves the loop for good. Day 7 never comes.&quot;}]"><pre class="run-file" hidden>for (int day = 1; day &lt;= 7; day++) {
-    if (day == 3) {
-        continue;
-    }
-    if (day == 6) {
-        break;
-    }
-    System.out.println(&quot;Class on day &quot; + day);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: skip one, stop early (continue and break)</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3],[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;On days 1 and 2 nothing special happens, so both are printed.&quot;},{&quot;l&quot;:[[4,6]],&quot;o&quot;:2,&quot;t&quot;:&quot;Day 3 is a holiday. &lt;code&gt;continue&lt;/code&gt; skips the rest of this round and goes to day 4.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:4,&quot;t&quot;:&quot;Days 4 and 5 are printed.&quot;},{&quot;l&quot;:[[7,9]],&quot;o&quot;:4,&quot;t&quot;:&quot;On day 6, &lt;code&gt;break&lt;/code&gt; leaves the loop for good. Day 7 never comes.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) {
         for (int day = 1; day &lt;= 7; day++) {
             if (day == 3) {

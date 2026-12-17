@@ -78,10 +78,7 @@
 1000 ms / 60 = about 16 ms for each frame</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a ball that rolls through text" aria-label="Example: a ball that rolls through text" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: a ball that rolls through text</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;x&lt;/code&gt; is the place of the ball: 0, 2, 4, 6, 8.&quot;},{&quot;l&quot;:[[2,2]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;\&quot; \&quot;.repeat(x)&lt;/code&gt; makes &lt;code&gt;x&lt;/code&gt; spaces, and then comes the ball. This is the first frame.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:1,&quot;t&quot;:&quot;Wait a little, so that the eye can see it.&quot;},{&quot;l&quot;:[[1,4]],&quot;o&quot;:5,&quot;t&quot;:&quot;Every round prints the ball a bit further to the right. Five frames, and the ball has rolled.&quot;}]"><pre class="run-file" hidden>for (int x = 0; x &lt;= 8; x = x + 2) {
-    System.out.println(&quot; &quot;.repeat(x) + &quot;o&quot;);
-    Thread.sleep(300);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: a ball that rolls through text</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;x&lt;/code&gt; is the place of the ball: 0, 2, 4, 6, 8.&quot;},{&quot;l&quot;:[[4,4]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;\&quot; \&quot;.repeat(x)&lt;/code&gt; makes &lt;code&gt;x&lt;/code&gt; spaces, and then comes the ball. This is the first frame.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;Wait a little, so that the eye can see it.&quot;},{&quot;l&quot;:[[3,6]],&quot;o&quot;:5,&quot;t&quot;:&quot;Every round prints the ball a bit further to the right. Five frames, and the ball has rolled.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) throws Exception {
         for (int x = 0; x &lt;= 8; x = x + 2) {
             System.out.println(&quot; &quot;.repeat(x) + &quot;o&quot;);
@@ -102,51 +99,24 @@
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: the loop in plain text" aria-label="Example: the loop in plain text" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the loop in plain text</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;The ball starts at 0, and moves 3 in every frame.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Update&lt;/b&gt;: 0 + 3 = 3.&quot;},{&quot;l&quot;:[[6,6]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;b&gt;Draw&lt;/b&gt;: here we only print the place.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;b&gt;Wait&lt;/b&gt;: 16 ms.&quot;},{&quot;l&quot;:[[4,8]],&quot;o&quot;:4,&quot;t&quot;:&quot;The same three steps, again and again.&quot;}]"><pre class="run-file" hidden>int x = 0;
-int speed = 3;
-
-for (int frame = 1; frame &lt;= 4; frame++) {
-    x = x + speed;
-    System.out.println(&quot;Frame &quot; + frame + &quot;: x = &quot; + x);
-    Thread.sleep(16);
-}</pre><pre class="ez-full" hidden>public class Main {
+<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the loop in plain text</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The ball starts at 0, and moves 3 in every frame.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Update&lt;/b&gt;: 0 + 3 = 3.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;b&gt;Draw&lt;/b&gt;: here we only print the place.&quot;},{&quot;l&quot;:[[9,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;b&gt;Wait&lt;/b&gt;: 16 ms.&quot;},{&quot;l&quot;:[[6,10]],&quot;o&quot;:4,&quot;t&quot;:&quot;The same three steps, again and again.&quot;}]"><pre class="run-file" hidden>public class Main {
     public static void main(String[] args) throws Exception {
         int x = 0;
         int speed = 3;
 
         for (int frame = 1; frame &lt;= 4; frame++) {
             x = x + speed;
-            System.out.println(&quot;Frame &quot; + frame + &quot;: x = &quot; + x);
+            System.out.println(&quot;Frame &quot; + frame + &quot;: &quot; + x);
             Thread.sleep(16);
         }
     }
-}</pre><pre class="ez-out" hidden>Frame 1: x = 3
-Frame 2: x = 6
-Frame 3: x = 9
-Frame 4: x = 12</pre><div class="ez-ask"><p class="qq">Change <code>speed</code> to -3. Where is the ball after four frames?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">At -12. A negative speed moves it to the left.</div></details></div></div>
+}</pre><pre class="ez-out" hidden>Frame 1: 3
+Frame 2: 6
+Frame 3: 9
+Frame 4: 12</pre><div class="ez-ask"><p class="qq">Change <code>speed</code> to -3. Where is the ball after four frames?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">At -12. A negative speed moves it to the left.</div></details></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: the same loop in a window" aria-label="Example: the same loop in a window" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the same loop in a window</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;A panel that draws a red ball at &lt;code&gt;x&lt;/code&gt;, as in Chapter 9.&quot;},{&quot;l&quot;:[[11,15]],&quot;o&quot;:1,&quot;t&quot;:&quot;The window is open. The ball stands still at the left.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;b&gt;Update&lt;/b&gt;. &lt;code&gt;% 300&lt;/code&gt; brings the ball back to 0 when it reaches 300.&quot;},{&quot;l&quot;:[[19,20]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;b&gt;Draw&lt;/b&gt; and &lt;b&gt;wait&lt;/b&gt;. This happens about 60 times a second.&quot;}]" data-win="ball"><pre class="run-file" hidden>class Ball extends JPanel {
-    int x = 0;
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(Color.RED);
-        g.fillOval(x, 40, 30, 30);
-    }
-}
-
-// in main
-JFrame f = new JFrame(&quot;Ball&quot;);
-Ball ball = new Ball();
-f.add(ball);
-f.setSize(320, 160);
-f.setVisible(true);
-
-while (true) {
-    ball.x = (ball.x + 2) % 300;
-    ball.repaint();
-    Thread.sleep(16);
-}</pre><pre class="ez-full" hidden>import javax.swing.*;
+<section data-lv="1" class="slide " data-title="Example: the same loop in a window" aria-label="Example: the same loop in a window" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the same loop in a window</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A panel that draws a red ball at &lt;code&gt;x&lt;/code&gt;, as in Chapter 9.&quot;},{&quot;l&quot;:[[15,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;The window is open. The ball stands still at the left.&quot;},{&quot;l&quot;:[[22,22]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;b&gt;Update&lt;/b&gt;. &lt;code&gt;% 300&lt;/code&gt; brings the ball back to 0 when it reaches 300.&quot;},{&quot;l&quot;:[[23,24]],&quot;o&quot;:2,&quot;t&quot;:&quot;&lt;b&gt;Draw&lt;/b&gt; and &lt;b&gt;wait&lt;/b&gt;. This happens about 60 times a second.&quot;}]" data-win="ball"><pre class="run-file" hidden>import javax.swing.*;
 import java.awt.*;
 
 class Ball extends JPanel {
@@ -181,24 +151,7 @@ while (on) { … }     // one thread keeps reading it
 fan.on = false;      // another thread switches it off</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: switch off the fan" aria-label="Example: switch off the fan" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: switch off the fan</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[13,14],[5,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The fan runs in its own thread and turns as long as &lt;code&gt;on&lt;/code&gt; is true.&quot;},{&quot;l&quot;:[[15,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; lets it turn for one second.&quot;},{&quot;l&quot;:[[17,18]],&quot;o&quot;:1,&quot;t&quot;:&quot;Then &lt;code&gt;main&lt;/code&gt; changes the flag.&quot;},{&quot;l&quot;:[[2,2],[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;volatile&lt;/code&gt; tells the fan’s thread to look at the real value every time, not at an old copy.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;So the loop ends, and the thread finishes by itself.&quot;}]"><pre class="run-file" hidden>class Fan extends Thread {
-    volatile boolean on = true;
-
-    public void run() {
-        while (on) {
-            // keep turning
-        }
-        System.out.println(&quot;The fan stops&quot;);
-    }
-}
-
-// in main
-Fan fan = new Fan();
-fan.start();
-Thread.sleep(1000);
-
-System.out.println(&quot;Switch off&quot;);
-fan.on = false;</pre><pre class="ez-full" hidden>class Fan extends Thread {
+<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: switch off the fan</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[14,15],[5,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;The fan runs in its own thread and turns as long as &lt;code&gt;on&lt;/code&gt; is true.&quot;},{&quot;l&quot;:[[16,16]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;main&lt;/code&gt; lets it turn for one second.&quot;},{&quot;l&quot;:[[18,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;Then &lt;code&gt;main&lt;/code&gt; changes the flag.&quot;},{&quot;l&quot;:[[2,2],[5,5]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;volatile&lt;/code&gt; tells the fan’s thread to look at the real value every time, not at an old copy.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;So the loop ends, and the thread finishes by itself.&quot;}]"><pre class="run-file" hidden>class Fan extends Thread {
     volatile boolean on = true;
 
     public void run() {
@@ -228,15 +181,7 @@ if (a.intersects(b)) {
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: did the car hit something?" aria-label="Example: did the car hit something?" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: did the car hit something?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The car’s box starts at x = 10 and is 50 wide, so it ends at x = 60.&quot;},{&quot;l&quot;:[[5,5],[8,8]],&quot;o&quot;:1,&quot;t&quot;:&quot;The wall starts at x = 50. That is before 60, and the heights overlap as well: a hit.&quot;},{&quot;l&quot;:[[6,6],[9,9]],&quot;o&quot;:2,&quot;t&quot;:&quot;The tree starts at x = 200, far away: no hit.&quot;}]"><pre class="run-file" hidden>import java.awt.Rectangle;
-
-// in main
-Rectangle car  = new Rectangle(10, 10, 50, 30);
-Rectangle wall = new Rectangle(50, 20, 20, 60);
-Rectangle tree = new Rectangle(200, 10, 30, 30);
-
-System.out.println(&quot;Wall: &quot; + car.intersects(wall));
-System.out.println(&quot;Tree: &quot; + car.intersects(tree));</pre><pre class="ez-full" hidden>import java.awt.Rectangle;
+<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: did the car hit something?</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;The car’s box starts at x = 10 and is 50 wide, so it ends at x = 60.&quot;},{&quot;l&quot;:[[6,6],[9,9]],&quot;o&quot;:1,&quot;t&quot;:&quot;The wall starts at x = 50. That is before 60, and the heights overlap as well: a hit.&quot;},{&quot;l&quot;:[[7,7],[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;The tree starts at x = 200, far away: no hit.&quot;}]"><pre class="run-file" hidden>import java.awt.Rectangle;
 
 public class Main {
     public static void main(String[] args) {
@@ -257,16 +202,7 @@ Graphics g = page.getGraphics(); // draw on it
 screen.drawImage(page, 0, 0, null); // show it at once</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: draw on a hidden picture" aria-label="Example: draw on a hidden picture" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: draw on a hidden picture</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A picture in memory, 200 by 100 pixels. Nobody can see it.&quot;},{&quot;l&quot;:[[3,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Take a brush for it, paint everything, and put the brush away.&quot;},{&quot;l&quot;:[[9,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;Look at one point of the hidden picture: full green, 255. The picture is ready before anybody has seen it.&quot;}]"><pre class="run-file" hidden>BufferedImage page = new BufferedImage(
-        200, 100, BufferedImage.TYPE_INT_RGB);
-Graphics g = page.getGraphics();
-
-g.setColor(Color.GREEN);
-g.fillRect(0, 0, 200, 100);
-g.dispose();
-
-Color c = new Color(page.getRGB(5, 5));
-System.out.println(&quot;Green inside: &quot; + c.getGreen());</pre><pre class="ez-full" hidden>import java.awt.*;
+<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: draw on a hidden picture</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[6,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;A picture in memory, 200 by 100 pixels. Nobody can see it.&quot;},{&quot;l&quot;:[[8,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;Take a brush for it, paint everything, and put the brush away.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:1,&quot;t&quot;:&quot;Look at one point of the hidden picture: full green, 255. The picture is ready before anybody has seen it.&quot;}]"><pre class="run-file" hidden>import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class Main {

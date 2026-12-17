@@ -81,23 +81,7 @@ new Tea()     // fine
 new Drink()   // error: Drink is abstract</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: a drink is only an idea" aria-label="Example: a drink is only an idea" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: a drink is only an idea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;The word &lt;code&gt;abstract&lt;/code&gt; says: this is only an idea, nobody may create one.&quot;},{&quot;l&quot;:[[2,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;It can still hold real code that every hot drink needs.&quot;},{&quot;l&quot;:[[14,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;Remove the &lt;code&gt;//&lt;/code&gt; at the start and the compiler says “Drink is abstract; cannot be instantiated”.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:1,&quot;t&quot;:&quot;Tea is a real class. It gets &lt;code&gt;boilWater&lt;/code&gt; from the idea above it.&quot;},{&quot;l&quot;:[[17,17]],&quot;o&quot;:2,&quot;t&quot;:&quot;And it adds its own step.&quot;}]"><pre class="run-file" hidden>abstract class Drink {
-    void boilWater() {
-        System.out.println(&quot;Boil the water&quot;);
-    }
-}
-
-class Tea extends Drink {
-    void addLeaves() {
-        System.out.println(&quot;Add tea leaves&quot;);
-    }
-}
-
-// in main
-// Drink d = new Drink();   // does not compile
-Tea t = new Tea();
-t.boilWater();
-t.addLeaves();</pre><pre class="ez-full" hidden>abstract class Drink {
+<p class="kicker">Topic 1 of 5 · easy example</p><h2>Example: a drink is only an idea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,1]],&quot;o&quot;:0,&quot;t&quot;:&quot;The word &lt;code&gt;abstract&lt;/code&gt; says: this is only an idea, nobody may create one.&quot;},{&quot;l&quot;:[[2,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;It can still hold real code that every hot drink needs.&quot;},{&quot;l&quot;:[[15,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;Remove the &lt;code&gt;//&lt;/code&gt; at the start and the compiler says “Drink is abstract; cannot be instantiated”.&quot;},{&quot;l&quot;:[[16,17]],&quot;o&quot;:1,&quot;t&quot;:&quot;Tea is a real class. It gets &lt;code&gt;boilWater&lt;/code&gt; from the idea above it.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:2,&quot;t&quot;:&quot;And it adds its own step.&quot;}]"><pre class="run-file" hidden>abstract class Drink {
     void boilWater() {
         System.out.println(&quot;Boil the water&quot;);
     }
@@ -127,27 +111,8 @@ class Tea extends Drink {
     void addMain() { … }       // every child fills it in
 }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: the same steps, a different drink" aria-label="Example: the same steps, a different drink" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the same steps, a different drink</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;No braces, only a semicolon. Drink says: “Every drink adds something, but I do not know what.”&quot;},{&quot;l&quot;:[[4,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Still, &lt;code&gt;make&lt;/code&gt; already uses it. The order of the steps is written once, for all drinks.&quot;},{&quot;l&quot;:[[9,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;Tea and Coffee must fill in the missing step. If one forgets, the program does not compile.&quot;},{&quot;l&quot;:[[17,20],[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;First the tea: the shared step, then its own.&quot;},{&quot;l&quot;:[[17,20],[13,13]],&quot;o&quot;:4,&quot;t&quot;:&quot;Then the coffee: the same &lt;code&gt;make&lt;/code&gt;, another filling.&quot;}]"><pre class="run-file" hidden>abstract class Drink {
-    abstract void addMain();
-
-    void make() {
-        System.out.println(&quot;Boil the water&quot;);
-        addMain();
-    }
-}
-class Tea extends Drink {
-    void addMain() { System.out.println(&quot;Add tea leaves&quot;); }
-}
-class Coffee extends Drink {
-    void addMain() { System.out.println(&quot;Add coffee&quot;); }
-}
-
-// in main
-Drink[] order = { new Tea(), new Coffee() };
-for (Drink d : order) {
-    d.make();
-}</pre><pre class="ez-full" hidden>abstract class Drink {
+<section data-lv="1" class="slide " data-title="Example: the same steps, a different drink" aria-label="Example: the same steps, a different drink" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 2 of 5 · easy example</p><h2>Example: the same steps, a different drink</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;No braces, only a semicolon. Drink says: “Every drink adds something, but I do not know what.”&quot;},{&quot;l&quot;:[[4,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Still, &lt;code&gt;make&lt;/code&gt; already uses it. The order of the steps is written once, for all drinks.&quot;},{&quot;l&quot;:[[9,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;Tea and Coffee must fill in the missing step. If one forgets, the program does not compile.&quot;},{&quot;l&quot;:[[18,21],[10,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;First the tea: the shared step, then its own.&quot;},{&quot;l&quot;:[[18,21],[13,13]],&quot;o&quot;:4,&quot;t&quot;:&quot;Then the coffee: the same &lt;code&gt;make&lt;/code&gt;, another filling.&quot;}]"><pre class="run-file" hidden>abstract class Drink {
     abstract void addMain();
 
     void make() {
@@ -182,27 +147,8 @@ class Phone implements Chargeable { // the one who promises
     public void charge() { … }      // and keeps it
 }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: anything that can be charged" aria-label="Example: anything that can be charged" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: anything that can be charged</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A list with one ability. It says &lt;b&gt;what&lt;/b&gt; must be possible, not how.&quot;},{&quot;l&quot;:[[5,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;implements Chargeable&lt;/code&gt; is the promise, and &lt;code&gt;charge&lt;/code&gt; keeps it. The method must be &lt;code&gt;public&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;A torch is no kind of phone, yet it can make the same promise.&quot;},{&quot;l&quot;:[[17,17]],&quot;o&quot;:0,&quot;t&quot;:&quot;The interface works as a type: everything on this desk can be charged.&quot;},{&quot;l&quot;:[[18,20]],&quot;o&quot;:2,&quot;t&quot;:&quot;One loop charges them all, each in its own way.&quot;}]"><pre class="run-file" hidden>interface Chargeable {
-    void charge();
-}
-
-class Phone implements Chargeable {
-    public void charge() {
-        System.out.println(&quot;Phone: 100%&quot;);
-    }
-}
-class Torch implements Chargeable {
-    public void charge() {
-        System.out.println(&quot;Torch: green light&quot;);
-    }
-}
-
-// in main
-Chargeable[] desk = { new Phone(), new Torch() };
-for (Chargeable c : desk) {
-    c.charge();
-}</pre><pre class="ez-full" hidden>interface Chargeable {
+<section data-lv="1" class="slide " data-title="Example: anything that can be charged" aria-label="Example: anything that can be charged" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: anything that can be charged</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A list with one ability. It says &lt;b&gt;what&lt;/b&gt; must be possible, not how.&quot;},{&quot;l&quot;:[[5,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;implements Chargeable&lt;/code&gt; is the promise, and &lt;code&gt;charge&lt;/code&gt; keeps it. The method must be &lt;code&gt;public&lt;/code&gt;.&quot;},{&quot;l&quot;:[[10,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;A torch is no kind of phone, yet it can make the same promise.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:0,&quot;t&quot;:&quot;The interface works as a type: everything on this desk can be charged.&quot;},{&quot;l&quot;:[[19,21]],&quot;o&quot;:2,&quot;t&quot;:&quot;One loop charges them all, each in its own way.&quot;}]"><pre class="run-file" hidden>interface Chargeable {
     void charge();
 }
 
@@ -227,23 +173,8 @@ public class Main {
 }</pre><pre class="ez-out" hidden>Phone: 100%
 Torch: green light</pre><div class="ez-ask"><p class="qq">What happens if Torch does not write <code>charge()</code>?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">It does not compile. A promise in <code>implements</code> must be kept.</div></details></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: two promises at once" aria-label="Example: two promises at once" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: two promises at once</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;A comma, and one class makes two promises. With &lt;code&gt;extends&lt;/code&gt; this is not possible: a class has only one parent.&quot;},{&quot;l&quot;:[[5,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;Both methods are written.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:2,&quot;t&quot;:&quot;So a Speaker can do both.&quot;}]"><pre class="run-file" hidden>interface Chargeable { void charge(); }
-interface Playable   { void play(); }
-
-class Speaker implements Chargeable, Playable {
-    public void charge() {
-        System.out.println(&quot;Charging&quot;);
-    }
-    public void play() {
-        System.out.println(&quot;La la la&quot;);
-    }
-}
-
-// in main
-Speaker s = new Speaker();
-s.charge();
-s.play();</pre><pre class="ez-full" hidden>interface Chargeable { void charge(); }
+<section data-lv="1" class="slide " data-title="Example: two promises at once" aria-label="Example: two promises at once" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 3 of 5 · easy example</p><h2>Example: two promises at once</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;A comma, and one class makes two promises. With &lt;code&gt;extends&lt;/code&gt; this is not possible: a class has only one parent.&quot;},{&quot;l&quot;:[[5,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;Both methods are written.&quot;},{&quot;l&quot;:[[16,17]],&quot;o&quot;:2,&quot;t&quot;:&quot;So a Speaker can do both.&quot;}]"><pre class="run-file" hidden>interface Chargeable { void charge(); }
 interface Playable   { void play(); }
 
 class Speaker implements Chargeable, Playable {
@@ -271,27 +202,8 @@ La la la</pre><div class="ez-ask"><p class="qq"><code>Playable p = new Speaker()
     default void unplug() { … } // has a body: free for all
 }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: a constant and a free method" aria-label="Example: a constant and a free method" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: a constant and a free method</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A value in an interface can never change. &lt;code&gt;VOLTS = 9&lt;/code&gt; anywhere else would not compile.&quot;},{&quot;l&quot;:[[4,4],[12,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;No body here, so Phone must write it.&quot;},{&quot;l&quot;:[[6,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;default&lt;/code&gt;: this one has a body already, so Phone does not have to write it.&quot;},{&quot;l&quot;:[[19,19]],&quot;o&quot;:1,&quot;t&quot;:&quot;Phone’s own method, using the shared constant.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:2,&quot;t&quot;:&quot;The free one, straight from the interface.&quot;}]"><pre class="run-file" hidden>interface Chargeable {
-    int VOLTS = 5;
-
-    void charge();
-
-    default void unplug() {
-        System.out.println(&quot;Unplugged&quot;);
-    }
-}
-
-class Phone implements Chargeable {
-    public void charge() {
-        System.out.println(&quot;Charging at &quot; + VOLTS + &quot; V&quot;);
-    }
-}
-
-// in main
-Phone p = new Phone();
-p.charge();
-p.unplug();</pre><pre class="ez-full" hidden>interface Chargeable {
+<section data-lv="1" class="slide " data-title="Example: a constant and a free method" aria-label="Example: a constant and a free method" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 4 of 5 · easy example</p><h2>Example: a constant and a free method</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;A value in an interface can never change. &lt;code&gt;VOLTS = 9&lt;/code&gt; anywhere else would not compile.&quot;},{&quot;l&quot;:[[4,4],[12,14]],&quot;o&quot;:0,&quot;t&quot;:&quot;No body here, so Phone must write it.&quot;},{&quot;l&quot;:[[6,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;code&gt;default&lt;/code&gt;: this one has a body already, so Phone does not have to write it.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:1,&quot;t&quot;:&quot;Phone’s own method, using the shared constant.&quot;},{&quot;l&quot;:[[21,21]],&quot;o&quot;:2,&quot;t&quot;:&quot;The free one, straight from the interface.&quot;}]"><pre class="run-file" hidden>interface Chargeable {
     int VOLTS = 5;
 
     void charge();
@@ -321,25 +233,8 @@ Unplugged</pre><div class="ez-ask"><p class="qq">May Phone still write its own <
 //         |            |
 //         is a Bird    can swim</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: a duck and a boat" aria-label="Example: a duck and a boat" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: a duck and a boat</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;All birds lay eggs, and the code for it is shared. Close relatives: an abstract class.&quot;},{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Swimming is an ability. Things that are not related can have it: an interface.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;A duck is a bird &lt;b&gt;and&lt;/b&gt; can swim, so it uses both.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A boat is no bird. It only makes the promise.&quot;},{&quot;l&quot;:[[16,18]],&quot;o&quot;:3,&quot;t&quot;:&quot;Both swim, but only the duck lays an egg.&quot;}]"><pre class="run-file" hidden>abstract class Bird {
-    void layEgg() { System.out.println(&quot;An egg!&quot;); }
-}
-interface Swimmable {
-    void swim();
-}
-
-class Duck extends Bird implements Swimmable {
-    public void swim() { System.out.println(&quot;Duck paddles&quot;); }
-}
-class Boat implements Swimmable {
-    public void swim() { System.out.println(&quot;Boat floats&quot;); }
-}
-
-// in main
-Swimmable[] pond = { new Duck(), new Boat() };
-for (Swimmable s : pond) s.swim();
-new Duck().layEgg();</pre><pre class="ez-full" hidden>abstract class Bird {
+<section data-lv="1" class="slide " data-title="Example: a duck and a boat" aria-label="Example: a duck and a boat" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 5 of 5 · easy example</p><h2>Example: a duck and a boat</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;All birds lay eggs, and the code for it is shared. Close relatives: an abstract class.&quot;},{&quot;l&quot;:[[4,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;Swimming is an ability. Things that are not related can have it: an interface.&quot;},{&quot;l&quot;:[[8,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;A duck is a bird &lt;b&gt;and&lt;/b&gt; can swim, so it uses both.&quot;},{&quot;l&quot;:[[11,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A boat is no bird. It only makes the promise.&quot;},{&quot;l&quot;:[[17,19]],&quot;o&quot;:3,&quot;t&quot;:&quot;Both swim, but only the duck lays an egg.&quot;}]"><pre class="run-file" hidden>abstract class Bird {
     void layEgg() { System.out.println(&quot;An egg!&quot;); }
 }
 interface Swimmable {

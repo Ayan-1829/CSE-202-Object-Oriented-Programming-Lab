@@ -81,27 +81,7 @@
 // another thread can come in between</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: counting visitors at two gates" aria-label="Example: counting visitors at two gates" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: counting visitors at two gates</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;One counter with a simple method: add one visitor.&quot;},{&quot;l&quot;:[[5,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A gate is a thread. It lets 100 000 people in, and counts each one.&quot;},{&quot;l&quot;:[[14,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two gates, but both get the &lt;b&gt;same&lt;/b&gt; counter &lt;code&gt;c&lt;/code&gt;.&quot;},{&quot;l&quot;:[[16,19]],&quot;o&quot;:0,&quot;t&quot;:&quot;Both run at once, and &lt;code&gt;main&lt;/code&gt; waits for both.&quot;},{&quot;l&quot;:[[20,21],[3,3]],&quot;o&quot;:2,&quot;t&quot;:&quot;People are missing. Often both gates read the same number, and then both write the same answer, so one visitor is lost.&quot;}]"><pre class="run-file" hidden>class Counter {
-    int count = 0;
-    void add() { count = count + 1; }
-}
-class Gate extends Thread {
-    Counter c;
-    Gate(Counter c) { this.c = c; }
-    public void run() {
-        for (int i = 0; i &lt; 100000; i++) c.add();
-    }
-}
-
-// in main
-Counter c = new Counter();
-Gate north = new Gate(c), south = new Gate(c);
-north.start();
-south.start();
-north.join();
-south.join();
-System.out.println(&quot;Expected: 200000&quot;);
-System.out.println(&quot;Counted:  &quot; + c.count);</pre><pre class="ez-full" hidden>class Counter {
+<p class="kicker">Topic 1 of 6 · easy example</p><h2>Example: counting visitors at two gates</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;One counter with a simple method: add one visitor.&quot;},{&quot;l&quot;:[[5,11]],&quot;o&quot;:0,&quot;t&quot;:&quot;A gate is a thread. It lets 100 000 people in, and counts each one.&quot;},{&quot;l&quot;:[[15,16]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two gates, but both get the &lt;b&gt;same&lt;/b&gt; counter &lt;code&gt;c&lt;/code&gt;.&quot;},{&quot;l&quot;:[[17,20]],&quot;o&quot;:0,&quot;t&quot;:&quot;Both run at once, and &lt;code&gt;main&lt;/code&gt; waits for both.&quot;},{&quot;l&quot;:[[21,22],[3,3]],&quot;o&quot;:2,&quot;t&quot;:&quot;People are missing. Often both gates read the same number, and then both write the same answer, so one visitor is lost.&quot;}]"><pre class="run-file" hidden>class Counter {
     int count = 0;
     void add() { count = count + 1; }
 }
@@ -139,27 +119,7 @@ void add() {
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: one word repairs the counter" aria-label="Example: one word repairs the counter" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: one word repairs the counter</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;The only change is the word &lt;code&gt;synchronized&lt;/code&gt;. Every object has one lock, like one key.&quot;},{&quot;l&quot;:[[9,9],[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A gate must hold the key of &lt;code&gt;c&lt;/code&gt; while it is inside &lt;code&gt;add&lt;/code&gt;. The other gate waits outside.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;So read, add and write always happen together, with nobody in between.&quot;},{&quot;l&quot;:[[20,21]],&quot;o&quot;:2,&quot;t&quot;:&quot;Now the count is right, on every run.&quot;}]"><pre class="run-file" hidden>class Counter {
-    int count = 0;
-    synchronized void add() { count = count + 1; }
-}
-class Gate extends Thread {
-    Counter c;
-    Gate(Counter c) { this.c = c; }
-    public void run() {
-        for (int i = 0; i &lt; 100000; i++) c.add();
-    }
-}
-
-// in main
-Counter c = new Counter();
-Gate north = new Gate(c), south = new Gate(c);
-north.start();
-south.start();
-north.join();
-south.join();
-System.out.println(&quot;Expected: 200000&quot;);
-System.out.println(&quot;Counted:  &quot; + c.count);</pre><pre class="ez-full" hidden>class Counter {
+<p class="kicker">Topic 2 of 6 · easy example</p><h2>Example: one word repairs the counter</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;The only change is the word &lt;code&gt;synchronized&lt;/code&gt;. Every object has one lock, like one key.&quot;},{&quot;l&quot;:[[9,9],[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;A gate must hold the key of &lt;code&gt;c&lt;/code&gt; while it is inside &lt;code&gt;add&lt;/code&gt;. The other gate waits outside.&quot;},{&quot;l&quot;:[[3,3]],&quot;o&quot;:0,&quot;t&quot;:&quot;So read, add and write always happen together, with nobody in between.&quot;},{&quot;l&quot;:[[21,22]],&quot;o&quot;:2,&quot;t&quot;:&quot;Now the count is right, on every run.&quot;}]"><pre class="run-file" hidden>class Counter {
     int count = 0;
     synchronized void add() { count = count + 1; }
 }
@@ -192,36 +152,15 @@ synchronized (pen) {       synchronized (paper) {
   // waits for Sami          // waits for Rina
 }                          }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: the pen and the paper" aria-label="Example: the pen and the paper" tabindex="-1"><div class="slide-inner fit">
-<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the pen and the paper</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,2]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two things, and each can be held by only one person at a time.&quot;},{&quot;l&quot;:[[5,5]],&quot;o&quot;:0,&quot;t&quot;:&quot;Rina takes the pen.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:0,&quot;t&quot;:&quot;At the same time, Sami takes the paper. &lt;code&gt;pause()&lt;/code&gt; is a short sleep, so that both have time to take their first thing.&quot;},{&quot;l&quot;:[[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;Rina now needs the paper. Sami has it, so she waits.&quot;},{&quot;l&quot;:[[15,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;Sami needs the pen. Rina has it, so he waits. Nobody will ever write.&quot;}]"><pre class="run-file" hidden>Object pen = new Object();
-Object paper = new Object();
-
-Thread rina = new Thread(() -&gt; {
-    synchronized (pen) {
-        pause();
-        synchronized (paper) {
-            System.out.println(&quot;Rina writes&quot;);
-        }
-    }
-});
-Thread sami = new Thread(() -&gt; {
-    synchronized (paper) {
-        pause();
-        synchronized (pen) {
-            System.out.println(&quot;Sami writes&quot;);
-        }
-    }
-});
-rina.start();
-sami.start();</pre><pre class="ez-full" hidden>public class Main {
+<section data-lv="1" class="slide " data-title="Example: the pen and the paper" aria-label="Example: the pen and the paper" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Topic 3 of 6 · easy example</p><h2>Example: the pen and the paper</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[7,8]],&quot;o&quot;:0,&quot;t&quot;:&quot;Two things, and each can be held by only one person at a time.&quot;},{&quot;l&quot;:[[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;Rina takes the pen.&quot;},{&quot;l&quot;:[[18,18]],&quot;o&quot;:0,&quot;t&quot;:&quot;At the same time, Sami takes the paper. &lt;code&gt;pause()&lt;/code&gt; is a short sleep, so that both have time to take their first thing.&quot;},{&quot;l&quot;:[[12,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;Rina now needs the paper. Sami has it, so she waits.&quot;},{&quot;l&quot;:[[20,20]],&quot;o&quot;:0,&quot;t&quot;:&quot;Sami needs the pen. Rina has it, so he waits. Nobody will ever write.&quot;}]"><pre class="run-file" hidden>public class Main {
     static void pause() {
-        try { Thread.sleep(50); } catch (InterruptedException e) { }
+        try { Thread.sleep(50); } catch (Exception e) { }
     }
 
     public static void main(String[] args) {
         Object pen = new Object();
         Object paper = new Object();
-
         Thread rina = new Thread(() -&gt; {
             synchronized (pen) {
                 pause();
@@ -250,21 +189,34 @@ Rina --wants--&gt; paper &lt;--holds-- Sami
 // follow the arrows: they make a circle</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: find the four in the code" aria-label="Example: find the four in the code" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: find the four in the code</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[2,2],[10,10]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Mutual exclusion.&lt;/b&gt; &lt;code&gt;synchronized&lt;/code&gt; gives each thing to one person at a time.&quot;},{&quot;l&quot;:[[2,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Hold and wait.&lt;/b&gt; Rina keeps the pen while she asks for the paper.&quot;},{&quot;l&quot;:[[2,2],[7,7]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;No preemption.&lt;/b&gt; The pen is free again only at line 7, when Rina gives it back herself.&quot;},{&quot;l&quot;:[[4,4],[12,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Circular wait.&lt;/b&gt; Rina waits for Sami, and Sami waits for Rina.&quot;}]"><pre class="run-file" hidden>// Rina&#x27;s job
-synchronized (pen) {
-    pause();
-    synchronized (paper) {
-        System.out.println(&quot;Rina writes&quot;);
+<p class="kicker">Topic 4 of 6 · easy example</p><h2>Example: find the four in the code</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[10,10],[18,18]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Mutual exclusion.&lt;/b&gt; &lt;code&gt;synchronized&lt;/code&gt; gives each thing to one person at a time.&quot;},{&quot;l&quot;:[[10,12]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Hold and wait.&lt;/b&gt; Rina keeps the pen while she asks for the paper.&quot;},{&quot;l&quot;:[[10,10],[15,15]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;No preemption.&lt;/b&gt; The pen is free again only at line 15, when Rina gives it back herself.&quot;},{&quot;l&quot;:[[12,12],[20,20]],&quot;o&quot;:0,&quot;t&quot;:&quot;&lt;b&gt;Circular wait.&lt;/b&gt; Rina waits for Sami, and Sami waits for Rina.&quot;}]"><pre class="run-file" hidden>public class Main {
+    static void pause() {
+        try { Thread.sleep(50); } catch (Exception e) { }
     }
-}
 
-// Sami&#x27;s job, at the same time
-synchronized (paper) {
-    pause();
-    synchronized (pen) {
-        System.out.println(&quot;Sami writes&quot;);
+    public static void main(String[] args) {
+        Object pen = new Object();
+        Object paper = new Object();
+        Thread rina = new Thread(() -&gt; {
+            synchronized (pen) {
+                pause();
+                synchronized (paper) {
+                    System.out.println(&quot;Rina writes&quot;);
+                }
+            }
+        });
+        Thread sami = new Thread(() -&gt; {
+            synchronized (paper) {
+                pause();
+                synchronized (pen) {
+                    System.out.println(&quot;Sami writes&quot;);
+                }
+            }
+        });
+        rina.start();
+        sami.start();
     }
-}</pre><pre class="ez-out" hidden></pre><div class="ez-ask"><p class="qq">Sami agrees to take the pen first, like Rina. Which condition is broken?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Circular wait. If both want the pen first, one gets it and the other waits with empty hands.</div></details></div></div>
+}</pre><pre class="ez-out" hidden></pre><p class="ez-note">Nothing is printed: both wait for ever.</p><div class="ez-ask"><p class="qq">Sami agrees to take the pen first, like Rina. Which condition is broken?</p><details class="reveal"><summary>Show the answer</summary><div class="ans">Circular wait. If both want the pen first, one gets it and the other waits with empty hands.</div></details></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Preventing deadlock: lock order" aria-label="Preventing deadlock: lock order" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Topic 5 of 6 · the idea</p><h2>Preventing deadlock: lock order</h2><div class="ez-like"><div class="ez-h">Think of it like this</div><p>A house rule: always take the pen first, and then the paper. Nobody can hold the paper and wait for the pen.</p></div><div class="ez-idea"><ul class="pts"><li>Make every thread take the locks in the <b>same order</b>.</li><li>Then a circle of waiting can never form.</li><li>Here both take the pen first, then the paper.</li></ul><div class="ez-how"><div class="ez-h">How you write it</div><pre class="code small-code">synchronized (pen) {         // first, for everybody
@@ -273,27 +225,8 @@ synchronized (paper) {
     }
 }</pre></div></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Example: both take the pen first" aria-label="Example: both take the pen first" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: both take the pen first</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;One pen and one paper on the desk, shared by all (&lt;code&gt;static&lt;/code&gt;).&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;Every writer follows the same order: pen, then paper.&quot;},{&quot;l&quot;:[[19,19],[8,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;Say Rina gets the pen. Sami must wait for it, and he holds nothing, so the paper is free for Rina.&quot;},{&quot;l&quot;:[[20,20],[8,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;Rina puts both back, and now Sami writes. The program ends.&quot;}]"><pre class="run-file" hidden>class Desk {
-    static Object pen = new Object();
-    static Object paper = new Object();
-}
-class Writer extends Thread {
-    Writer(String name) { super(name); }
-    public void run() {
-        synchronized (Desk.pen) {
-            synchronized (Desk.paper) {
-                System.out.println(getName() + &quot; writes&quot;);
-            }
-        }
-    }
-}
-
-// in main
-Writer rina = new Writer(&quot;Rina&quot;);
-Writer sami = new Writer(&quot;Sami&quot;);
-rina.start();
-sami.start();</pre><pre class="ez-full" hidden>class Desk {
+<section data-lv="1" class="slide " data-title="Example: both take the pen first" aria-label="Example: both take the pen first" tabindex="-1"><div class="slide-inner fit">
+<p class="kicker">Topic 5 of 6 · easy example</p><h2>Example: both take the pen first</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[1,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;One pen and one paper on the desk, shared by all (&lt;code&gt;static&lt;/code&gt;).&quot;},{&quot;l&quot;:[[8,9]],&quot;o&quot;:0,&quot;t&quot;:&quot;Every writer follows the same order: pen, then paper.&quot;},{&quot;l&quot;:[[20,20],[8,10]],&quot;o&quot;:1,&quot;t&quot;:&quot;Say Rina gets the pen. Sami must wait for it, and he holds nothing, so the paper is free for Rina.&quot;},{&quot;l&quot;:[[21,21],[8,10]],&quot;o&quot;:2,&quot;t&quot;:&quot;Rina puts both back, and now Sami writes. The program ends.&quot;}]"><pre class="run-file" hidden>class Desk {
     static Object pen = new Object();
     static Object paper = new Object();
 }
@@ -329,30 +262,7 @@ synchronized (stall) {
 }</pre></div></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Example: waiting for tea" aria-label="Example: waiting for tea" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: waiting for tea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[22,22],[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The guest comes early and wants to drink.&quot;},{&quot;l&quot;:[[5,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The tea is not ready. &lt;code&gt;wait()&lt;/code&gt; puts the guest to sleep and gives the lock back, so that others can work.&quot;},{&quot;l&quot;:[[23,24],[10,12]],&quot;o&quot;:1,&quot;t&quot;:&quot;One second later the stall is ready and says so.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;notifyAll()&lt;/code&gt; wakes everybody who is waiting on this stall.&quot;},{&quot;l&quot;:[[5,5],[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;The guest checks again: ready is true now, so the loop ends and he drinks.&quot;}]"><pre class="run-file" hidden>class Stall {
-    boolean ready = false;
-
-    synchronized void drink() throws InterruptedException {
-        while (!ready) {
-            wait();
-        }
-        System.out.println(&quot;Guest: drinking tea&quot;);
-    }
-    synchronized void serve() {
-        ready = true;
-        System.out.println(&quot;Stall: tea is ready!&quot;);
-        notifyAll();
-    }
-}
-
-// in main
-Stall stall = new Stall();
-Thread guest = new Thread(() -&gt; {
-    try { stall.drink(); } catch (InterruptedException e) {}
-});
-guest.start();
-Thread.sleep(1000);
-stall.serve();</pre><pre class="ez-full" hidden>class Stall {
+<p class="kicker">Topic 6 of 6 · easy example</p><h2>Example: waiting for tea</h2><div data-demo="g-easy" data-steps="[{&quot;l&quot;:[[23,23],[4,4]],&quot;o&quot;:0,&quot;t&quot;:&quot;The guest comes early and wants to drink.&quot;},{&quot;l&quot;:[[5,6]],&quot;o&quot;:0,&quot;t&quot;:&quot;The tea is not ready. &lt;code&gt;wait()&lt;/code&gt; puts the guest to sleep and gives the lock back, so that others can work.&quot;},{&quot;l&quot;:[[24,25],[10,12]],&quot;o&quot;:1,&quot;t&quot;:&quot;One second later the stall is ready and says so.&quot;},{&quot;l&quot;:[[13,13]],&quot;o&quot;:1,&quot;t&quot;:&quot;&lt;code&gt;notifyAll()&lt;/code&gt; wakes everybody who is waiting on this stall.&quot;},{&quot;l&quot;:[[5,5],[8,8]],&quot;o&quot;:2,&quot;t&quot;:&quot;The guest checks again: ready is true now, so the loop ends and he drinks.&quot;}]"><pre class="run-file" hidden>class Stall {
     boolean ready = false;
 
     synchronized void drink() throws InterruptedException {
@@ -372,7 +282,7 @@ public class Main {
     public static void main(String[] args) throws Exception {
         Stall stall = new Stall();
         Thread guest = new Thread(() -&gt; {
-            try { stall.drink(); } catch (InterruptedException e) {}
+            try { stall.drink(); } catch (Exception e) { }
         });
         guest.start();
         Thread.sleep(1000);

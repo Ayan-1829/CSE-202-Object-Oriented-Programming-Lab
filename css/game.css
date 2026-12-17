@@ -312,6 +312,7 @@ html:not([data-level]) [data-lv-only]{display:none}      /* text for one level, 
 body.deck-page .slide :where(.ez-h,.ez-note,.ez-ph){font-size:var(--pj-sm)!important}
 body.deck-page .slide .g-easy :where(.g-ex-text,.g-ex-text p,.g-ex-text div,.g-ex-text li){font-size:calc(var(--pj-body) * .86)!important}
 body.deck-page .slide .g-easy .ez-code.ez-long,body.deck-page .slide .g-easy .ez-code.ez-long .cl{font-size:calc(var(--pj-code) * .84)!important}
+body.deck-page .slide .g-easy .ez-code.ez-tall,body.deck-page .slide .g-easy .ez-code.ez-tall .cl{line-height:1.36!important;min-height:1.36em!important}      /* 28 lines fit at 1920x1080 */
 body.deck-page .slide .ez-how pre.code{font-size:calc(var(--pj-code) * .95)!important}
 .ez-toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .ez-toc h3{margin:0 0 8px}
